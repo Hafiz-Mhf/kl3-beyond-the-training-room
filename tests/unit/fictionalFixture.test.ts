@@ -5,14 +5,13 @@ import {
   FICTIONAL_EMPLOYEE,
   JOTFORM_COPY,
   JOURNEY_STAGES,
-  REFLECTION_PILLARS,
   SUPERVISOR_COPY,
   YES_NO_ELABORATIONS,
 } from '../../src/content/fictionalFixture';
 import { ALL_SCENES } from '../../src/content/scenes';
 
-describe('fictionalFixture and 8-scene registry', () => {
-  it('defines all eight scenes in order', () => {
+describe('fictionalFixture & 7-scene privacy invariants', () => {
+  it('defines all seven approved scenes in order', () => {
     expect(ALL_SCENES.map((s) => s.id)).toEqual([
       'SC01',
       'SC02',
@@ -21,11 +20,9 @@ describe('fictionalFixture and 8-scene registry', () => {
       'SC05',
       'SC06',
       'SC07',
-      'SC08',
     ]);
     expect(JOURNEY_STAGES).toHaveLength(4);
     expect(APPLICATION_AREAS).toHaveLength(4);
-    expect(REFLECTION_PILLARS).toHaveLength(3);
   });
 
   it('uses strictly fictional identities with no personal MRANTI emails or live Jotform URLs', () => {

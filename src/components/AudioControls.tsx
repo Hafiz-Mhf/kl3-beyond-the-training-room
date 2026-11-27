@@ -26,14 +26,14 @@ export function AudioControls() {
         onClick={toggleSfx}
         aria-pressed={sfxEnabled}
         aria-label={sfxEnabled ? copy.sfxMuteAria : copy.sfxEnableAria}
-        className={`inline-flex min-h-[44px] min-w-[36px] sm:min-w-[44px] items-center justify-center gap-1.5 rounded-[10px] px-2 sm:px-2.5 text-xs font-medium transition ${
+        className={`inline-flex min-h-[44px] min-w-[36px] sm:min-w-[44px] items-center justify-center gap-1.5 rounded-[10px] px-2 sm:px-2.5 text-xs font-semibold transition ${
           sfxEnabled
-            ? 'bg-[#22D3EE]/15 text-[#22D3EE]'
-            : 'text-[#A8BDD9] hover:bg-white/[0.06] hover:text-[#F8FAFC]'
+            ? 'bg-[#E0F7FA] text-[#005F67] ring-1 ring-[#38D5E5]/60'
+            : 'text-[#52667E] hover:bg-[#E8F4FA] hover:text-[#092354]'
         }`}
       >
         {sfxEnabled ? (
-          <Volume2 className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+          <Volume2 className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
         ) : (
           <VolumeX className="h-4 w-4" aria-hidden="true" />
         )}
@@ -47,7 +47,7 @@ export function AudioControls() {
         aria-pressed={musicEnabled}
         aria-label={musicAvailable ? copy.musicToggleAria : copy.musicUnavailableAria}
         title={musicAvailable ? copy.musicToggleAria : copy.musicUnavailableTitle}
-        className="inline-flex min-h-[44px] min-w-[36px] sm:min-w-[44px] items-center justify-center gap-1.5 rounded-[10px] px-2 sm:px-2.5 text-xs font-medium text-[#A8BDD9] disabled:cursor-not-allowed disabled:opacity-45"
+        className="inline-flex min-h-[44px] min-w-[36px] sm:min-w-[44px] items-center justify-center gap-1.5 rounded-[10px] px-2 sm:px-2.5 text-xs font-semibold text-[#52667E] disabled:cursor-not-allowed disabled:opacity-45"
       >
         <Music className="h-4 w-4" aria-hidden="true" />
         <span className="hidden md:inline">{copy.musicLabel}</span>

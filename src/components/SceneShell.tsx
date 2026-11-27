@@ -30,58 +30,58 @@ export function SceneShell({ children }: SceneShellProps) {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[radial-gradient(ellipse_90%_55%_at_50%_-10%,#153175_0%,#06112E_58%,#040B1F_100%)] text-[#F8FAFC]">
+    <div className="relative min-h-[100dvh] flex flex-col bg-[linear-gradient(180deg,#F8FCFF_0%,#EFF7FC_48%,#E8F4FA_100%)] text-[#092354]">
       <AmbientBackdrop />
 
       <a
         href="#main-stage"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#22D3EE] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#06112E]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#007D87] focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
       >
         {copy.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#050E26]/90 backdrop-blur-xl shadow-[0_12px_32px_-14px_rgba(2,6,23,0.85)]">
-        {/* Top luminous hairline accent */}
+      <header className="sticky top-0 z-20 border-b border-[#D3E3ED] bg-[#F8FCFF]/92 pt-[env(safe-area-inset-top)] backdrop-blur-xl shadow-[0_10px_28px_-18px_rgba(9,35,84,0.16)]">
+        {/* Top luminous Learning-in-Motion ribbon hairline */}
         <div
           aria-hidden="true"
-          className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#22D3EE]/70 to-transparent"
+          className="h-[3px] w-full bg-gradient-to-r from-[#B5B8F5]/75 via-[#38D5E5] to-[#007D87]"
         />
 
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3">
-          {/* Interactive Brand Crest -> Home */}
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5">
+          {/* Interactive Native Brand Mark -> Home */}
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={handleGoHome}
               aria-label={copy.homeAria}
-              className="group inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-gradient-to-b from-white to-[#EEF4FF] px-3 sm:px-3.5 py-1.5 ring-1 ring-[#22D3EE]/35 shadow-[0_4px_16px_-4px_rgba(34,211,238,0.35)] transition hover:-translate-y-0.5 hover:ring-[#22D3EE]/80 active:scale-[0.98]"
+              className="group inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-2 sm:px-2.5 py-1.5 transition hover:bg-[#E8F4FA]/90 active:scale-[0.98]"
             >
               <img
                 src={mrantiLogo}
                 alt="MRANTI 30 Years"
                 width={111}
                 height={26}
-                className="h-4.5 sm:h-6 w-auto block transition-transform group-hover:scale-[1.02]"
+                className="h-5 sm:h-6 w-auto block transition-transform group-hover:scale-[1.02]"
               />
             </button>
 
             <div className="hidden sm:flex items-center gap-2.5 min-w-0">
-              <span aria-hidden="true" className="h-5 w-px bg-white/15 shrink-0" />
+              <span aria-hidden="true" className="h-5 w-px bg-[#D3E3ED] shrink-0" />
               <div className="flex items-baseline gap-1.5 truncate">
-                <span className="font-[var(--font-display)] text-sm font-bold tracking-wide text-[#22D3EE]">
+                <span className="font-[var(--font-display)] text-sm font-extrabold tracking-wide text-[#00737D]">
                   KL3
                 </span>
-                <span className="text-xs font-medium text-[#CBD5E1] truncate">
+                <span className="text-xs font-semibold text-[#52667E] truncate">
                   {copy.guideSubtitle}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Unified Architectural Control Deck */}
-          <div className="inline-flex min-h-[44px] items-center gap-1 sm:gap-1.5 rounded-2xl border border-white/12 bg-[#09183B]/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0">
+          {/* Unified Light Control Deck */}
+          <div className="inline-flex min-h-[44px] items-center gap-1 sm:gap-1.5 rounded-2xl border border-[#D3E3ED] bg-white/95 p-1 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.18)] shrink-0">
             <LanguageToggle />
-            <span aria-hidden="true" className="h-5 w-px bg-white/12 mx-0.5" />
+            <span aria-hidden="true" className="h-5 w-px bg-[#D3E3ED] mx-0.5" />
             <AudioControls />
           </div>
         </div>
@@ -91,20 +91,20 @@ export function SceneShell({ children }: SceneShellProps) {
 
       <main
         id="main-stage"
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-8 sm:py-12"
+        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:py-10"
       >
-        {children}
+        <div className="my-auto w-full">{children}</div>
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 bg-[#040B1F]/80 backdrop-blur-sm px-3 py-4">
+      <footer className="relative z-10 border-t border-[#D3E3ED] bg-white/85 backdrop-blur-sm px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <ul
           aria-label="MRANTI corporate tagline"
-          className="mx-auto flex max-w-5xl flex-nowrap items-center justify-center gap-x-2 sm:gap-x-3.5 font-[var(--font-display)] text-[9.5px] sm:text-xs font-semibold tracking-[0.05em] sm:tracking-[0.16em] text-[#E2E8F0]"
+          className="mx-auto flex max-w-5xl flex-nowrap items-center justify-center gap-x-2 sm:gap-x-3.5 font-[var(--font-display)] text-[9.5px] sm:text-xs font-bold tracking-[0.05em] sm:tracking-[0.16em] text-[#092354]"
         >
           <li className="whitespace-nowrap">WIN TOGETHER</li>
-          <li aria-hidden="true" className="h-2.5 sm:h-3 w-px shrink-0 bg-[#22D3EE]/70" />
+          <li aria-hidden="true" className="h-2.5 sm:h-3 w-px shrink-0 bg-[#007D87]/60" />
           <li className="whitespace-nowrap">BE THE CHANGE</li>
-          <li aria-hidden="true" className="h-2.5 sm:h-3 w-px shrink-0 bg-[#22D3EE]/70" />
+          <li aria-hidden="true" className="h-2.5 sm:h-3 w-px shrink-0 bg-[#007D87]/60" />
           <li className="whitespace-nowrap">ACCELERATE IMPACT</li>
         </ul>
       </footer>

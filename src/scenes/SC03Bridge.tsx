@@ -67,27 +67,27 @@ export function SC03Bridge() {
   };
 
   return (
-    <section ref={containerRef} aria-labelledby="sc03-heading" className="space-y-8">
+    <section ref={containerRef} aria-labelledby="sc03-heading" className="space-y-5 sm:space-y-8">
       <ParticleBurst trigger={burstKey} count={28} />
 
-      <div className="space-y-3 text-center">
+      <div className="space-y-2 sm:space-y-3 text-left sm:text-center">
         <KineticHeading
           id="sc03-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
-          className="text-4xl sm:text-6xl"
+          className="text-[1.875rem] leading-tight sm:text-4xl lg:text-5xl"
         />
-        <p className="mx-auto max-w-[54ch] text-base text-[#A8BDD9] sm:text-lg">{copy.subtitle}</p>
+        <p className="sm:mx-auto max-w-[54ch] text-base text-[#52667E] sm:text-lg">{copy.subtitle}</p>
       </div>
 
-      <div className="surface-depth rounded-2xl border border-white/15 bg-[radial-gradient(ellipse_at_50%_0%,#132D6B_0%,#0B1D45_65%)] p-6 sm:p-9">
-        <div className="grid items-center gap-6 md:grid-cols-[1fr_1.5fr_1fr]">
+      <div className="surface-depth rounded-2xl border border-[#D3E3ED] bg-gradient-to-b from-white to-[#F2F9FD] p-5 sm:p-9">
+        <div className="grid items-center gap-4 md:gap-6 md:grid-cols-[1fr_1.5fr_1fr]">
           <div className="flex flex-col items-center text-center space-y-2">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#22D3EE]/50 bg-[#06112E]/90 text-[#22D3EE]">
+            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#007D87]/35 bg-[#E8F4FA] text-[#007D87]">
               <GraduationCap className="h-7 w-7" aria-hidden="true" />
             </span>
-            <h2 className="text-xl font-bold text-[#F8FAFC]">{copy.trainingTitle}</h2>
-            <p className="text-sm text-[#A8BDD9]">{copy.trainingSub}</p>
+            <h2 className="text-xl font-bold text-[#092354]">{copy.trainingTitle}</h2>
+            <p className="text-sm text-[#52667E]">{copy.trainingSub}</p>
           </div>
 
           <div className="flex flex-col items-center justify-center">
@@ -102,7 +102,7 @@ export function SC03Bridge() {
                 y1="98"
                 x2="328"
                 y2="98"
-                stroke="rgba(168,189,217,0.28)"
+                stroke="#B9CFE0"
                 strokeWidth="3"
                 strokeDasharray="6 6"
               />
@@ -112,7 +112,7 @@ export function SC03Bridge() {
                     className="bridge-arc"
                     d="M12 98 Q170 8 328 98"
                     fill="none"
-                    stroke="#22D3EE"
+                    stroke="#38D5E5"
                     strokeWidth="5.5"
                     strokeDasharray="380"
                     strokeLinecap="round"
@@ -122,7 +122,7 @@ export function SC03Bridge() {
                     y1="64"
                     x2="90"
                     y2="98"
-                    stroke="#67E8F9"
+                    stroke="#007D87"
                     strokeOpacity="0.45"
                     strokeWidth="1.5"
                   />
@@ -131,7 +131,7 @@ export function SC03Bridge() {
                     y1="53"
                     x2="170"
                     y2="98"
-                    stroke="#67E8F9"
+                    stroke="#007D87"
                     strokeOpacity="0.6"
                     strokeWidth="1.5"
                   />
@@ -140,7 +140,7 @@ export function SC03Bridge() {
                     y1="64"
                     x2="250"
                     y2="98"
-                    stroke="#67E8F9"
+                    stroke="#007D87"
                     strokeOpacity="0.45"
                     strokeWidth="1.5"
                   />
@@ -150,7 +150,7 @@ export function SC03Bridge() {
                     y1="98"
                     x2="328"
                     y2="98"
-                    stroke="#2563EB"
+                    stroke="#007D87"
                     strokeWidth="5"
                     strokeDasharray="380"
                     strokeLinecap="round"
@@ -160,8 +160,8 @@ export function SC03Bridge() {
                     cx="12"
                     cy="98"
                     r="8"
-                    fill="#E0F2FE"
-                    stroke="#22D3EE"
+                    fill="#FFFFFF"
+                    stroke="#007D87"
                     strokeWidth="3"
                   />
                 </>
@@ -172,9 +172,9 @@ export function SC03Bridge() {
               <button
                 type="button"
                 onClick={handleConnect}
-                className="group btn-primary-depth mt-3 inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm sm:text-base font-semibold text-white ring-2 ring-[#22D3EE]/45 ring-offset-2 ring-offset-[#0B1D45] transition hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:scale-[0.98]"
+                className="group btn-primary-depth mt-3 inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-[#007D87] px-6 py-3 text-sm sm:text-base font-semibold text-white ring-2 ring-[#38D5E5]/55 ring-offset-2 ring-offset-white transition hover:bg-[#00646C] hover:-translate-y-0.5 active:scale-[0.98]"
               >
-                <Sparkles className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
+                <Sparkles className="h-4 w-4 text-[#C6F6FA]" aria-hidden="true" />
                 <span>{copy.connectBtn}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -188,26 +188,26 @@ export function SC03Bridge() {
             <span
               className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl border transition ${
                 connected
-                  ? 'border-[#22D3EE] bg-[#102657] text-[#22D3EE] shadow-[0_0_24px_-4px_rgba(34,211,238,0.6)]'
-                  : 'border-white/20 bg-[#06112E]/90 text-[#A8BDD9]'
+                  ? 'border-[#007D87] bg-[#E0F7FA] text-[#00646C] shadow-[0_10px_24px_-8px_rgba(0,125,135,0.34)]'
+                  : 'border-[#D3E3ED] bg-[#F4F9FC] text-[#52667E]'
               }`}
             >
               <Briefcase className="h-7 w-7" aria-hidden="true" />
             </span>
-            <h2 className="text-xl font-bold text-[#F8FAFC]">{copy.workplaceTitle}</h2>
-            <p className="text-sm text-[#A8BDD9]">{copy.workplaceSub}</p>
+            <h2 className="text-xl font-bold text-[#092354]">{copy.workplaceTitle}</h2>
+            <p className="text-sm text-[#52667E]">{copy.workplaceSub}</p>
           </div>
         </div>
 
         <div
           aria-live="polite"
           className={`mt-7 border-t pt-5 text-center transition ${
-            connected ? 'border-[#22D3EE]/40 text-[#F8FAFC]' : 'border-white/10 text-[#A8BDD9]'
+            connected ? 'border-[#007D87]/30 text-[#092354]' : 'border-[#D3E3ED] text-[#52667E]'
           }`}
         >
           {connected ? (
             <p className="mx-auto max-w-[60ch] text-base leading-relaxed">
-              <strong className="text-[#22D3EE]">{copy.definitionPrefix}</strong>{' '}
+              <strong className="text-[#00737D]">{copy.definitionPrefix}</strong>{' '}
               {copy.definitionBody}
             </p>
           ) : (

@@ -19,7 +19,7 @@ export interface LocalizedCopy {
     musicUnavailableAria: string;
     musicUnavailableTitle: string;
   };
-  scenesMeta: Record<SceneId, { title: string; shortLabel: string }>;
+  scenesMeta: Record<SceneId, { title: string; shortLabel: string; actLabel: string }>;
   sc01: {
     leadText: string;
     accentText: string;
@@ -64,6 +64,7 @@ export interface LocalizedCopy {
     chooseMoveLabel: string;
     areaTapCue: string;
     areaActiveCue: string;
+    completedBadge: string;
     lockedHint: string;
     successLead: string;
     idleHint: string;
@@ -81,36 +82,14 @@ export interface LocalizedCopy {
   sc05: {
     leadText: string;
     accentText: string;
-    subtitle: string;
-    flipHint: string;
-    flippedCounter: (count: number, total: number) => string;
-    flipFrontCta: string;
-    flipBackCta: string;
-    windowTitle: string;
-    windowNote: string;
-    monthTapHint: string;
-    pillars: readonly {
-      id: string;
-      step: string;
-      title: string;
-      prompt: string;
-      guidance: string;
-    }[];
-    months: readonly {
-      id: string;
-      label: string;
-      phase: string;
-      detail: string;
-    }[];
-  };
-  sc06: {
-    leadText: string;
-    accentText: string;
-    subtitle: string;
+    subtitleLead: string;
+    subtitleAction: string;
     steps: readonly { id: 'email' | 'details' | 'questions' | 'handoff'; label: string }[];
     simBadge: string;
     noNetworkNote: string;
     emailFromLine: string;
+    windowBannerLead: string;
+    windowBannerBody: string;
     emailIntroPrefix: string;
     emailIntroSuffix: string;
     emailLoginNote: string;
@@ -118,8 +97,11 @@ export interface LocalizedCopy {
     internalBtn: string;
     externalBtn: string;
     optionalTag: string;
-    honestyBannerLead: string;
-    honestyBannerBody: string;
+    applicationBannerLead: string;
+    applicationBannerBody: string;
+    q1Guide: string;
+    q2Guide: string;
+    q3Guide: string;
     selectOneBadge: string;
     answeredBadge: string;
     lockedHint: string;
@@ -144,7 +126,7 @@ export interface LocalizedCopy {
     ctaQuestions: string;
     ctaHandoff: string;
   };
-  sc07: {
+  sc06: {
     leadText: string;
     accentText: string;
     subtitle: string;
@@ -167,7 +149,7 @@ export interface LocalizedCopy {
     ctaReview: string;
     ctaResp: string;
   };
-  sc08: {
+  sc07: {
     leadText: string;
     accentText: string;
     subtitle: string;
@@ -201,14 +183,21 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicUnavailableTitle: 'Music slot ready — add an approved track later',
     },
     scenesMeta: {
-      SC01: { title: 'Beyond the Training Room', shortLabel: 'Start' },
-      SC02: { title: 'The Learning Journey', shortLabel: 'Journey' },
-      SC03: { title: 'Why KL3 Matters', shortLabel: 'Why KL3' },
-      SC04: { title: 'Learning in Action', shortLabel: 'In Action' },
-      SC05: { title: 'Your KL3 Assessment', shortLabel: '3 Questions' },
-      SC06: { title: 'Employee POV', shortLabel: 'Employee' },
-      SC07: { title: 'Supervisor POV', shortLabel: 'Supervisor' },
-      SC08: { title: 'Make Learning Count', shortLabel: 'Wrap Up' },
+      SC01: { title: 'Beyond the Training Room', shortLabel: 'Start', actLabel: 'Discover' },
+      SC02: { title: 'The Learning Journey', shortLabel: 'Journey', actLabel: 'Discover' },
+      SC03: { title: 'Why KL3 Matters', shortLabel: 'Why KL3', actLabel: 'Discover' },
+      SC04: { title: 'Learning in Action', shortLabel: 'In Action', actLabel: 'Explore' },
+      SC05: {
+        title: 'Self-Assessment by Employee',
+        shortLabel: 'Employee Self-Assessment',
+        actLabel: 'Experience',
+      },
+      SC06: {
+        title: 'Assessment by Supervisor',
+        shortLabel: 'Supervisor Assessment',
+        actLabel: 'Experience',
+      },
+      SC07: { title: 'Make Learning Count', shortLabel: 'Wrap Up', actLabel: 'Closing' },
     },
     sc01: {
       leadText: 'Beyond the',
@@ -220,48 +209,47 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       gateOpenAria: 'Open interactive KL3 gate',
     },
     sc02: {
-      leadText: 'Training is just',
-      accentText: 'the start.',
+      leadText: 'The Learning',
+      accentText: 'Journey',
       subtitle:
-        'Four simple steps turn a course into real impact at work. Tap any step to see what happens.',
+        'Training is just the start — apply immediately after your course across the 3-month window before your KL3 email arrives.',
       tapCue: 'Tap to view',
       activeCue: 'Viewing',
       stages: [
         {
           id: 'train',
           title: 'Train',
-          summary: 'Pick up useful skills and ideas.',
+          summary: 'Gain knowledge & skills in training.',
           detail:
-            'Attend your internal or external course and note the key takeaways that fit your daily role.',
+            'Attend your internal or external course and pick up the core knowledge, skills, and competencies for your role.',
         },
         {
           id: 'apply',
           title: 'Apply',
-          summary: 'Try them out in real work.',
+          summary: 'Start right after training (3-month window).',
           detail:
-            'Over the next few months, look for natural moments to use new methods, share tips, or smooth out tasks.',
+            'Begin applying what you learned immediately after training. The full 3-month post-training window (up to 6 months for more complex programmes) is your time to put new skills into daily work.',
         },
         {
           id: 'reflect',
           title: 'Reflect',
-          summary: 'Share what actually happened.',
+          summary: 'Receive your KL3 email after 3 months.',
           detail:
-            'Fill in a quick KL3 self-assessment on what you learned, used, and noticed — honest "No" answers are totally fine too.',
+            'Three months after completing a training programme registered by Talent Development, you receive your KL3 self-assessment email containing your learning objectives — reflect on the changes you applied at work, big or small.',
         },
         {
           id: 'validate',
           title: 'Validate',
-          summary: 'Your supervisor reviews it.',
+          summary: 'Your supervisor reviews within 3 days.',
           detail:
-            'Your immediate supervisor gets a quick notification to review your reflection and confirm workplace application.',
+            'Once you submit, your immediate supervisor receives a quick task notification to review your reflection and confirm workplace application within 3 days.',
         },
       ],
     },
     sc03: {
-      leadText: 'Knowing ≠',
-      accentText: 'Doing.',
-      subtitle:
-        "KL3 isn't about memorizing slides — tap below to connect training to everyday work.",
+      leadText: 'Why KL3',
+      accentText: 'Matters',
+      subtitle: 'Knowing ≠ Doing — tap below to connect training to everyday work.',
       trainingTitle: 'Training',
       trainingSub: 'New skills & ideas',
       workplaceTitle: 'Workplace',
@@ -276,13 +264,14 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       bridgeGapAria: 'Unconnected gap between Training and Workplace',
     },
     sc04: {
-      leadText: 'Pick your',
-      accentText: 'next move.',
+      leadText: 'Learning in',
+      accentText: 'Action',
       subtitle:
-        'Choose any workplace area below, then pick the move that shows real KL3 action on the job.',
+        'Choose a workplace area below, then pick the move that shows real KL3 action on the job.',
       chooseMoveLabel: 'Choose one option below:',
       areaTapCue: 'Tap',
       areaActiveCue: 'Selected',
+      completedBadge: 'Done',
       lockedHint: 'Pick the KL3 move above to unlock',
       successLead: "Spot on — that's KL3 in action.",
       idleHint: 'Pick one option above to unlock Continue (trying other areas is optional).',
@@ -338,92 +327,43 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
     },
     sc05: {
-      leadText: '3 quick questions.',
-      accentText: 'Honest answers only.',
-      subtitle:
-        'Flip any card to see what each question asks, then tap through the 1–3 month window below.',
-      flipHint: 'Tap or press Enter on any card to flip',
-      flippedCounter: (count, total) => `${count} of ${total} flipped`,
-      flipFrontCta: 'Flip for quick tip',
-      flipBackCta: 'Flip back',
-      windowTitle: 'Evaluation Window: 1–3 Months',
-      windowNote: 'Up to 6 months for more complex courses',
-      monthTapHint: 'Tap each month to preview',
-      pillars: [
-        {
-          id: 'learn',
-          step: '01',
-          title: 'Learn',
-          prompt: 'What did you pick up?',
-          guidance:
-            'Jot down the main skills or knowledge you gained. Check the learning objectives in your KL3 email if you need a quick refresher.',
-        },
-        {
-          id: 'apply',
-          step: '02',
-          title: 'Apply',
-          prompt: 'Did you get to use it?',
-          guidance:
-            'Pick Yes and share a quick example if you used it at work. Pick No if the chance has not come up yet — just share why honestly.',
-        },
-        {
-          id: 'impact',
-          step: '03',
-          title: 'Impact',
-          prompt: 'Did it help your work?',
-          guidance:
-            'Share any real improvement in quality, speed, or readiness — or pick No honestly if you have not noticed a change yet.',
-        },
-      ],
-      months: [
-        {
-          id: 'm1',
-          label: 'Month 1',
-          phase: 'Try It Out',
-          detail:
-            'Start testing new tips in real tasks and spot everyday moments where the training fits.',
-        },
-        {
-          id: 'm2',
-          label: 'Month 2',
-          phase: 'Use It',
-          detail:
-            'Put skills into regular practice with your team, tidy up checklists, or solve daily hiccups.',
-        },
-        {
-          id: 'm3',
-          label: 'Month 3',
-          phase: 'Reflect',
-          detail:
-            'Look back at what changed and share your honest KL3 reflection (up to 6 months for complex courses).',
-        },
-      ],
-    },
-    sc06: {
-      leadText: 'Complete your',
-      accentText: 'self-assessment',
-      subtitle: 'Walk through the employee KL3 form with sample data — no typing needed.',
+      leadText: 'Self-Assessment',
+      accentText: 'by Employee',
+      subtitleLead:
+        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development.',
+      subtitleAction:
+        'To better understand what the email looks like and how to complete your assessment, explore the interactive sample below.',
       steps: [
         { id: 'email', label: '1. Email' },
-        { id: 'details', label: '2. Details & Course' },
-        { id: 'questions', label: '3. 3 Questions' },
-        { id: 'handoff', label: '4. Handoff' },
+        { id: 'details', label: '2. Employee & Training Details' },
+        { id: 'questions', label: '3. Assessment Questions' },
+        { id: 'handoff', label: '4. Submission to Supervisor' },
       ],
       simBadge: 'Interactive Simulation · Sample Data',
       noNetworkNote: 'Nothing is saved or sent',
-      emailFromLine: 'From: Talent Development (Simulated) · Window: 1–3 months (up to 6 months for complex courses)',
+      emailFromLine:
+        'From: Talent Development (Simulated) · Sent 3 months after completing registered training (up to 6 months for complex programmes)',
+      windowBannerLead: 'Application timing:',
+      windowBannerBody:
+        'You can begin applying your learning immediately after training across the 3-month window (up to 6 months for more complex programmes).',
       emailIntroPrefix: 'Sample course:',
       emailIntroSuffix:
-        'Check your learning objectives below, then open the sample form to preview the three questions.',
+        'Review your learning objectives below as a quick refresher, then open the sample form.',
       emailLoginNote:
         'In your real email, click the official Jotform link and log in or sign up to access your assigned form.',
       branchHint: '(try switching branch)',
       internalBtn: 'Internal Training',
       externalBtn: 'External Training',
       optionalTag: '(optional)',
-      honestyBannerLead: 'Be honest —',
-      honestyBannerBody:
-        'both Yes and No are totally okay. Just share what really happened at work.',
+      applicationBannerLead: 'Every change matters, whether big or small.',
+      applicationBannerBody:
+        'Share the changes you have applied in your behaviour or work practices as a result of the training. Even small improvements count.',
+      q1Guide:
+        'Tip (Learn): Jot down the main skills or knowledge you gained during training — check the learning objectives in your KL3 email if you need a refresher.',
+      q2Guide:
+        'Tip (Apply): Select Yes to share any workplace behaviour or practice you applied since training — even small steps count — or select No if the opportunity has not come up yet.',
+      q3Guide:
+        'Tip (Impact): Select Yes to note any improvement in quality, workflow, or readiness, or select No if you have not observed a change yet.',
       selectOneBadge: 'Required · Pick one',
       answeredBadge: 'Selected',
       lockedHint: 'Answer Q2 & Q3 above to submit',
@@ -455,31 +395,31 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ctaEmail: 'Open Simulated Form',
       ctaDetails: 'Next',
       ctaQuestions: 'Submit Simulation',
-      ctaHandoff: 'Continue to Supervisor POV',
+      ctaHandoff: 'Continue to Assessment by Supervisor',
     },
-    sc07: {
-      leadText: 'Understand supervisor',
-      accentText: 'validation',
-      subtitle: 'See how your supervisor receives and reviews the exact same reflection.',
+    sc06: {
+      leadText: 'Assessment',
+      accentText: 'by Supervisor',
+      subtitle: 'See how your supervisor receives and reviews your submitted self-assessment.',
       steps: [
-        { id: 'notification', label: '1. Receive Task' },
-        { id: 'review', label: '2. Review Response' },
+        { id: 'notification', label: '1. Email Notification' },
+        { id: 'review', label: '2. Review Submission' },
         { id: 'responsibilities', label: '3. Supervisor Role' },
       ],
-      simBadge: 'Supervisor POV Simulation · Same Sample Answers',
+      simBadge: 'Supervisor Assessment Simulation · Same Sample Answers',
       conceptualTag: 'Preview only',
       slaBadge: '3-day window',
       viewTaskBtn: 'View Task',
       goToInboxBtn: 'Go to Inbox',
       goToInboxTitle: 'Local simulation only — tap View Task to preview the summary',
       emailHelper:
-        'Tap View Task above to preview the submitted sample reflection carried over from SC06.',
+        'Tap View Task above to preview the submitted sample reflection carried over from your employee walkthrough.',
       lockedHint: 'Click "View Task" above to continue',
       trainingFieldLabel: 'Training',
       q1SummaryLabel: 'Q1 · What They Learned',
       q2SummaryLabel: 'Q2 · Applied at Work:',
       q3SummaryLabel: 'Q3 · Helped Job Performance:',
-      respHeading: 'Supervisor Validation Responsibilities',
+      respHeading: 'Supervisor Assessment Responsibilities',
       responsibilities: [
         {
           title: '1. Confirm Workplace Application',
@@ -497,15 +437,15 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ctaReview: 'Review Responsibilities',
       ctaResp: 'Continue',
     },
-    sc08: {
+    sc07: {
       leadText: 'Make Learning',
       accentText: 'Count.',
       subtitle: 'Every training is a chance to make daily work a little smoother and smarter.',
       pillars: ['Learn', 'Apply', 'Impact'],
       takeaways: [
-        'KL3 looks at real action at work, not just attending a course.',
-        'Both Yes and No are totally okay when explained honestly.',
-        'Your quick reflection covers Learn, Apply, and Impact via your official email.',
+        'Start applying what you learned immediately after training across the 3-month window.',
+        'Every change matters. Even small improvements in your behaviour or work practices count.',
+        'After 3 months (up to 6 months for complex courses), open your KL3 email with learning objectives to reflect.',
         'Immediate supervisors review and validate within 3 days of receipt.',
       ],
       nextStepHeading: 'Ready for your official assessment?',
@@ -536,14 +476,21 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicUnavailableTitle: 'Slot muzik sedia — muat naik trek rasmi kemudian',
     },
     scenesMeta: {
-      SC01: { title: 'Dari Teori ke Praktik', shortLabel: 'Mula' },
-      SC02: { title: 'Perjalanan Pembelajaran', shortLabel: 'Perjalanan' },
-      SC03: { title: 'Kenapa KL3 Penting', shortLabel: 'Kenapa KL3' },
-      SC04: { title: 'Ilmu Dalam Tindakan', shortLabel: 'Tindakan' },
-      SC05: { title: 'Penilaian KL3 Anda', shortLabel: '3 Soalan' },
-      SC06: { title: 'Perspektif Staf', shortLabel: 'Staf' },
-      SC07: { title: 'Perspektif Pengurus', shortLabel: 'Pengurus' },
-      SC08: { title: 'Jadikan Ilmu Bermakna', shortLabel: 'Tamat' },
+      SC01: { title: 'Dari Teori ke Praktik', shortLabel: 'Mula', actLabel: 'Kenali' },
+      SC02: { title: 'Perjalanan Pembelajaran', shortLabel: 'Perjalanan', actLabel: 'Kenali' },
+      SC03: { title: 'Kenapa KL3 Penting', shortLabel: 'Kenapa KL3', actLabel: 'Kenali' },
+      SC04: { title: 'Ilmu Dalam Tindakan', shortLabel: 'Tindakan', actLabel: 'Teroka' },
+      SC05: {
+        title: 'Penilaian Kendiri oleh Staf',
+        shortLabel: 'Penilaian Kendiri Staf',
+        actLabel: 'Simulasi',
+      },
+      SC06: {
+        title: 'Penilaian oleh Pengurus',
+        shortLabel: 'Penilaian Pengurus',
+        actLabel: 'Simulasi',
+      },
+      SC07: { title: 'Jadikan Ilmu Bermakna', shortLabel: 'Tamat', actLabel: 'Penutup' },
     },
     sc01: {
       leadText: 'Dari Teori',
@@ -555,48 +502,47 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       gateOpenAria: 'Buka pintu interaktif KL3',
     },
     sc02: {
-      leadText: 'Latihan baru',
-      accentText: 'permulaan.',
+      leadText: 'Perjalanan',
+      accentText: 'Pembelajaran',
       subtitle:
-        'Empat langkah ringkas untuk tukar kursus jadi impak kerja sebenar. Klik mana-mana langkah untuk lihat.',
+        'Latihan baru permulaan — mula amalkan serta-merta sepanjang tempoh 3 bulan sebelum e-mel KL3 anda tiba.',
       tapCue: 'Klik untuk lihat',
       activeCue: 'Dipilih',
       stages: [
         {
           id: 'train',
           title: 'Belajar',
-          summary: 'Dapat ilmu dan kemahiran baru.',
+          summary: 'Dapat ilmu & kemahiran semasa kursus.',
           detail:
-            'Hadiri latihan dalaman atau luaran dan catat perkara penting yang relevan dengan tugas harian anda.',
+            'Hadiri latihan dalaman atau luaran dan pelajari ilmu, kemahiran serta kompetensi teras yang relevan dengan tugas anda.',
         },
         {
           id: 'apply',
           title: 'Amalkan',
-          summary: 'Cuba guna dalam kerja sebenar.',
+          summary: 'Mula sejurus selepas kursus (tempoh 3 bulan).',
           detail:
-            'Dalam beberapa bulan selepas kursus, cari peluang biasa di pejabat untuk guna teknik baru atau kongsi dengan rakan.',
+            'Anda boleh mula guna ilmu latihan serta-merta selepas tamat kursus. Sepanjang tempoh 3 bulan (sehingga 6 bulan bagi kursus lebih kompleks) adalah ruang untuk mempraktikkannya di tempat kerja.',
         },
         {
           id: 'reflect',
           title: 'Refleksi',
-          summary: 'Kongsi apa yang benar-benar berlaku.',
+          summary: 'Terima e-mel KL3 selepas 3 bulan.',
           detail:
-            'Lengkapkan penilaian kendiri KL3 tentang apa yang dipelajari dan diamalkan — jawapan "Tidak" pun okay kalau belum sempat guna.',
+            'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 beserta objektif pembelajaran — kongsikan perubahan yang telah anda amalkan di tempat kerja, sama ada besar atau kecil.',
         },
         {
           id: 'validate',
           title: 'Semakan',
-          summary: 'Pengurus semak dan sahkan.',
+          summary: 'Pengurus semak dalam tempoh 3 hari.',
           detail:
-            'Pengurus anda akan terima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja.',
+            'Selepas anda hantar, pengurus anda menerima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja dalam tempoh 3 hari.',
         },
       ],
     },
     sc03: {
-      leadText: 'Tahu ≠',
-      accentText: 'Buat.',
-      subtitle:
-        'KL3 bukan sekadar hafal slaid — klik butang di bawah untuk sambung ilmu ke kerja sebenar.',
+      leadText: 'Kenapa KL3',
+      accentText: 'Penting',
+      subtitle: 'Tahu ≠ Buat — klik butang di bawah untuk sambung ilmu ke kerja sebenar.',
       trainingTitle: 'Latihan',
       trainingSub: 'Ilmu & kemahiran baru',
       workplaceTitle: 'Tempat Kerja',
@@ -611,13 +557,14 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       bridgeGapAria: 'Jurang antara Latihan dan Tempat Kerja belum disambung',
     },
     sc04: {
-      leadText: 'Pilih langkah',
-      accentText: 'kerja anda.',
+      leadText: 'Ilmu Dalam',
+      accentText: 'Tindakan',
       subtitle:
-        'Pilih mana-mana bidang di bawah, kemudian pilih tindakan yang tunjukkan aplikasi KL3 sebenar.',
+        'Pilih satu bidang kerja di bawah, kemudian pilih tindakan yang tunjukkan aplikasi KL3 sebenar.',
       chooseMoveLabel: 'Pilih satu tindakan di bawah:',
       areaTapCue: 'Klik',
       areaActiveCue: 'Dipilih',
+      completedBadge: 'Selesai',
       lockedHint: 'Pilih tindakan KL3 di atas untuk teruskan',
       successLead: 'Tepat sekali — inilah KL3 dalam tindakan.',
       idleHint: 'Pilih satu tindakan di atas untuk buka butang Teruskan (bidang lain pilihan saja).',
@@ -673,93 +620,43 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
     },
     sc05: {
-      leadText: '3 soalan ringkas.',
-      accentText: 'Jawab dengan jujur.',
-      subtitle:
-        'Pusing kad untuk lihat maksud setiap soalan, kemudian klik tempoh 1–3 bulan di bawah.',
-      flipHint: 'Klik atau tekan Enter pada mana-mana kad untuk pusing',
-      flippedCounter: (count, total) => `${count} daripada ${total} dibuka`,
-      flipFrontCta: 'Pusing untuk tips',
-      flipBackCta: 'Pusing semula',
-      windowTitle: 'Tempoh Penilaian: 1–3 Bulan',
-      windowNote: 'Sehingga 6 bulan bagi kursus yang lebih kompleks',
-      monthTapHint: 'Klik setiap bulan untuk lihat',
-      pillars: [
-        {
-          id: 'learn',
-          step: '01',
-          title: 'Belajar',
-          prompt: 'Apa yang anda dapat?',
-          guidance:
-            'Ringkaskan ilmu atau kemahiran utama yang dipelajari. Rujuk objektif pembelajaran dalam e-mel KL3 anda kalau perlu.',
-        },
-        {
-          id: 'apply',
-          step: '02',
-          title: 'Amalkan',
-          prompt: 'Dah sempat guna?',
-          guidance:
-            'Pilih Ya dan kongsikan contoh ringkas jika dah guna di tempat kerja. Pilih Tidak jika belum ada peluang — nyatakan saja sebabnya dengan jujur.',
-        },
-        {
-          id: 'impact',
-          step: '03',
-          title: 'Impak',
-          prompt: 'Ada kesan pada kerja?',
-          guidance:
-            'Kongsikan peningkatan kualiti, kelancaran, atau kesiapsiagaan kerja — atau pilih Tidak secara jujur jika belum nampak perubahan.',
-        },
-      ],
-      months: [
-        {
-          id: 'm1',
-          label: 'Bulan 1',
-          phase: 'Cuba Dulu',
-          detail:
-            'Mula cuba teknik baru dalam tugasan harian dan cari situasi kerja yang sesuai.',
-        },
-        {
-          id: 'm2',
-          label: 'Bulan 2',
-          phase: 'Amalkan',
-          detail:
-            'Guna kemahiran secara konsisten bersama pasukan, kemas kini senarai semak, atau selesaikan isu kerja.',
-        },
-        {
-          id: 'm3',
-          label: 'Bulan 3',
-          phase: 'Refleksi',
-          detail:
-            'Imbas semula apa yang bertambah baik dan isi refleksi KL3 anda dengan jujur (sehingga 6 bulan bagi kursus kompleks).',
-        },
-      ],
-    },
-    sc06: {
-      leadText: 'Lengkapkan',
-      accentText: 'penilaian kendiri',
-      subtitle: 'Cuba aliran borang KL3 staf guna data contoh — tak perlu menaip.',
+      leadText: 'Penilaian Kendiri',
+      accentText: 'oleh Staf',
+      subtitleLead:
+        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development.',
+      subtitleAction:
+        'Untuk lebih memahami rupa e-mel tersebut dan cara melengkapkan penilaian anda, terokai simulasi interaktif di bawah.',
       steps: [
         { id: 'email', label: '1. E-mel' },
-        { id: 'details', label: '2. Maklumat & Kursus' },
-        { id: 'questions', label: '3. 3 Soalan' },
-        { id: 'handoff', label: '4. Hantar' },
+        { id: 'details', label: '2. Maklumat Staf & Latihan' },
+        { id: 'questions', label: '3. Soalan Penilaian' },
+        { id: 'handoff', label: '4. Penghantaran ke Pengurus' },
       ],
       simBadge: 'Simulasi Interaktif · Data Contoh',
       noNetworkNote: 'Tiada data disimpan atau dihantar',
       emailFromLine:
-        'Daripada: Talent Development (Simulasi) · Tempoh: 1–3 bulan (sehingga 6 bulan bagi kursus kompleks)',
+        'Daripada: Talent Development (Simulasi) · Dihantar 3 bulan selepas tamat latihan berdaftar (sehingga 6 bulan bagi kursus kompleks)',
+      windowBannerLead: 'Tempoh aplikasi:',
+      windowBannerBody:
+        'Anda boleh mula guna ilmu latihan serta-merta selepas tamat kursus sepanjang tempoh 3 bulan (sehingga 6 bulan bagi program lebih kompleks).',
       emailIntroPrefix: 'Contoh kursus:',
       emailIntroSuffix:
-        'Semak objektif pembelajaran di bawah, kemudian buka borang simulasi untuk lihat tiga soalan refleksi.',
+        'Semak objektif pembelajaran di bawah sebagai rujukan ringkas, kemudian buka borang simulasi.',
       emailLoginNote:
         'Dalam e-mel sebenar, klik pautan Jotform rasmi dan log masuk atau daftar untuk akses borang anda.',
       branchHint: '(cuba tukar jenis kursus)',
       internalBtn: 'Latihan Dalaman',
       externalBtn: 'Latihan Luaran',
       optionalTag: '(pilihan)',
-      honestyBannerLead: 'Jawab dengan jujur —',
-      honestyBannerBody:
-        'jawapan Ya atau Tidak dua-dua okay. Kongsikan saja situasi sebenar kerja anda.',
+      applicationBannerLead: 'Setiap perubahan bermakna, sama ada besar atau kecil.',
+      applicationBannerBody:
+        'Kongsikan perubahan yang telah anda laksanakan dalam tingkah laku atau amalan kerja hasil daripada latihan yang diikuti. Penambahbaikan kecil juga diambil kira.',
+      q1Guide:
+        'Tips (Belajar): Ringkaskan ilmu atau kemahiran utama yang dipelajari semasa kursus — rujuk objektif pembelajaran dalam e-mel KL3 jika perlu.',
+      q2Guide:
+        'Tips (Amalkan): Pilih Ya untuk kongsikan sebarang tingkah laku atau amalan kerja yang diterapkan selepas latihan — langkah kecil pun bermakna — atau pilih Tidak jika belum berpeluang.',
+      q3Guide:
+        'Tips (Impak): Pilih Ya untuk catatkan sebarang peningkatan kualiti, aliran kerja, atau kesiapsiagaan, atau pilih Tidak jika belum nampak perubahan.',
       selectOneBadge: 'Wajib · Pilih satu',
       answeredBadge: 'Dipilih',
       lockedHint: 'Jawab S2 & S3 di atas untuk hantar',
@@ -791,31 +688,31 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ctaEmail: 'Buka Borang Simulasi',
       ctaDetails: 'Seterusnya',
       ctaQuestions: 'Hantar Simulasi',
-      ctaHandoff: 'Lihat Perspektif Pengurus',
+      ctaHandoff: 'Teruskan ke Penilaian Pengurus',
     },
-    sc07: {
-      leadText: 'Fahami semakan',
-      accentText: 'pengurus anda',
-      subtitle: 'Lihat bagaimana pengurus anda terima dan semak jawapan yang sama.',
+    sc06: {
+      leadText: 'Penilaian',
+      accentText: 'oleh Pengurus',
+      subtitle: 'Lihat bagaimana pengurus anda menerima dan menyemak penilaian kendiri yang dihantar.',
       steps: [
-        { id: 'notification', label: '1. Terima Tugasan' },
+        { id: 'notification', label: '1. Notifikasi E-mel' },
         { id: 'review', label: '2. Semak Jawapan' },
         { id: 'responsibilities', label: '3. Peranan Pengurus' },
       ],
-      simBadge: 'Simulasi Perspektif Pengurus · Jawapan Contoh Sama',
+      simBadge: 'Simulasi Penilaian Pengurus · Jawapan Contoh Sama',
       conceptualTag: 'Pratonton konsep saja',
       slaBadge: 'Tempoh 3 hari',
       viewTaskBtn: 'View Task',
       goToInboxBtn: 'Go to Inbox',
       goToInboxTitle: 'Simulasi setempat saja — klik View Task untuk lihat ringkasan jawapan',
       emailHelper:
-        'Klik View Task di atas untuk lihat ringkasan jawapan contoh yang dibawa dari langkah sebelum ini.',
+        'Klik View Task di atas untuk lihat ringkasan jawapan contoh yang dibawa dari simulasi staf sebelum ini.',
       lockedHint: 'Klik "View Task" di atas untuk teruskan',
       trainingFieldLabel: 'Latihan',
       q1SummaryLabel: 'S1 · Ilmu Yang Dipelajari',
       q2SummaryLabel: 'S2 · Diamalkan di Tempat Kerja:',
       q3SummaryLabel: 'S3 · Bantu Prestasi Kerja:',
-      respHeading: 'Tanggungjawab Pengesahan Pengurus',
+      respHeading: 'Tanggungjawab Penilaian Pengurus',
       responsibilities: [
         {
           title: '1. Sahkan Aplikasi di Tempat Kerja',
@@ -833,23 +730,21 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ctaReview: 'Lihat Peranan Pengurus',
       ctaResp: 'Teruskan',
     },
-    sc08: {
+    sc07: {
       leadText: 'Jadikan Ilmu',
       accentText: 'Bermakna.',
-      subtitle:
-        'Setiap latihan adalah peluang untuk mudahkan dan mantapkan cara kita bekerja.',
+      subtitle: 'Setiap latihan adalah peluang untuk mudahkan dan mantapkan cara kita bekerja.',
       pillars: ['Belajar', 'Amalkan', 'Impak'],
       takeaways: [
-        'KL3 lihat tindakan sebenar di tempat kerja, bukan sekadar hadir kursus.',
-        'Jawapan Ya atau Tidak dua-dua okay selagi diterangkan dengan jujur.',
-        'Refleksi ringkas merangkumi Belajar, Amalkan, dan Impak melalui e-mel rasmi anda.',
+        'Mula amalkan ilmu sejurus selepas latihan sepanjang tempoh aplikasi 3 bulan.',
+        'Setiap perubahan bermakna. Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
+        'Selepas 3 bulan (sehingga 6 bulan bagi kursus kompleks), buka e-mel KL3 bersama objektif pembelajaran untuk refleksi.',
         'Pengurus anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
       ],
       nextStepHeading: 'Sedia untuk penilaian rasmi anda?',
       nextStepBody:
         'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Semakan pengurus menyusul selepas anda menghantar borang.',
-      disclaimer:
-        'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',
+      disclaimer: 'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',
       replayCta: 'Ulang Semula Panduan',
     },
   },
@@ -858,4 +753,3 @@ export const COPY: Record<Locale, LocalizedCopy> = {
 export function getCopy(locale: Locale): LocalizedCopy {
   return COPY[locale];
 }
-

@@ -15,7 +15,7 @@ export const BOMBA_SAMPLE = {
   externalDate: '08-11-2026',
   displayDateRange: '11–13 August 2026',
   externalOtherProgramme: 'External Fire Safety & Emergency Response Workshop',
-  evaluationWindow: '1–3 months after training (up to 6 months for complex programmes)',
+  evaluationWindow: '3 months after training (up to 6 months for complex programmes)',
   objectives: [
     'Understand fire safety principles, regulations and emergency response procedures.',
     'Apply practical firefighting techniques and safely operate fire safety equipment.',
@@ -36,16 +36,16 @@ export const JOURNEY_STAGES = [
   {
     id: 'apply',
     title: 'Apply',
-    summary: 'Put what you learned into practice.',
+    summary: 'Start applying right after training.',
     detail:
-      'Look for everyday opportunities over the following months to use new techniques, share insights, or improve tasks.',
+      'Put your new knowledge and skills into practice immediately after training across the full 3-month workplace application window (up to 6 months for more complex programmes).',
   },
   {
     id: 'reflect',
     title: 'Reflect',
-    summary: 'Evaluate how you applied your learning.',
+    summary: 'Receive your KL3 email after 3 months.',
     detail:
-      'Complete your KL3 self-assessment honestly across Learn, Apply, and Impact — both Yes and No are valid.',
+      'Three months after completing a training programme registered by Talent Development, open your KL3 email containing your learning objectives and share the changes you applied at work, big or small.',
   },
   {
     id: 'validate',
@@ -116,57 +116,6 @@ export const APPLICATION_AREAS: readonly {
   },
 ] as const;
 
-export const REFLECTION_PILLARS = [
-  {
-    id: 'learn',
-    step: '01',
-    title: 'Learn',
-    prompt: 'What did you learn?',
-    guidance:
-      'Summarise the core knowledge, skills, or competencies you gained. Refer to the learning objectives listed in your KL3 email.',
-  },
-  {
-    id: 'apply',
-    step: '02',
-    title: 'Apply',
-    prompt: 'How did you apply it?',
-    guidance:
-      'Select Yes if you demonstrated the learning at work and describe how. Select No if you have not yet had the opportunity, and explain the context.',
-  },
-  {
-    id: 'impact',
-    step: '03',
-    title: 'Impact',
-    prompt: 'What changed or improved?',
-    guidance:
-      'Describe observable improvements in quality, efficiency, or preparedness — or select No honestly if no performance change has been observed yet.',
-  },
-] as const;
-
-export const MONTH_PHASES = [
-  {
-    id: 'm1',
-    label: 'Month 1',
-    phase: 'Practise',
-    detail:
-      'Start testing new techniques in real tasks and spot everyday moments where training applies.',
-  },
-  {
-    id: 'm2',
-    label: 'Month 2',
-    phase: 'Apply',
-    detail:
-      'Demonstrate skills consistently with your team, refine checklists, or tackle recurring issues.',
-  },
-  {
-    id: 'm3',
-    label: 'Month 3',
-    phase: 'Reflect',
-    detail:
-      'Review what changed in your daily work and complete your KL3 self-assessment honestly (up to 6 months for complex programmes).',
-  },
-] as const;
-
 export const JOTFORM_COPY = {
   formTitle: 'Level 3 Kirkpatrick Self Evaluation Form',
   formSubtitle: 'Borang penilaian Kirkpatrick Tahap 3',
@@ -227,8 +176,8 @@ export const SUPERVISOR_COPY = {
 } as const;
 
 export const CLOSING_TAKEAWAYS = [
-  'KL3 measures visible workplace application, not just attendance.',
-  'Both Yes and No answers are valid when explained honestly.',
-  'Self-assessment covers Learn, Apply, and Impact via your official email.',
+  'Start applying what you learned immediately after training across the 3-month window.',
+  'Every change matters. Even small improvements in your behaviour or work practices count.',
+  'After 3 months (up to 6 months for complex courses), open your KL3 email with learning objectives to reflect.',
   'Immediate supervisors review and validate within 3 days of receipt.',
 ] as const;

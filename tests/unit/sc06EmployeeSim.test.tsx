@@ -3,15 +3,15 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../../src/App';
 
-describe('Full 8-scene user journey in ENG and BM', () => {
-  it('navigates SC01 through SC08 in ENG including SC04 Make Your Move, SC05 3D flips, SC06->SC07 carry-over, and Replay', async () => {
+describe('Full 7-scene user journey in ENG and BM', () => {
+  it('navigates SC01 through SC07 in ENG including SC04 -> SC05 direct transition, SC05->SC06 carry-over, and Replay', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     // SC01 -> SC02
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
     expect(
-      await screen.findByRole('heading', { name: /Training is just the start/i }),
+      await screen.findByRole('heading', { name: /The Learning Journey/i }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
@@ -20,7 +20,7 @@ describe('Full 8-scene user journey in ENG and BM', () => {
     expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
-    // SC04 Make Your Move
+    // SC04 Make Your Move -> direct to SC05 Employee Self-Assessment
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
     await user.click(screen.getByRole('button', { name: /Save the training slides/i }));
     expect(screen.getByText(/KL3 looks for real action at work/i)).toBeInTheDocument();
@@ -30,17 +30,13 @@ describe('Full 8-scene user journey in ENG and BM', () => {
     expect(screen.getByText(/Spot on — that's KL3 in action/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
-    // SC05 3D Flip + Month selector -> SC06
+    // SC05 Employee Email -> Details (External) -> Questions (No, Yes) -> Submission
     expect(
-      screen.getByRole('heading', { name: /3 quick questions\. Honest answers only/i }),
+      screen.getByRole('heading', { name: /Self-Assessment by Employee/i }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Learn: What did you pick up/i }));
-    expect(screen.getByText(/1 of 3 flipped/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Month 3/i }));
-    expect(screen.getByText(/Month 3 · Reflect:/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /^Continue$/i }));
-
-    // SC06 Email -> Details (External) -> Questions (No, Yes) -> Handoff
+    expect(
+      screen.getByText(/registered by Talent Development/i),
+    ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Open Simulated Form/i }));
     await user.click(screen.getByRole('button', { name: /External Training/i }));
     expect(screen.getByLabelText(/if not listed above/i)).toBeInTheDocument();
@@ -53,8 +49,8 @@ describe('Full 8-scene user journey in ENG and BM', () => {
     await user.click(screen.getByRole('button', { name: /Submit Simulation/i }));
     expect(screen.getByText(/Simulation Complete — No data was sent/i)).toBeInTheDocument();
 
-    // SC06 -> SC07 Supervisor POV
-    await user.click(screen.getByRole('button', { name: /Continue to Supervisor POV/i }));
+    // SC05 -> SC06 Assessment by Supervisor
+    await user.click(screen.getByRole('button', { name: /Continue to Assessment by Supervisor/i }));
     expect(screen.getByText(/A task is assigned to you\./i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^View Task$/i }));
 
@@ -62,9 +58,9 @@ describe('Full 8-scene user journey in ENG and BM', () => {
     expect(screen.getByText(/more confident spotting potential fire hazards/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Review Responsibilities/i }));
-    expect(screen.getByText(/Supervisor Validation Responsibilities/i)).toBeInTheDocument();
+    expect(screen.getByText(/Supervisor Assessment Responsibilities/i)).toBeInTheDocument();
 
-    // SC07 -> SC08 Closing -> Replay
+    // SC06 -> SC07 Closing -> Replay
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(screen.getByRole('heading', { name: /Make Learning Count/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Replay Experience/i }));
@@ -79,7 +75,7 @@ describe('Full 8-scene user journey in ENG and BM', () => {
     expect(screen.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Mula Sekarang/i }));
     expect(
-      await screen.findByRole('heading', { name: /Latihan baru permulaan/i }),
+      await screen.findByRole('heading', { name: /Perjalanan Pembelajaran/i }),
     ).toBeInTheDocument();
   });
 });

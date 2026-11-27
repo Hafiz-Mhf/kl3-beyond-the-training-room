@@ -17,7 +17,7 @@ function ShellHarness() {
 }
 
 describe('SceneShell', () => {
-  it('renders clickable MRANTI logo returning home, ENG/BM switcher, 8-step progress, and off-by-default audio toggles', async () => {
+  it('renders clickable MRANTI logo returning home, ENG/BM switcher, 7-step progress, and off-by-default audio toggles', async () => {
     const user = userEvent.setup();
     render(
       <ExperienceProvider>
@@ -27,7 +27,7 @@ describe('SceneShell', () => {
 
     expect(screen.getByAltText(/MRANTI/i)).toBeInTheDocument();
     expect(screen.getByText(/Quick Guide/i)).toBeInTheDocument();
-    expect(screen.getByText(/Step 1 of 8/i)).toBeInTheDocument();
+    expect(screen.getByText(/Step 1 of 7/i)).toBeInTheDocument();
 
     // Advance to SC02 then click MRANTI logo -> returns to SC01
     await user.click(screen.getByRole('button', { name: /Go SC02/i }));

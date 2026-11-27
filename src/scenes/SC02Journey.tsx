@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react';
 import {
   Briefcase,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   ClipboardCheck,
   GraduationCap,
@@ -12,6 +13,7 @@ import {
 import { getCopy } from '../content/i18n';
 import { useExperience } from '../state/ExperienceContext';
 import { playSfx } from '../audio/audioEngine';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
 
@@ -21,6 +23,7 @@ const STAGE_ICONS = [GraduationCap, Briefcase, ClipboardCheck, ShieldCheck] as c
 
 export function SC02Journey() {
   const { state, dispatch } = useExperience();
+  const isTabletOrDesktop = useMediaQuery('(min-width: 640px)');
   const containerRef = useRef<HTMLElement>(null);
   const [selectedStageId, setSelectedStageId] = useState<string>('train');
   const fullCopy = getCopy(state.locale);
@@ -44,99 +47,170 @@ export function SC02Journey() {
   const selectedStage = copy.stages.find((s) => s.id === selectedStageId) ?? copy.stages[0];
 
   return (
-    <section ref={containerRef} aria-labelledby="sc02-heading" className="space-y-8">
-      <div className="space-y-3 text-center">
+    <section ref={containerRef} aria-labelledby="sc02-heading" className="space-y-5 sm:space-y-8">
+      <div className="space-y-2 sm:space-y-3 text-left sm:text-center">
         <KineticHeading
           id="sc02-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
-          className="text-3xl sm:text-5xl"
+          className="text-[1.875rem] leading-tight sm:text-4xl lg:text-5xl"
         />
-        <p className="mx-auto max-w-[54ch] text-base text-[#A8BDD9] sm:text-lg">{copy.subtitle}</p>
+        <p className="sm:mx-auto max-w-[54ch] text-base text-[#52667E] sm:text-lg">
+          {copy.subtitle}
+        </p>
       </div>
 
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="hidden lg:block absolute top-11 left-[10%] right-[10%] h-1 overflow-hidden rounded-full bg-white/10"
-        >
-          <div className="animate-pulse-sweep h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent" />
-        </div>
+      {isTabletOrDesktop ? (
+        <>
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-11 left-[10%] right-[10%] h-1 overflow-hidden rounded-full bg-[#D3E3ED]"
+            >
+              <div className="animate-pulse-sweep h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#38D5E5] to-transparent" />
+            </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {copy.stages.map((stage, idx) => {
+                const Icon = STAGE_ICONS[idx]!;
+                const isSelected = selectedStageId === stage.id;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      playSfx('select', state.audio.sfxEnabled);
+                      setSelectedStageId(stage.id);
+                    }}
+                    className={`group journey-node relative z-10 flex min-h-[164px] flex-col items-start justify-between rounded-2xl border p-5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] ${
+                      isSelected
+                        ? 'border-[#007D87] bg-[#F2FBFD] ring-1 ring-[#007D87]/20 surface-depth'
+                        : 'border-[#D3E3ED] bg-white hover:border-[#007D87]/55 hover:bg-[#F8FCFF] shadow-[0_6px_18px_-10px_rgba(9,35,84,0.12)]'
+                    }`}
+                  >
+                    <div className="flex w-full items-center justify-between">
+                      <span
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition ${
+                          isSelected
+                            ? 'border-[#007D87] bg-[#007D87] text-white'
+                            : 'border-[#B9DCEB] bg-[#E8F4FA] text-[#007D87]'
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="tabular-nums-ui text-xs font-semibold text-[#52667E]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <div className="mt-4 space-y-1">
+                      <h2 className="text-lg font-bold text-[#092354]">{stage.title}</h2>
+                      <p className="text-sm leading-snug text-[#52667E]">{stage.summary}</p>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold transition ${
+                        isSelected
+                          ? 'text-[#006B74]'
+                          : 'text-[#006B74] group-hover:text-[#00555D]'
+                      }`}
+                    >
+                      {isSelected ? (
+                        <>
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          <span>{copy.activeCue}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{copy.tapCue}</span>
+                          <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            aria-live="polite"
+            className="surface-depth rounded-2xl border border-[#007D87]/30 bg-white px-5 py-4 text-sm leading-relaxed text-[#092354]"
+          >
+            {selectedStage && (
+              <p>
+                <strong className="text-[#00737D]">{selectedStage.title}:</strong>{' '}
+                {selectedStage.detail}
+              </p>
+            )}
+          </div>
+        </>
+      ) : (
+        /* Mobile (<640px): Inline expandable stage cards — zero scrolling past other cards */
+        <div className="space-y-2.5">
           {copy.stages.map((stage, idx) => {
             const Icon = STAGE_ICONS[idx]!;
             const isSelected = selectedStageId === stage.id;
+            const panelId = `sc02-stage-${stage.id}`;
             return (
-              <button
+              <div
                 key={stage.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => {
-                  playSfx('select', state.audio.sfxEnabled);
-                  setSelectedStageId(stage.id);
-                }}
-                className={`group journey-node relative z-10 flex min-h-[164px] flex-col items-start justify-between rounded-2xl border p-5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] ${
+                className={`journey-node rounded-2xl border transition ${
                   isSelected
-                    ? 'border-[#22D3EE] bg-[#102657] surface-depth'
-                    : 'border-white/15 bg-[#0B1D45]/95 hover:border-[#22D3EE]/60 hover:bg-[#0E2250]'
+                    ? 'border-[#007D87] bg-[#F2FBFD] surface-depth'
+                    : 'border-[#D3E3ED] bg-white hover:border-[#007D87]/55 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]'
                 }`}
               >
-                <div className="flex w-full items-center justify-between">
+                <button
+                  type="button"
+                  aria-expanded={isSelected}
+                  aria-controls={panelId}
+                  onClick={() => {
+                    playSfx('select', state.audio.sfxEnabled);
+                    setSelectedStageId(stage.id);
+                  }}
+                  className="flex w-full min-h-[64px] items-center gap-3.5 p-4 text-left"
+                >
                   <span
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition ${
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
                       isSelected
-                        ? 'border-[#22D3EE] bg-[#06112E] text-[#22D3EE]'
-                        : 'border-white/15 bg-[#06112E]/80 text-[#22D3EE]'
+                        ? 'border-[#007D87] bg-[#007D87] text-white'
+                        : 'border-[#B9DCEB] bg-[#E8F4FA] text-[#007D87]'
                     }`}
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="tabular-nums-ui text-xs font-semibold text-[#A8BDD9]">
-                    0{idx + 1}
-                  </span>
-                </div>
-                <div className="mt-4 space-y-1">
-                  <h2 className="text-lg font-bold text-[#F8FAFC]">{stage.title}</h2>
-                  <p className="text-sm leading-snug text-[#A8BDD9]">{stage.summary}</p>
-                </div>
-                <div
-                  aria-hidden="true"
-                  className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold transition ${
-                    isSelected
-                      ? 'text-[#22D3EE]'
-                      : 'text-[#67E8F9]/85 group-hover:text-[#22D3EE]'
-                  }`}
-                >
-                  {isSelected ? (
-                    <>
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>{copy.activeCue}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>{copy.tapCue}</span>
-                      <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
-                </div>
-              </button>
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex items-center gap-2">
+                      <span className="tabular-nums-ui text-xs font-semibold text-[#00737D]">
+                        0{idx + 1}
+                      </span>
+                      <h2 className="text-base font-bold text-[#092354]">{stage.title}</h2>
+                    </div>
+                    <p className="text-xs leading-snug text-[#52667E]">{stage.summary}</p>
+                  </div>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-5 w-5 shrink-0 text-[#52667E] transition-transform duration-200 ${
+                      isSelected ? 'rotate-180 text-[#007D87]' : ''
+                    }`}
+                  />
+                </button>
+
+                {isSelected && (
+                  <div
+                    id={panelId}
+                    aria-live="polite"
+                    className="border-t border-[#007D87]/20 bg-white/85 px-4 pb-4 pt-3 text-sm leading-relaxed text-[#092354] rounded-b-2xl"
+                  >
+                    <strong className="text-[#00737D]">{stage.title}:</strong> {stage.detail}
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
-      </div>
-
-      <div
-        aria-live="polite"
-        className="rounded-2xl border border-[#22D3EE]/40 bg-[#0B1D45]/90 px-5 py-4 text-sm leading-relaxed text-[#F8FAFC]"
-      >
-        {selectedStage && (
-          <p>
-            <strong className="text-[#22D3EE]">{selectedStage.title}:</strong>{' '}
-            {selectedStage.detail}
-          </p>
-        )}
-      </div>
+      )}
 
       <NavigationBar
         showBack
