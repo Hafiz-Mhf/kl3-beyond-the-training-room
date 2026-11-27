@@ -1,6 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import gsap from 'gsap';
 import mrantiLogo from '../assets/brand/mranti-logo.png';
 import { useExperience } from '../state/ExperienceContext';
+import { ALL_SCENES } from '../content/scenes';
 import { getCopy } from '../content/i18n';
 import { playSfx } from '../audio/audioEngine';
 import { AmbientBackdrop } from './AmbientBackdrop';
@@ -15,10 +17,40 @@ interface SceneShellProps {
 export function SceneShell({ children }: SceneShellProps) {
   const { state, dispatch } = useExperience();
   const copy = getCopy(state.locale).shell;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const sceneIndex = Math.max(
+    0,
+    ALL_SCENES.findIndex((s) => s.id === state.sceneId),
+  );
+  const prevSceneIndexRef = useRef(sceneIndex);
 
   useEffect(() => {
     document.documentElement.lang = state.locale;
   }, [state.locale]);
+
+  useLayoutEffect(() => {
+    const prevIdx = prevSceneIndexRef.current;
+    prevSceneIndexRef.current = sceneIndex;
+    if (prevIdx === sceneIndex || !stageRef.current) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const direction = sceneIndex > prevIdx ? 1 : -1;
+    const tween = gsap.fromTo(
+      stageRef.current,
+      { x: direction * 34, opacity: 0.88 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 0.46,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      },
+    );
+
+    return () => {
+      tween.kill();
+    };
+  }, [sceneIndex]);
 
   const handleGoHome = () => {
     playSfx('click', state.audio.sfxEnabled);
@@ -54,32 +86,32 @@ export function SceneShell({ children }: SceneShellProps) {
               type="button"
               onClick={handleGoHome}
               aria-label={copy.homeAria}
-              className="group inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-2 sm:px-2.5 py-1.5 transition hover:bg-[#E8F4FA]/90 active:scale-[0.98]"
+              className="group inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-1 min-[375px]:px-1.5 sm:px-2.5 py-1 transition hover:bg-[#E8F4FA]/90 active:scale-[0.98]"
             >
               <img
                 src={mrantiLogo}
                 alt="MRANTI 30 Years"
-                width={111}
-                height={26}
-                className="h-5 sm:h-6 w-auto block transition-transform group-hover:scale-[1.02]"
+                width={154}
+                height={36}
+                className="h-5 min-[375px]:h-7 sm:h-8 lg:h-9 w-auto block transition-transform group-hover:scale-[1.02]"
               />
             </button>
 
             <div className="hidden sm:flex items-center gap-2.5 min-w-0">
-              <span aria-hidden="true" className="h-5 w-px bg-[#D3E3ED] shrink-0" />
+              <span aria-hidden="true" className="h-6 w-px bg-[#D3E3ED] shrink-0" />
               <div className="flex items-baseline gap-1.5 truncate">
-                <span className="font-[var(--font-display)] text-sm font-extrabold tracking-wide text-[#00737D]">
+                <span className="font-[var(--font-display)] text-[15px] font-extrabold tracking-wide text-[#00737D]">
                   KL3
                 </span>
-                <span className="text-xs font-semibold text-[#52667E] truncate">
+                <span className="text-[13px] font-semibold text-[#52667E] truncate">
                   {copy.guideSubtitle}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Unified Light Control Deck */}
-          <div className="inline-flex min-h-[44px] items-center gap-1 sm:gap-1.5 rounded-2xl border border-[#D3E3ED] bg-white/95 p-1 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.18)] shrink-0">
+          {/* Unified Light Capsule Control Deck */}
+          <div className="inline-flex min-h-[44px] items-center gap-1 sm:gap-1.5 rounded-full border border-[#D3E3ED] bg-white/95 p-1 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.18)] shrink-0">
             <LanguageToggle />
             <span aria-hidden="true" className="h-5 w-px bg-[#D3E3ED] mx-0.5" />
             <AudioControls />
@@ -91,9 +123,11 @@ export function SceneShell({ children }: SceneShellProps) {
 
       <main
         id="main-stage"
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-5 sm:py-10"
+        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-x-clip px-4 py-5 sm:py-10"
       >
-        <div className="my-auto w-full">{children}</div>
+        <div ref={stageRef} className="my-auto w-full">
+          {children}
+        </div>
       </main>
 
       <footer className="relative z-10 border-t border-[#D3E3ED] bg-white/85 backdrop-blur-sm px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

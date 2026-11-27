@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { Check } from 'lucide-react';
 import { ALL_SCENES } from '../content/scenes';
 import { getCopy } from '../content/i18n';
+import { MetroTrain } from './MetroTrain';
 import type { Locale, SceneId } from '../state/experienceTypes';
 
 interface ProgressBarProps {
@@ -14,7 +16,7 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
   const currentIndex = rawIndex >= 0 ? rawIndex : 0;
   const currentScene = ALL_SCENES[currentIndex];
   const currentMeta = currentScene ? copy.scenesMeta[currentScene.id] : undefined;
-  const progressPct = (currentIndex / (ALL_SCENES.length - 1)) * 100;
+  const railFillRef = useRef<HTMLDivElement>(null);
 
   return (
     <nav
@@ -31,18 +33,24 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
         </span>
       </div>
 
-      {/* Connected Journey Metro Rail (Display-only, 7 steps, Option B Light) */}
+      {/* Connected Journey Metro Rail (Display-only, 7 steps, Option B Light + MRANTI Express) */}
+      <MetroTrain
+        currentIndex={currentIndex}
+        totalStations={ALL_SCENES.length}
+        railFillRef={railFillRef}
+      />
+
       <div className="relative">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[7px] sm:top-[11px] left-[7.14%] right-[7.14%] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
         >
           <div
-            className="relative h-full rounded-full bg-gradient-to-r from-[#007D87] via-[#1CA7B5] to-[#38D5E5] transition-[width] duration-500 ease-out"
-            style={{ width: `${progressPct}%` }}
+            ref={railFillRef}
+            className="relative h-full w-0 rounded-full bg-gradient-to-r from-[#007D87] via-[#1CA7B5] to-[#38D5E5]"
           >
             {currentIndex > 0 && (
-              <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+              <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-white/45 to-transparent" />
             )}
           </div>
         </div>

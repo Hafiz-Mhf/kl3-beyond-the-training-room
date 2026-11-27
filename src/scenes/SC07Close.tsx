@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react';
 import { ArrowRight, BarChart3, BookOpen, Briefcase, CheckCircle2 } from 'lucide-react';
 import { getCopy } from '../content/i18n';
 import { useExperience } from '../state/ExperienceContext';
-import { playSfx } from '../audio/audioEngine';
+import { MUSIC_TRACKS, playSfx } from '../audio/audioEngine';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
 import { ParticleBurst } from '../components/ParticleBurst';
@@ -114,6 +114,22 @@ export function SC07Close() {
         <p className="text-sm font-semibold text-[#00646C]">{copy.nextStepHeading}</p>
         <p className="text-sm leading-relaxed text-[#092354]">{copy.nextStepBody}</p>
         <p className="border-t border-[#C1D7E6] pt-2 text-xs text-[#52667E]">{copy.disclaimer}</p>
+        <p className="text-[11px] text-[#52667E]">
+          Music (NoCopyrightSounds):{' '}
+          {MUSIC_TRACKS.map((track, idx) => (
+            <span key={track.id}>
+              {idx > 0 ? ' · ' : ''}
+              <a
+                href={track.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#006B74] underline hover:text-[#00555D]"
+              >
+                {track.title}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
 
       <div className="mx-auto w-full max-w-2xl">

@@ -20,11 +20,24 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    // Audio controls QA
+    // Audio controls QA (SFX on by default; Dynamic Music Island expands, starts at 30%, switches between 2 NCS tracks)
     const sfxBtn = page.getByRole('button', { name: /sound effects/i });
-    const musicBtn = page.getByRole('button', { name: /background music/i });
+    const islandTrigger = page.getByRole('button', { name: /Open music player: Lighthouse/i });
+    await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(islandTrigger).toHaveAttribute('aria-expanded', 'false');
+    await islandTrigger.click();
+    await expect(islandTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('slider', { name: /Music volume/i })).toHaveValue('30');
+    await page.getByRole('button', { name: /Next track/i }).click();
+    await expect(
+      page.getByRole('button', { name: /Open music player: Somebody Like Me/i }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: /Close music player/i }).click();
+    await expect(
+      page.getByRole('button', { name: /Open music player: Somebody Like Me/i }),
+    ).toHaveAttribute('aria-expanded', 'false');
+    await sfxBtn.click();
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'false');
-    await expect(musicBtn).toBeDisabled();
     await sfxBtn.click();
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
 

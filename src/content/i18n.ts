@@ -15,7 +15,16 @@ export interface LocalizedCopy {
     musicLabel: string;
     sfxEnableAria: string;
     sfxMuteAria: string;
+    musicPlayAria: string;
+    musicMuteAria: string;
     musicToggleAria: string;
+    musicIslandAria: string;
+    musicIslandRegionAria: string;
+    musicPrevAria: string;
+    musicNextAria: string;
+    musicVolumeAria: string;
+    musicPlaylistAria: string;
+    musicCloseAria: string;
     musicUnavailableAria: string;
     musicUnavailableTitle: string;
   };
@@ -178,7 +187,16 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicLabel: 'Music',
       sfxEnableAria: 'Enable sound effects',
       sfxMuteAria: 'Mute sound effects',
+      musicPlayAria: 'Play background music',
+      musicMuteAria: 'Mute background music',
       musicToggleAria: 'Toggle background music',
+      musicIslandAria: 'Open music player',
+      musicIslandRegionAria: 'Background music player',
+      musicPrevAria: 'Previous track',
+      musicNextAria: 'Next track',
+      musicVolumeAria: 'Music volume',
+      musicPlaylistAria: 'Select background track',
+      musicCloseAria: 'Close music player',
       musicUnavailableAria: 'Background music track not added yet',
       musicUnavailableTitle: 'Music slot ready — add an approved track later',
     },
@@ -471,7 +489,16 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicLabel: 'Muzik',
       sfxEnableAria: 'Aktifkan kesan bunyi',
       sfxMuteAria: 'Senyapkan kesan bunyi',
+      musicPlayAria: 'Mainkan muzik latar',
+      musicMuteAria: 'Senyapkan muzik latar',
       musicToggleAria: 'Tukar muzik latar',
+      musicIslandAria: 'Buka pemain muzik',
+      musicIslandRegionAria: 'Pemain muzik latar',
+      musicPrevAria: 'Lagu sebelumnya',
+      musicNextAria: 'Lagu seterusnya',
+      musicVolumeAria: 'Kelantangan muzik',
+      musicPlaylistAria: 'Pilih lagu latar',
+      musicCloseAria: 'Tutup pemain muzik',
       musicUnavailableAria: 'Muzik latar belum dimuat naik',
       musicUnavailableTitle: 'Slot muzik sedia — muat naik trek rasmi kemudian',
     },

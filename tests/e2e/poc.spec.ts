@@ -10,6 +10,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
   test('full 7-scene click + keyboard journey in ENG, carry-over SC05->SC06, zero outbound requests, axe-core AA clean', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
     const externalRequests: string[] = [];
     page.on('request', (req) => {
@@ -31,10 +32,15 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    // SC01 ENG (sealed centered gate + capture mid-open doors)
+    // SC01 ENG (sealed centered gate + capture Dynamic Music Island expanded + mid-open doors)
     await expect(page.getByRole('heading', { name: /Beyond the Training Room/i })).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-desktop.png'), fullPage: true });
     await assertAxeClean();
+    await page.getByRole('button', { name: /Open music player: Lighthouse/i }).click();
+    await expect(page.getByRole('region', { name: /Background music player/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'music-island-desktop.png') });
+    await assertAxeClean();
+    await page.getByRole('button', { name: /Close music player/i }).click();
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
     await page.waitForTimeout(320);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-gate-opening.png'), fullPage: true });
@@ -46,8 +52,11 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC03 (capture pre-connect affordance + locked bottom hint)
+    // SC03 (capture train mid-glide between Station 2 -> Station 3, then settled affordance)
     await expect(page.getByRole('heading', { name: /Why KL3 Matters/i })).toBeVisible();
+    await page.waitForTimeout(360);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'train-mid-glide.png') });
+    await page.waitForTimeout(600);
     await expect(page.getByText(/Click "Connect Learning to Work" above to continue/i)).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc03-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /Connect Learning to Work/i }).click();
@@ -206,6 +215,10 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     expect(topGap).toBeGreaterThanOrEqual(16);
     expect(Math.abs(topGap - bottomGap)).toBeLessThanOrEqual(40);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-mobile-390.png') });
+    await page.getByRole('button', { name: /Open music player: Lighthouse/i }).click();
+    await expect(page.getByRole('region', { name: /Background music player/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'music-island-mobile-390.png') });
+    await page.getByRole('button', { name: /Close music player/i }).click();
 
     // SC01 landscape (844x390) zero clipping & zero horizontal overflow
     await page.setViewportSize({ width: 844, height: 390 });

@@ -1,6 +1,11 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
 import { experienceReducer } from './experienceReducer';
 import { loadExperienceState, saveExperienceState } from './experienceStorage';
+import {
+  normalizeTrackIndex,
+  subscribeTrackEnded,
+  syncBackgroundMusic,
+} from '../audio/audioEngine';
 import type { ExperienceAction, ExperienceState } from './experienceTypes';
 
 interface ExperienceContextValue {
@@ -16,6 +21,35 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     saveExperienceState(state);
   }, [state]);
+
+  useEffect(() => {
+    if (!state.audio.musicAvailable) return;
+    syncBackgroundMusic(
+      state.audio.musicEnabled,
+      state.audio.musicTrackIndex,
+      state.audio.musicVolume,
+    );
+  }, [
+    state.audio.musicAvailable,
+    state.audio.musicEnabled,
+    state.audio.musicTrackIndex,
+    state.audio.musicVolume,
+  ]);
+
+  useEffect(() => {
+    return subscribeTrackEnded(() => {
+      dispatch({
+        type: 'SET_AUDIO',
+        payload: { musicTrackIndex: normalizeTrackIndex(state.audio.musicTrackIndex + 1) },
+      });
+    });
+  }, [state.audio.musicTrackIndex]);
+
+  useEffect(() => {
+    return () => {
+      syncBackgroundMusic(false);
+    };
+  }, []);
 
   return (
     <ExperienceContext.Provider value={{ state, dispatch }}>

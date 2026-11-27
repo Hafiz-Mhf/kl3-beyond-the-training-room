@@ -1,4 +1,5 @@
 import { initialExperienceState } from './experienceReducer';
+import { DEFAULT_MUSIC_VOLUME, normalizeTrackIndex } from '../audio/audioEngine';
 import type {
   ApplicationAreaId,
   BinaryChoice,
@@ -10,7 +11,7 @@ import type {
   TrainingType,
 } from './experienceTypes';
 
-export const EXPERIENCE_STORAGE_KEY = 'mranti-kl3-experience-v2';
+export const EXPERIENCE_STORAGE_KEY = 'mranti-kl3-experience-v3';
 
 const VALID_LOCALES: readonly Locale[] = ['en', 'ms'];
 const VALID_SCENES: readonly SceneId[] = ['SC01', 'SC02', 'SC03', 'SC04', 'SC05', 'SC06', 'SC07'];
@@ -95,8 +96,17 @@ export function loadExperienceState(): ExperienceState {
           typeof parsed.audio?.musicEnabled === 'boolean' &&
           initialExperienceState.audio.musicAvailable
             ? parsed.audio.musicEnabled
-            : false,
+            : initialExperienceState.audio.musicEnabled,
         musicAvailable: initialExperienceState.audio.musicAvailable,
+        musicVolume:
+          typeof parsed.audio?.musicVolume === 'number' &&
+          Number.isFinite(parsed.audio.musicVolume)
+            ? Math.min(1, Math.max(0, parsed.audio.musicVolume))
+            : DEFAULT_MUSIC_VOLUME,
+        musicTrackIndex:
+          typeof parsed.audio?.musicTrackIndex === 'number'
+            ? normalizeTrackIndex(parsed.audio.musicTrackIndex)
+            : initialExperienceState.audio.musicTrackIndex,
       },
     };
   } catch {

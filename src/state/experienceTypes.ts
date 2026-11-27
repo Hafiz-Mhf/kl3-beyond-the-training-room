@@ -16,6 +16,8 @@ export interface AudioState {
   sfxEnabled: boolean;
   musicEnabled: boolean;
   musicAvailable: boolean;
+  musicVolume: number;
+  musicTrackIndex: number;
 }
 
 export interface ExperienceState {
@@ -44,5 +46,10 @@ export type ExperienceAction =
   | { type: 'SET_TRAINING_TYPE'; payload: TrainingType }
   | { type: 'SET_ANSWER'; payload: { question: 'q2' | 'q3'; value: 'yes' | 'no' } }
   | { type: 'REPLAY' }
-  | { type: 'SET_AUDIO'; payload: Partial<Pick<AudioState, 'sfxEnabled' | 'musicEnabled'>> }
+  | {
+      type: 'SET_AUDIO';
+      payload: Partial<
+        Pick<AudioState, 'sfxEnabled' | 'musicEnabled' | 'musicVolume' | 'musicTrackIndex'>
+      >;
+    }
   | { type: 'SET_TRANSITIONING'; payload: boolean };

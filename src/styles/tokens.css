@@ -159,6 +159,123 @@
   animation: orbDrift 16s ease-in-out infinite;
 }
 
+/* Dynamic Music Island — living equalizer bars & morph entrance */
+@keyframes eqPulse1 {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes eqPulse2 {
+  0%,
+  100% {
+    transform: scaleY(0.85);
+  }
+  35% {
+    transform: scaleY(0.35);
+  }
+  70% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes eqPulse3 {
+  0%,
+  100% {
+    transform: scaleY(0.48);
+  }
+  50% {
+    transform: scaleY(0.95);
+  }
+  80% {
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes islandMorphIn {
+  0% {
+    opacity: 0.94;
+    transform: translateY(-6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eqPulse1 0.92s ease-in-out infinite;
+}
+
+.animate-eq-2 {
+  animation: eqPulse2 0.78s ease-in-out infinite;
+}
+
+.animate-eq-3 {
+  animation: eqPulse3 1.05s ease-in-out infinite;
+}
+
+.animate-island-open {
+  transform-origin: top right;
+  animation: islandMorphIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes trainMaglevIdle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.25px);
+  }
+}
+
+.animate-train-idle {
+  animation: trainMaglevIdle 2.6s ease-in-out infinite;
+}
+
+/* Dynamic Music Island volume slider */
+.island-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.island-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #38d5e5;
+  border: 2px solid #092354;
+  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+  transition: transform 150ms ease;
+}
+
+.island-volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.island-volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #38d5e5;
+  border: 2px solid #092354;
+  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -171,7 +288,12 @@
 
   .animate-pulse-sweep,
   .animate-stream-up,
-  .animate-orb-drift {
+  .animate-orb-drift,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-island-open,
+  .animate-train-idle {
     animation: none !important;
   }
 }

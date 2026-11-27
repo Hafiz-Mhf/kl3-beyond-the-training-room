@@ -27,9 +27,11 @@ export const initialExperienceState: ExperienceState = {
   q3Answer: null,
   isTransitioning: false,
   audio: {
-    sfxEnabled: false,
-    musicEnabled: false,
-    musicAvailable: false,
+    sfxEnabled: true,
+    musicEnabled: true,
+    musicAvailable: true,
+    musicVolume: 0.3,
+    musicTrackIndex: 0,
   },
 };
 

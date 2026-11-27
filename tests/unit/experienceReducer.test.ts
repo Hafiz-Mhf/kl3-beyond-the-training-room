@@ -52,7 +52,13 @@ describe('experienceReducer (7 scenes + SC04 -> SC05 direct transition)', () => 
       sc03BridgeConnected: true,
       sc04SelectedArea: 'knowledge-sharing',
       sc04ChallengeSolved: true,
-      audio: { sfxEnabled: true, musicEnabled: false, musicAvailable: false },
+      audio: {
+        sfxEnabled: true,
+        musicEnabled: false,
+        musicAvailable: true,
+        musicVolume: 0.5,
+        musicTrackIndex: 0,
+      },
     };
 
     state = experienceReducer(state, { type: 'NEXT' });

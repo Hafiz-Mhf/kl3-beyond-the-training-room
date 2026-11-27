@@ -15,14 +15,14 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label="Language switcher"
-      className="inline-flex items-center rounded-xl bg-[#E8F4FA] p-0.5"
+      className="inline-flex items-center rounded-full bg-[#E8F4FA] p-0.5"
     >
       <button
         type="button"
         onClick={() => selectLocale('en')}
         aria-pressed={state.locale === 'en'}
         aria-label="Switch to English"
-        className={`min-h-[44px] rounded-[9px] px-2 sm:px-3 text-[11px] font-bold tracking-wider transition ${
+        className={`min-h-[44px] rounded-full px-2 min-[375px]:px-2.5 sm:px-3.5 text-[11px] font-bold tracking-wider transition ${
           state.locale === 'en'
             ? 'bg-[#007D87] text-white shadow-[0_4px_10px_-3px_rgba(0,125,135,0.5)]'
             : 'text-[#52667E] hover:text-[#092354]'
@@ -35,7 +35,7 @@ export function LanguageToggle() {
         onClick={() => selectLocale('ms')}
         aria-pressed={state.locale === 'ms'}
         aria-label="Tukar ke Bahasa Melayu"
-        className={`min-h-[44px] rounded-[9px] px-2 sm:px-3 text-[11px] font-bold tracking-wider transition ${
+        className={`min-h-[44px] rounded-full px-2 min-[375px]:px-2.5 sm:px-3.5 text-[11px] font-bold tracking-wider transition ${
           state.locale === 'ms'
             ? 'bg-[#007D87] text-white shadow-[0_4px_10px_-3px_rgba(0,125,135,0.5)]'
             : 'text-[#52667E] hover:text-[#092354]'
