@@ -1,0 +1,1 @@
+See proof-of-concept.md for active acceptance gates. Test eight-scene progression after full implementation; no claims of completed testing. Verify source wording, privacy, audio rights, accessibility, mobile, state persistence, both answer branches and no outbound submission.

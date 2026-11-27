@@ -1,0 +1,56 @@
+export type Locale = 'en' | 'ms';
+
+export type SceneId =
+  | 'SC01'
+  | 'SC02'
+  | 'SC03'
+  | 'SC04'
+  | 'SC05'
+  | 'SC06'
+  | 'SC07'
+  | 'SC08';
+
+export type Sc06Step = 'email' | 'details' | 'questions' | 'handoff';
+export type Sc07Step = 'notification' | 'review' | 'responsibilities';
+export type TrainingType = 'internal' | 'external';
+export type BinaryChoice = 'yes' | 'no' | null;
+export type ApplicationAreaId =
+  | 'knowledge-sharing'
+  | 'work-improvement'
+  | 'problem-solving'
+  | 'collaboration-innovation';
+
+export interface AudioState {
+  sfxEnabled: boolean;
+  musicEnabled: boolean;
+  musicAvailable: boolean;
+}
+
+export interface ExperienceState {
+  locale: Locale;
+  sceneId: SceneId;
+  sc03BridgeConnected: boolean;
+  sc04SelectedArea: ApplicationAreaId;
+  sc04ChallengeSolved: boolean;
+  sc06Step: Sc06Step;
+  sc07Step: Sc07Step;
+  trainingType: TrainingType;
+  q2Answer: BinaryChoice;
+  q3Answer: BinaryChoice;
+  isTransitioning: boolean;
+  audio: AudioState;
+}
+
+export type ExperienceAction =
+  | { type: 'SET_LOCALE'; payload: Locale }
+  | { type: 'GO_HOME' }
+  | { type: 'NEXT' }
+  | { type: 'BACK' }
+  | { type: 'INTERACT_BRIDGE' }
+  | { type: 'SELECT_AREA'; payload: ApplicationAreaId }
+  | { type: 'SOLVE_CHALLENGE' }
+  | { type: 'SET_TRAINING_TYPE'; payload: TrainingType }
+  | { type: 'SET_ANSWER'; payload: { question: 'q2' | 'q3'; value: 'yes' | 'no' } }
+  | { type: 'REPLAY' }
+  | { type: 'SET_AUDIO'; payload: Partial<Pick<AudioState, 'sfxEnabled' | 'musicEnabled'>> }
+  | { type: 'SET_TRANSITIONING'; payload: boolean };

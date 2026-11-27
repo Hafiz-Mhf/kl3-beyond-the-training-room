@@ -1,0 +1,1 @@
+Howler.js; music and SFX independently adjustable, off by default; user gesture starts audio. SC01 ambience, SC02 activation, SC03 connection, SC04 card feedback, SC05 minimal, SC06 quiet interface, SC07 notification, SC08 warm close. No audio required for comprehension. No NCS track until corporate use rights verified.

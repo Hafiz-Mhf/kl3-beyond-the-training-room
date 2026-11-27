@@ -1,0 +1,109 @@
+import { useEffect, useRef } from 'react';
+
+interface ParticleBurstProps {
+  trigger: number;
+  count?: number;
+}
+
+interface Spark {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  color: string;
+  life: number;
+  maxLife: number;
+}
+
+const PALETTE = ['#22D3EE', '#38BDF8', '#60A5FA', '#E0F2FE', '#34D399'];
+
+export function ParticleBurst({ trigger, count = 34 }: ParticleBurstProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (trigger <= 0) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch {
+      return;
+    }
+    if (!ctx) return;
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cx = width * 0.5;
+    const cy = height * 0.42;
+    const sparks: Spark[] = Array.from({ length: count }, (_, i) => {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const speed = 2.4 + Math.random() * 5.2;
+      return {
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 2 + Math.random() * 3,
+        color: PALETTE[i % PALETTE.length]!,
+        life: 0,
+        maxLife: 42 + Math.floor(Math.random() * 24),
+      };
+    });
+
+    let rafId = 0;
+    const draw = () => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      let alive = false;
+
+      for (const s of sparks) {
+        s.life += 1;
+        if (s.life >= s.maxLife) continue;
+        alive = true;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.96;
+        s.vy = s.vy * 0.96 + 0.08;
+        const opacity = Math.max(0, 1 - s.life / s.maxLife);
+        ctx.globalAlpha = opacity;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      if (alive) {
+        rafId = window.requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(draw);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ctx?.clearRect(0, 0, width, height);
+    };
+  }, [trigger, count]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-40"
+    />
+  );
+}
+

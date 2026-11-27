@@ -1,0 +1,208 @@
+:root {
+  --color-navy: #06112e;
+  --color-navy-deep: #040b1f;
+  --color-surface: #0b1d45;
+  --color-surface-elevated: #102657;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-cyan: #22d3ee;
+  --color-text: #f8fafc;
+  --color-muted: #a8bdd9;
+  --color-success: #22c55e;
+  --color-attention: #fbbf24;
+  --color-error: #ef4444;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --shadow-cta: 0 10px 26px -6px rgba(37, 99, 235, 0.55), 0 4px 10px -4px rgba(6, 17, 46, 0.7);
+  --shadow-card: 0 18px 42px -14px rgba(2, 6, 23, 0.65);
+  --shadow-paper: 0 22px 50px -16px rgba(2, 6, 23, 0.72);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-ui);
+    background-color: var(--color-navy);
+    color: var(--color-text);
+    caret-color: var(--color-cyan);
+    overflow-x: clip;
+    scrollbar-color: rgba(168, 189, 217, 0.35) var(--color-navy-deep);
+    scrollbar-width: thin;
+  }
+
+  ::selection {
+    background-color: var(--color-cyan);
+    color: var(--color-navy-deep);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role='button'][aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-navy-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(168, 189, 217, 0.32);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.55);
+  }
+}
+
+.tabular-nums-ui {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary-depth {
+  box-shadow: var(--shadow-cta);
+}
+
+.surface-depth {
+  box-shadow: var(--shadow-card);
+}
+
+.paper-depth {
+  box-shadow: var(--shadow-paper);
+}
+
+/* Living atmospheric grid overlay */
+.ambient-grid {
+  background-image:
+    linear-gradient(rgba(168, 189, 217, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 189, 217, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* Continuous subtle sweep animations */
+@keyframes pulseSweep {
+  0% {
+    transform: translateX(-35%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(135%);
+    opacity: 0;
+  }
+}
+
+@keyframes streamUp {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-pulse-sweep {
+  animation: pulseSweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-stream-up {
+  animation: streamUp 2.2s linear infinite;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 14s ease-in-out infinite;
+}
+
+/* 3D Perspective Flip Cards (SC05) */
+.flip-scene {
+  perspective: 1100px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-pulse-sweep,
+  .animate-stream-up,
+  .animate-orb-drift {
+    animation: none !important;
+  }
+}

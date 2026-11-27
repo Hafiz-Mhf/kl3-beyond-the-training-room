@@ -1,0 +1,2 @@
+# Purpose
+Help employees understand why KL3 exists, recognize workplace application, reflect honestly on Learn / Apply / Impact and understand supervisor validation. Balanced cinematic and practical experience; no storytelling requirement, forced scrolling, mandatory quiz score or lengthy typing. One clear message and action per screen. Both POVs in main journey. The guide is not the official assessment.
