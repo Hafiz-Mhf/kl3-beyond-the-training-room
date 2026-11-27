@@ -11,11 +11,11 @@ import { KineticHeading } from '../components/KineticHeading';
 
 gsap.registerPlugin(useGSAP);
 
-export function SC06EmployeeSim() {
+export function SC05EmployeeSim() {
   const { state, dispatch } = useExperience();
   const bodyRef = useRef<HTMLDivElement>(null);
-  const { sc06Step, trainingType, q2Answer, q3Answer } = state;
-  const copy = getCopy(state.locale).sc06;
+  const { employeeStep, trainingType, q2Answer, q3Answer } = state;
+  const copy = getCopy(state.locale).sc05;
 
   useGSAP(
     () => {
@@ -27,7 +27,7 @@ export function SC06EmployeeSim() {
         { x: 0, opacity: 1, duration: 0.28, ease: 'power3.out' },
       );
     },
-    { dependencies: [sc06Step] },
+    { dependencies: [employeeStep] },
   );
 
   const selectAnswer = (question: 'q2' | 'q3', value: 'yes' | 'no') => {
@@ -38,32 +38,35 @@ export function SC06EmployeeSim() {
   const canSubmitQuestions = Boolean(q2Answer && q3Answer);
 
   return (
-    <section aria-labelledby="sc06-heading" className="space-y-6">
-      <div className="space-y-2">
+    <section aria-labelledby="sc05-heading" className="space-y-5 sm:space-y-6">
+      <div className="space-y-2 sm:space-y-2.5">
         <KineticHeading
-          id="sc06-heading"
+          id="sc05-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
-          focusKey={sc06Step}
-          className="text-3xl sm:text-4xl"
+          focusKey={employeeStep}
+          className="text-[1.75rem] leading-tight sm:text-4xl"
         />
-        <p className="text-sm text-[#A8BDD9]">{copy.subtitle}</p>
+        <div className="max-w-[68ch] space-y-1.5 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#092354] font-medium">{copy.subtitleLead}</p>
+          <p className="text-[#52667E]">{copy.subtitleAction}</p>
+        </div>
       </div>
 
       <ol
-        className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+        className="grid grid-cols-2 gap-1.5 sm:gap-2 sm:grid-cols-4"
         aria-label="Self-assessment simulation steps"
       >
         {copy.steps.map((step) => {
-          const active = step.id === sc06Step;
+          const active = step.id === employeeStep;
           return (
             <li
               key={step.id}
               aria-current={active ? 'step' : undefined}
-              className={`tabular-nums-ui rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              className={`tabular-nums-ui flex items-center rounded-xl border px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-semibold leading-snug ${
                 active
-                  ? 'border-[#22D3EE] bg-[#102657] text-[#22D3EE]'
-                  : 'border-white/15 bg-[#0B1D45]/60 text-[#A8BDD9]'
+                  ? 'border-[#007D87] bg-[#007D87] text-white shadow-[0_6px_14px_-6px_rgba(0,125,135,0.45)]'
+                  : 'border-[#D3E3ED] bg-white text-[#52667E]'
               }`}
             >
               {step.label}
@@ -72,52 +75,56 @@ export function SC06EmployeeSim() {
         })}
       </ol>
 
-      <div className="paper-depth rounded-2xl border border-slate-200 bg-white text-slate-900 overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-100/90 px-4 py-2.5 text-xs font-semibold text-slate-700">
+      <div className="paper-depth rounded-2xl border border-[#D3E3ED] bg-white text-[#092354] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3E3ED] bg-[#F2F8FC] px-4 py-2.5 text-xs font-semibold text-[#092354]">
           <span className="inline-flex items-center gap-1.5">
-            <Info className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+            <Info className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
             {copy.simBadge}
           </span>
-          <span className="text-slate-600">{copy.noNetworkNote}</span>
+          <span className="text-[#52667E]">{copy.noNetworkNote}</span>
         </div>
 
         <div ref={bodyRef} className="p-5 sm:p-7">
-          {sc06Step === 'email' && (
+          {employeeStep === 'email' && (
             <div className="space-y-4">
-              <div className="flex items-start gap-3 border-b border-slate-200 pb-4">
-                <div className="rounded-xl bg-blue-50 p-2.5 text-[#2563EB]">
+              <div className="flex items-start gap-3 border-b border-[#D3E3ED] pb-4">
+                <div className="rounded-xl bg-[#E8F4FA] p-2.5 text-[#007D87]">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-lg font-bold text-[#092354]">
                     Kirkpatrick Level 3 Application: Self-Assessment
                   </h2>
-                  <p className="text-xs text-slate-600">{copy.emailFromLine}</p>
+                  <p className="text-xs text-[#52667E]">{copy.emailFromLine}</p>
                 </div>
               </div>
 
-              <p className="text-sm leading-relaxed text-slate-700">
-                {copy.emailIntroPrefix} <strong>{BOMBA_SAMPLE.courseName}</strong> (
+              <div className="rounded-xl border border-[#B9DCEB] bg-[#E8F4FA] px-4 py-3 text-xs leading-relaxed text-[#092354]">
+                <strong className="text-[#00646C]">{copy.windowBannerLead}</strong> {copy.windowBannerBody}
+              </div>
+
+              <p className="text-sm leading-relaxed text-[#334155]">
+                {copy.emailIntroPrefix} <strong className="text-[#092354]">{BOMBA_SAMPLE.courseName}</strong> (
                 {BOMBA_SAMPLE.displayDateRange}). {copy.emailIntroSuffix}
               </p>
 
-              <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
+              <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#334155]">
                 {BOMBA_SAMPLE.objectives.map((obj) => (
                   <li key={obj}>{obj}</li>
                 ))}
               </ul>
 
-              <p className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">
+              <p className="rounded-xl bg-[#F4F9FC] border border-[#D3E3ED] p-3 text-xs text-[#52667E]">
                 {copy.emailLoginNote}
               </p>
             </div>
           )}
 
-          {sc06Step === 'details' && (
+          {employeeStep === 'details' && (
             <div className="space-y-6">
-              <div className="border-b border-slate-200 pb-3">
-                <h2 className="text-xl font-bold text-slate-900">{JOTFORM_COPY.formTitle}</h2>
-                <p className="text-sm text-slate-600">{JOTFORM_COPY.formSubtitle}</p>
+              <div className="border-b border-[#D3E3ED] pb-3">
+                <h2 className="text-xl font-bold text-[#092354]">{JOTFORM_COPY.formTitle}</h2>
+                <p className="text-sm text-[#52667E]">{JOTFORM_COPY.formSubtitle}</p>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -154,7 +161,7 @@ export function SC06EmployeeSim() {
                   },
                 ].map((field) => (
                   <div key={field.id} className="space-y-1">
-                    <label htmlFor={field.id} className="block text-xs font-semibold text-slate-700">
+                    <label htmlFor={field.id} className="block text-xs font-semibold text-[#334155]">
                       {field.label} <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -162,14 +169,14 @@ export function SC06EmployeeSim() {
                       type="text"
                       readOnly
                       value={field.value}
-                      className="tabular-nums-ui w-full cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2 text-sm text-slate-700"
+                      className="tabular-nums-ui w-full cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
                     />
                   </div>
                 ))}
               </div>
 
-              <fieldset className="space-y-2 border-t border-slate-200 pt-4">
-                <legend className="text-xs font-semibold text-slate-700">
+              <fieldset className="space-y-2 border-t border-[#D3E3ED] pt-4">
+                <legend className="text-xs font-semibold text-[#334155]">
                   {JOTFORM_COPY.trainingTypeLabel} <span className="text-red-600">*</span>{' '}
                   {copy.branchHint}
                 </legend>
@@ -187,14 +194,14 @@ export function SC06EmployeeSim() {
                         }}
                         className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition active:scale-[0.98] ${
                           selected
-                            ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-[0_4px_12px_-3px_rgba(37,99,235,0.5)]'
-                            : 'border-slate-300 bg-white text-blue-950 hover:border-[#2563EB] hover:bg-blue-50'
+                            ? 'border-[#007D87] bg-[#007D87] text-white shadow-[0_6px_14px_-5px_rgba(0,125,135,0.45)]'
+                            : 'border-[#C1D7E6] bg-white text-[#092354] hover:border-[#007D87] hover:bg-[#EDF9FB]'
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`inline-flex h-4 w-4 items-center justify-center rounded-full border-2 ${
-                            selected ? 'border-white bg-white/20' : 'border-slate-400'
+                            selected ? 'border-white bg-white/20' : 'border-[#52667E]'
                           }`}
                         >
                           {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -206,11 +213,11 @@ export function SC06EmployeeSim() {
                 </div>
               </fieldset>
 
-              <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+              <div className="grid gap-4 rounded-xl border border-[#D3E3ED] bg-[#F4F9FC] p-4 sm:grid-cols-2">
                 <div className="space-y-1">
                   <label
                     htmlFor="training-date"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[#334155]"
                   >
                     {trainingType === 'internal'
                       ? JOTFORM_COPY.internalDateLabel
@@ -226,14 +233,14 @@ export function SC06EmployeeSim() {
                         ? BOMBA_SAMPLE.internalDate
                         : BOMBA_SAMPLE.externalDate
                     }
-                    className="tabular-nums-ui w-full cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2 text-sm text-slate-700"
+                    className="tabular-nums-ui w-full cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="training-prog"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[#334155]"
                   >
                     {trainingType === 'internal'
                       ? JOTFORM_COPY.internalProgrammeLabel
@@ -245,7 +252,7 @@ export function SC06EmployeeSim() {
                     type="text"
                     readOnly
                     value={BOMBA_SAMPLE.courseName}
-                    className="w-full cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2 text-sm text-slate-700"
+                    className="w-full cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
                   />
                 </div>
 
@@ -253,7 +260,7 @@ export function SC06EmployeeSim() {
                   <div className="space-y-1 sm:col-span-2">
                     <label
                       htmlFor="external-other"
-                      className="block text-xs font-semibold text-slate-700"
+                      className="block text-xs font-semibold text-[#334155]"
                     >
                       {JOTFORM_COPY.externalIfNotListedLabel} {copy.optionalTag}
                     </label>
@@ -262,7 +269,7 @@ export function SC06EmployeeSim() {
                       type="text"
                       readOnly
                       value={BOMBA_SAMPLE.externalOtherProgramme}
-                      className="w-full cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2 text-sm text-slate-700"
+                      className="w-full cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
                     />
                   </div>
                 )}
@@ -270,7 +277,7 @@ export function SC06EmployeeSim() {
                 <div className="space-y-1 sm:col-span-2">
                   <label
                     htmlFor="training-obj"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[#334155]"
                   >
                     {JOTFORM_COPY.learningObjectivesLabel} <span className="text-red-600">*</span>
                   </label>
@@ -279,47 +286,54 @@ export function SC06EmployeeSim() {
                     readOnly
                     rows={2}
                     value={BOMBA_SAMPLE.objectivesSummary}
-                    className="w-full resize-none cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2 text-sm text-slate-700"
+                    className="w-full resize-none cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
                   />
                 </div>
               </div>
             </div>
           )}
 
-          {sc06Step === 'questions' && (
+          {employeeStep === 'questions' && (
             <div className="space-y-6">
-              <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-950">
-                <strong>{copy.honestyBannerLead}</strong> {copy.honestyBannerBody}
+              <div className="rounded-xl border border-[#B9DCEB] bg-[#E8F4FA] px-4 py-3.5 text-[#092354] space-y-1">
+                <p className="text-sm font-bold leading-snug text-[#005B63]">
+                  {copy.applicationBannerLead}
+                </p>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#092354]">
+                  {copy.applicationBannerBody}
+                </p>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="q1-input" className="block text-sm font-semibold text-slate-900">
+                <label htmlFor="q1-input" className="block text-sm font-semibold text-[#092354]">
                   {JOTFORM_COPY.q1Label} <span className="text-red-600">*</span>
                 </label>
+                <p className="text-xs leading-relaxed text-[#52667E]">{copy.q1Guide}</p>
                 <textarea
                   id="q1-input"
                   readOnly
                   rows={2}
                   value={copy.q1Sample}
-                  className="w-full resize-none cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2 text-sm text-slate-700"
+                  className="w-full resize-none cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
                 />
               </div>
 
-              <fieldset className="space-y-2.5 border-t border-slate-200 pt-4">
+              <fieldset className="space-y-2.5 border-t border-[#D3E3ED] pt-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <legend className="text-sm font-semibold text-slate-900">
+                  <legend className="text-sm font-semibold text-[#092354]">
                     {JOTFORM_COPY.q2Label} <span className="text-red-600">*</span>
                   </legend>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                       q2Answer
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
-                        : 'border-blue-200 bg-blue-50 text-blue-950'
+                        ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
+                        : 'border-[#B9DCEB] bg-[#E8F4FA] text-[#005B63]'
                     }`}
                   >
                     {q2Answer ? copy.answeredBadge : copy.selectOneBadge}
                   </span>
                 </div>
+                <p className="text-xs leading-relaxed text-[#52667E]">{copy.q2Guide}</p>
                 <div className="grid grid-cols-2 gap-2.5 max-w-sm">
                   {(['yes', 'no'] as const).map((val) => {
                     const selected = q2Answer === val;
@@ -331,14 +345,14 @@ export function SC06EmployeeSim() {
                         onClick={() => selectAnswer('q2', val)}
                         className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 active:scale-[0.98] ${
                           selected
-                            ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-[0_6px_14px_-4px_rgba(37,99,235,0.55)]'
-                            : 'border-[#2563EB]/40 bg-white text-blue-950 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12)] hover:border-[#2563EB] hover:bg-blue-50'
+                            ? 'border-[#007D87] bg-[#007D87] text-white shadow-[0_6px_14px_-4px_rgba(0,125,135,0.45)]'
+                            : 'border-[#007D87]/40 bg-white text-[#092354] shadow-[0_2px_8px_-2px_rgba(9,35,84,0.1)] hover:border-[#007D87] hover:bg-[#EDF9FB]'
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
-                            selected ? 'border-white bg-white/20' : 'border-[#2563EB]/60'
+                            selected ? 'border-white bg-white/20' : 'border-[#007D87]/60'
                           }`}
                         >
                           {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -349,30 +363,31 @@ export function SC06EmployeeSim() {
                   })}
                 </div>
                 <div aria-live="polite" className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-700">
+                  <p className="text-xs font-semibold text-[#334155]">
                     {JOTFORM_COPY.elaborateLabel} <span className="text-red-600">*</span>
                   </p>
-                  <div className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2.5 text-sm text-slate-700">
+                  <div className="cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2.5 text-sm text-[#334155]">
                     {q2Answer ? copy.elaborations.q2[q2Answer] : copy.elaboratePlaceholder}
                   </div>
                 </div>
               </fieldset>
 
-              <fieldset className="space-y-2.5 border-t border-slate-200 pt-4">
+              <fieldset className="space-y-2.5 border-t border-[#D3E3ED] pt-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <legend className="text-sm font-semibold text-slate-900">
+                  <legend className="text-sm font-semibold text-[#092354]">
                     {JOTFORM_COPY.q3Label} <span className="text-red-600">*</span>
                   </legend>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                       q3Answer
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
-                        : 'border-blue-200 bg-blue-50 text-blue-950'
+                        ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
+                        : 'border-[#B9DCEB] bg-[#E8F4FA] text-[#005B63]'
                     }`}
                   >
                     {q3Answer ? copy.answeredBadge : copy.selectOneBadge}
                   </span>
                 </div>
+                <p className="text-xs leading-relaxed text-[#52667E]">{copy.q3Guide}</p>
                 <div className="grid grid-cols-2 gap-2.5 max-w-sm">
                   {(['yes', 'no'] as const).map((val) => {
                     const selected = q3Answer === val;
@@ -384,14 +399,14 @@ export function SC06EmployeeSim() {
                         onClick={() => selectAnswer('q3', val)}
                         className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 active:scale-[0.98] ${
                           selected
-                            ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-[0_6px_14px_-4px_rgba(37,99,235,0.55)]'
-                            : 'border-[#2563EB]/40 bg-white text-blue-950 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12)] hover:border-[#2563EB] hover:bg-blue-50'
+                            ? 'border-[#007D87] bg-[#007D87] text-white shadow-[0_6px_14px_-4px_rgba(0,125,135,0.45)]'
+                            : 'border-[#007D87]/40 bg-white text-[#092354] shadow-[0_2px_8px_-2px_rgba(9,35,84,0.1)] hover:border-[#007D87] hover:bg-[#EDF9FB]'
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
-                            selected ? 'border-white bg-white/20' : 'border-[#2563EB]/60'
+                            selected ? 'border-white bg-white/20' : 'border-[#007D87]/60'
                           }`}
                         >
                           {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -402,10 +417,10 @@ export function SC06EmployeeSim() {
                   })}
                 </div>
                 <div aria-live="polite" className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-700">
+                  <p className="text-xs font-semibold text-[#334155]">
                     {JOTFORM_COPY.elaborateLabel} <span className="text-red-600">*</span>
                   </p>
-                  <div className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-200/80 px-3 py-2.5 text-sm text-slate-700">
+                  <div className="cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2.5 text-sm text-[#334155]">
                     {q3Answer ? copy.elaborations.q3[q3Answer] : copy.elaboratePlaceholder}
                   </div>
                 </div>
@@ -413,49 +428,49 @@ export function SC06EmployeeSim() {
             </div>
           )}
 
-          {sc06Step === 'handoff' && (
+          {employeeStep === 'handoff' && (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
+              <div className="flex items-start gap-3 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-4">
+                <CheckCircle2 className="h-6 w-6 shrink-0 text-[#0F766E]" aria-hidden="true" />
                 <div className="space-y-1">
-                  <h2 className="text-lg font-bold text-emerald-950">{copy.handoffTitle}</h2>
-                  <p className="text-sm text-emerald-950">
+                  <h2 className="text-lg font-bold text-[#064E3B]">{copy.handoffTitle}</h2>
+                  <p className="text-sm text-[#065F46]">
                     {copy.handoffBody(FICTIONAL_EMPLOYEE.supervisorName)}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-900">
-                  <UserCheck className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#D3E3ED] bg-[#F4F9FC] px-4 py-3.5">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#092354]">
+                  <UserCheck className="h-5 w-5 text-[#007D87]" aria-hidden="true" />
                   <span>{FICTIONAL_EMPLOYEE.fullName}</span>
                 </div>
-                <div className="relative flex-1 h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#22D3EE]" />
+                <div className="relative flex-1 h-1.5 rounded-full bg-[#D3E3ED] overflow-hidden">
+                  <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-[#007D87] to-[#38D5E5]" />
                 </div>
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-900">
-                  <ArrowRight className="h-4 w-4 text-[#2563EB] hidden sm:block" aria-hidden="true" />
-                  <ShieldCheck className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#092354]">
+                  <ArrowRight className="h-4 w-4 text-[#007D87] hidden sm:block" aria-hidden="true" />
+                  <ShieldCheck className="h-5 w-5 text-[#007D87]" aria-hidden="true" />
                   <span>{FICTIONAL_EMPLOYEE.supervisorName}</span>
                 </div>
               </div>
 
-              <dl className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-3">
+              <dl className="grid gap-3 rounded-xl border border-[#D3E3ED] bg-[#F4F9FC] p-4 text-sm sm:grid-cols-3">
                 <div>
-                  <dt className="text-xs font-semibold text-slate-600">{copy.summaryBranch}</dt>
-                  <dd className="font-semibold text-slate-900">{copy.branchLabel(trainingType)}</dd>
+                  <dt className="text-xs font-semibold text-[#52667E]">{copy.summaryBranch}</dt>
+                  <dd className="font-semibold text-[#092354]">{copy.branchLabel(trainingType)}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-slate-600">{copy.summaryQ2}</dt>
-                  <dd className="font-semibold text-slate-900">{copy.yesNoWord(q2Answer)}</dd>
+                  <dt className="text-xs font-semibold text-[#52667E]">{copy.summaryQ2}</dt>
+                  <dd className="font-semibold text-[#092354]">{copy.yesNoWord(q2Answer)}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold text-slate-600">{copy.summaryQ3}</dt>
-                  <dd className="font-semibold text-slate-900">{copy.yesNoWord(q3Answer)}</dd>
+                  <dt className="text-xs font-semibold text-[#52667E]">{copy.summaryQ3}</dt>
+                  <dd className="font-semibold text-[#092354]">{copy.yesNoWord(q3Answer)}</dd>
                 </div>
               </dl>
 
-              <p className="text-xs text-slate-600">{copy.handoffDisclaimer}</p>
+              <p className="text-xs text-[#52667E]">{copy.handoffDisclaimer}</p>
             </div>
           )}
         </div>
@@ -468,21 +483,22 @@ export function SC06EmployeeSim() {
           dispatch({ type: 'BACK' });
         }}
         primaryLabel={
-          sc06Step === 'email'
+          employeeStep === 'email'
             ? copy.ctaEmail
-            : sc06Step === 'details'
+            : employeeStep === 'details'
               ? copy.ctaDetails
-              : sc06Step === 'questions'
+              : employeeStep === 'questions'
                 ? copy.ctaQuestions
                 : copy.ctaHandoff
         }
-        primaryDisabled={sc06Step === 'questions' && !canSubmitQuestions}
-        lockedHint={sc06Step === 'questions' && !canSubmitQuestions ? copy.lockedHint : undefined}
+        primaryDisabled={employeeStep === 'questions' && !canSubmitQuestions}
+        lockedHint={employeeStep === 'questions' && !canSubmitQuestions ? copy.lockedHint : undefined}
         onPrimary={() => {
-          playSfx(sc06Step === 'questions' ? 'complete' : 'click', state.audio.sfxEnabled);
+          playSfx(employeeStep === 'questions' ? 'complete' : 'click', state.audio.sfxEnabled);
           dispatch({ type: 'NEXT' });
         }}
       />
     </section>
   );
 }
+

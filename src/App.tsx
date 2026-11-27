@@ -4,10 +4,9 @@ import { SC01Portal } from './scenes/SC01Portal';
 import { SC02Journey } from './scenes/SC02Journey';
 import { SC03Bridge } from './scenes/SC03Bridge';
 import { SC04Action } from './scenes/SC04Action';
-import { SC05Assessment } from './scenes/SC05Assessment';
-import { SC06EmployeeSim } from './scenes/SC06EmployeeSim';
-import { SC07SupervisorSim } from './scenes/SC07SupervisorSim';
-import { SC08Close } from './scenes/SC08Close';
+import { SC05EmployeeSim } from './scenes/SC05EmployeeSim';
+import { SC06SupervisorSim } from './scenes/SC06SupervisorSim';
+import { SC07Close } from './scenes/SC07Close';
 
 function ActiveScene() {
   const { state } = useExperience();
@@ -21,13 +20,11 @@ function ActiveScene() {
     case 'SC04':
       return <SC04Action />;
     case 'SC05':
-      return <SC05Assessment />;
+      return <SC05EmployeeSim />;
     case 'SC06':
-      return <SC06EmployeeSim />;
+      return <SC06SupervisorSim />;
     case 'SC07':
-      return <SC07SupervisorSim />;
-    case 'SC08':
-      return <SC08Close />;
+      return <SC07Close />;
   }
 }
 

@@ -8,17 +8,16 @@ Interactive, self-paced web guide (**2–3 minutes**) that helps MRANTI employee
 
 ## Highlights
 
-- **Eight Click-Driven Scenes (`SC01`–`SC08`):**
+- **Seven Click-Driven Scenes (`SC01`–`SC07`):**
   1. **Start (`SC01`)** — Architectural twin-door opening gate leading from training into everyday workplace impact.
-  2. **Journey (`SC02`)** — Interactive 4-stage flow (`Train → Apply → Reflect → Validate`) with sweeping journey rail.
+  2. **Journey (`SC02`)** — Interactive 4-stage flow (`Train → Apply → Reflect → Validate`) explaining immediate post-training application across the 3-month window (up to 6 months for complex programmes) before the KL3 email arrives.
   3. **Why KL3 (`SC03`)** — *Knowing ≠ Doing* interactive bridge connecting Training to Workplace.
-  4. **In Action (`SC04`)** — 2-choice *Make Your Move* workplace challenge across 4 application areas with instant coaching feedback.
-  5. **3 Questions (`SC05`)** — 3D flip cards (`Learn`, `Apply`, `Impact`) and interactive Month 1–3 evaluation window explorer.
-  6. **Employee POV (`SC06`)** — 4-step local self-assessment simulation (`Email → Details & Course → 3 Questions → Handoff`) with Internal/External branching, grayed-out non-editable preview fields, and equal, non-judgmental Yes/No treatment.
-  7. **Supervisor POV (`SC07`)** — Simulated task notification (`"A task is assigned to you."`, 3-day window), live carry-over of `SC06` responses via `View Task`, and conceptual supervisor validation responsibilities.
-  8. **Wrap Up (`SC08`)** — Closing takeaways, next-step reminder, and Replay.
+  4. **In Action (`SC04`)** — 2-choice *Make Your Move* workplace challenge across 4 application areas (inline accordion on mobile, 2-column split on desktop).
+  5. **Employee Self-Assessment (`SC05`)** — *Self-Assessment by Employee*: 4-step local simulation (`Email → Employee & Training Details → Assessment Questions → Submission to Supervisor`) for training programmes registered by Talent Development, with learning objectives refresher, positive application messaging, inline Learn/Apply/Impact question tips, Internal/External branching, grayed-out non-editable preview fields, and equal, non-judgmental Yes/No treatment.
+  6. **Supervisor Assessment (`SC06`)** — *Assessment by Supervisor*: Simulated task notification (`"A task is assigned to you."`, 3-day window), live carry-over of `SC05` responses via `View Task`, and conceptual supervisor assessment responsibilities.
+  7. **Wrap Up (`SC07`)** — Closing takeaways, next-step reminder, and Replay.
 - **Instant Bilingual Toggle (`ENG | BM`):** Switch seamlessly between casual corporate English (`KL3 Quick Guide`) and natural Malaysian corporate Bahasa Melayu (`KL3 Panduan Ringkas`) with synchronized `<html lang>`.
-- **Connected Journey Metro Rail & Reload Persistence:** Display-only 8-node progress rail in the sticky header, clickable MRANTI logo returning to `SC01`, and `sessionStorage` persistence so refreshing the browser keeps your current scene, sub-step, language, and sample answers.
+- **Connected Journey Metro Rail & Reload Persistence:** Display-only 7-node progress rail in the sticky header, clickable MRANTI logo returning to `SC01`, and `sessionStorage` persistence so refreshing the browser keeps your current scene, sub-step, language, and sample answers.
 - **Accessible & Motion-Aware:** Built for WCAG 2.2 AA (`axe-core` verified, keyboard navigation, `>=44px` touch targets, `prefers-reduced-motion` support) with zero-license Web Audio API sound effects (off by default) and an optional local audio slot in `src/assets/audio/`.
 - **Privacy by Design:** Zero backend, zero outbound network requests, zero live form submissions, and raw internal references excluded via `.gitignore`.
 
@@ -28,7 +27,8 @@ Interactive, self-paced web guide (**2–3 minutes**) that helps MRANTI employee
 
 - **Core:** React 19, TypeScript (strict), Vite 8, Tailwind CSS 4
 - **Motion & Icons:** GSAP 3 (`@gsap/react`), HTML5 Canvas 2D particles, Lucide React
-- **Typography:** Self-hosted Space Grotesk & Inter (`@fontsource`)
+- **Typography:** Self-hosted Plus Jakarta Sans & Inter (`@fontsource`)
+- **Theme:** Option B *Learning in Motion* light palette (`#F8FCFF`, `#092354`, `#007D87`, `#38D5E5`, `#B5B8F5`)
 - **Testing & QA:** Vitest, React Testing Library, Playwright (Chromium), `@axe-core/playwright`, ESLint (`eslint-plugin-jsx-a11y`, `eslint-plugin-react-hooks`)
 
 ---
@@ -70,7 +70,7 @@ npm run dev
 │   ├── audio/              # Off-by-default Web Audio API synthesized SFX engine
 │   ├── components/         # SceneShell, ProgressBar (Metro Rail), NavigationBar, etc.
 │   ├── content/            # Typed ENG/BM dictionary (i18n.ts), scenes metadata, fictional fixture
-│   ├── scenes/             # SC01Portal through SC08Close
+│   ├── scenes/             # SC01Portal through SC07Close
 │   ├── state/              # ExperienceContext, reducer, types, sessionStorage persistence
 │   └── styles/             # Tailwind CSS v4 entry & design tokens
 ├── tests/

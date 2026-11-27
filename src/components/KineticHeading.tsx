@@ -22,8 +22,13 @@ export function KineticHeading({
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
     headingRef.current?.focus({ preventScroll: true });
+    const rafId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [focusKey]);
 
   useGSAP(
@@ -51,7 +56,7 @@ export function KineticHeading({
       ref={headingRef}
       tabIndex={-1}
       aria-label={fullText}
-      className={`scroll-mt-32 font-bold text-[#F8FAFC] outline-none ${className}`}
+      className={`scroll-mt-36 font-extrabold text-[#092354] outline-none ${className}`}
     >
       <span aria-hidden="true">
         {leadWords.map((word, idx) => (
@@ -63,7 +68,7 @@ export function KineticHeading({
         {accentWords.map((word, idx) => (
           <span
             key={`accent-${idx}-${word}`}
-            className="kinetic-word inline-block text-[#22D3EE]"
+            className="kinetic-word inline-block text-[#00737D]"
           >
             {word}
             {idx < accentWords.length - 1 ? '\u00A0' : ''}

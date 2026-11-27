@@ -1,42 +1,48 @@
 :root {
-  --color-navy: #06112e;
-  --color-navy-deep: #040b1f;
-  --color-surface: #0b1d45;
-  --color-surface-elevated: #102657;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-cyan: #22d3ee;
-  --color-text: #f8fafc;
-  --color-muted: #a8bdd9;
-  --color-success: #22c55e;
-  --color-attention: #fbbf24;
-  --color-error: #ef4444;
+  --color-cloud: #f8fcff;
+  --color-ice: #e8f4fa;
+  --color-navy: #092354;
+  --color-teal: #007d87;
+  --color-teal-hover: #00646c;
+  --color-teal-ink: #00737d;
+  --color-aqua: #38d5e5;
+  --color-lavender: #b5b8f5;
+  --color-text: #092354;
+  --color-muted: #52667e;
+  --color-surface: #ffffff;
+  --color-border: #d3e3ed;
+  --color-success: #0f766e;
+  --color-attention: #b45309;
+  --color-error: #dc2626;
 
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 16px;
   --radius-button: 12px;
-  --shadow-cta: 0 10px 26px -6px rgba(37, 99, 235, 0.55), 0 4px 10px -4px rgba(6, 17, 46, 0.7);
-  --shadow-card: 0 18px 42px -14px rgba(2, 6, 23, 0.65);
-  --shadow-paper: 0 22px 50px -16px rgba(2, 6, 23, 0.72);
+  --shadow-cta:
+    0 10px 24px -6px rgba(0, 125, 135, 0.36), 0 4px 10px -4px rgba(9, 35, 84, 0.14);
+  --shadow-card:
+    0 16px 36px -18px rgba(9, 35, 84, 0.14), 0 3px 10px -3px rgba(9, 35, 84, 0.05);
+  --shadow-paper:
+    0 20px 44px -18px rgba(9, 35, 84, 0.16), 0 4px 12px -4px rgba(9, 35, 84, 0.06);
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-ui);
-    background-color: var(--color-navy);
+    background-color: var(--color-cloud);
     color: var(--color-text);
-    caret-color: var(--color-cyan);
+    caret-color: var(--color-teal);
     overflow-x: clip;
-    scrollbar-color: rgba(168, 189, 217, 0.35) var(--color-navy-deep);
+    scrollbar-color: rgba(9, 35, 84, 0.25) var(--color-ice);
     scrollbar-width: thin;
   }
 
   ::selection {
-    background-color: var(--color-cyan);
-    color: var(--color-navy-deep);
+    background-color: var(--color-teal);
+    color: #ffffff;
   }
 
   h1,
@@ -47,7 +53,7 @@
   }
 
   h1 {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   a {
@@ -65,7 +71,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cyan);
+    outline: 3px solid var(--color-teal);
     outline-offset: 3px;
   }
 
@@ -75,16 +81,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-navy-deep);
+    background: var(--color-ice);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(168, 189, 217, 0.32);
+    background: rgba(9, 35, 84, 0.22);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(34, 211, 238, 0.55);
+    background: rgba(0, 125, 135, 0.55);
   }
 }
 
@@ -102,15 +108,6 @@
 
 .paper-depth {
   box-shadow: var(--shadow-paper);
-}
-
-/* Living atmospheric grid overlay */
-.ambient-grid {
-  background-image:
-    linear-gradient(rgba(168, 189, 217, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 189, 217, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
 }
 
 /* Continuous subtle sweep animations */
@@ -146,7 +143,7 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(24px, -18px, 0) scale(1.06);
+    transform: translate3d(20px, -14px, 0) scale(1.04);
   }
 }
 
@@ -159,35 +156,7 @@
 }
 
 .animate-orb-drift {
-  animation: orbDrift 14s ease-in-out infinite;
-}
-
-/* 3D Perspective Flip Cards (SC05) */
-.flip-scene {
-  perspective: 1100px;
-}
-
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  min-height: 210px;
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.flip-card-inner.is-flipped {
-  transform: rotateY(180deg);
-}
-
-.flip-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.flip-face-back {
-  transform: rotateY(180deg);
+  animation: orbDrift 16s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

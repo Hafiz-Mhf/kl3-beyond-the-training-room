@@ -19,34 +19,35 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
   return (
     <nav
       aria-label={copy.shell.progressNavLabel}
-      className="w-full max-w-5xl mx-auto overflow-x-clip px-3 sm:px-4 pt-1 pb-3"
+      className="w-full max-w-5xl mx-auto overflow-x-clip px-3 sm:px-4 pt-1 pb-2.5 sm:pb-3"
     >
-      {/* Mobile Header Row */}
+      {/* Mobile Progress Row (decoupled from main page heading) */}
       <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-medium sm:hidden">
-        <span className="tabular-nums-ui font-semibold text-[#22D3EE] shrink-0">
+        <span className="tabular-nums-ui font-bold text-[#00737D] shrink-0">
           {copy.shell.stepOf(currentScene?.stepNumber ?? 1, ALL_SCENES.length)}
         </span>
-        <span className="text-[#E2E8F0] truncate">{currentMeta?.title}</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#52667E] truncate">
+          {currentMeta?.actLabel}
+        </span>
       </div>
 
-      {/* Connected Journey Metro Rail (Display-only) */}
+      {/* Connected Journey Metro Rail (Display-only, 7 steps, Option B Light) */}
       <div className="relative">
-        {/* Continuous horizontal track centered through the 8 milestone nodes */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[7px] sm:top-[11px] left-[6.25%] right-[6.25%] h-[2px] rounded-full bg-white/12 overflow-hidden"
+          className="pointer-events-none absolute top-[7px] sm:top-[11px] left-[7.14%] right-[7.14%] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
         >
           <div
-            className="relative h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#22D3EE] transition-[width] duration-500 ease-out"
+            className="relative h-full rounded-full bg-gradient-to-r from-[#007D87] via-[#1CA7B5] to-[#38D5E5] transition-[width] duration-500 ease-out"
             style={{ width: `${progressPct}%` }}
           >
             {currentIndex > 0 && (
-              <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+              <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent" />
             )}
           </div>
         </div>
 
-        <ol className="relative z-10 grid grid-cols-8">
+        <ol className="relative z-10 grid grid-cols-7">
           {ALL_SCENES.map((scene, idx) => {
             const isComplete = idx < currentIndex;
             const isCurrent = idx === currentIndex;
@@ -58,15 +59,14 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
                 aria-current={isCurrent ? 'step' : undefined}
                 className="relative flex flex-col items-center gap-1.5 min-w-0 px-0.5"
               >
-                {/* Milestone Node */}
                 <span
                   aria-hidden="true"
-                  className={`tabular-nums-ui inline-flex items-center justify-center rounded-full transition-all duration-300 ${
+                  className={`tabular-nums-ui inline-flex items-center justify-center rounded-full transition-transform duration-200 ${
                     isCurrent
-                      ? 'h-4 w-4 sm:h-6 sm:w-6 bg-[#06112E] border-2 border-[#22D3EE] text-[#67E8F9] ring-[3px] ring-[#22D3EE]/25 shadow-[0_4px_12px_-2px_rgba(34,211,238,0.55)] text-[10px] font-bold'
+                      ? 'h-4 w-4 sm:h-6 sm:w-6 bg-white border-2 border-[#007D87] text-[#00737D] ring-[3px] ring-[#38D5E5]/35 shadow-[0_4px_12px_-3px_rgba(0,125,135,0.38)] text-[10px] font-extrabold'
                       : isComplete
-                        ? 'h-4 w-4 sm:h-6 sm:w-6 bg-[#2563EB] border border-[#60A5FA]/80 text-white shadow-[0_3px_10px_-2px_rgba(37,99,235,0.65)]'
-                        : 'h-3.5 w-3.5 sm:h-6 sm:w-6 mt-[1px] sm:mt-0 bg-[#071535] border border-white/20 text-[#94AECB] text-[10px] font-semibold'
+                        ? 'h-4 w-4 sm:h-6 sm:w-6 bg-[#007D87] border border-[#00646C] text-white shadow-[0_3px_10px_-2px_rgba(0,125,135,0.45)]'
+                        : 'h-3.5 w-3.5 sm:h-6 sm:w-6 mt-[1px] sm:mt-0 bg-white border border-[#C1D5E3] text-[#52667E] text-[10px] font-semibold'
                   }`}
                 >
                   {isComplete ? (
@@ -76,7 +76,7 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
                     />
                   ) : isCurrent ? (
                     <>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE] sm:hidden" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#007D87] sm:hidden" />
                       <span className="hidden sm:inline">{scene.stepNumber}</span>
                     </>
                   ) : (
@@ -84,20 +84,19 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
                   )}
                 </span>
 
-                {/* Desktop Step Label */}
                 <span
-                  className={`hidden sm:block max-w-full truncate text-center text-[11px] leading-tight transition-colors ${
+                  title={meta.shortLabel}
+                  className={`hidden sm:block max-w-full text-center text-[10.5px] lg:text-[11px] leading-[1.2] text-balance transition-colors ${
                     isCurrent
-                      ? 'font-bold text-[#22D3EE]'
+                      ? 'font-bold text-[#00737D]'
                       : isComplete
-                        ? 'font-medium text-[#CBD5E1]'
-                        : 'font-medium text-[#94AECB]'
+                        ? 'font-semibold text-[#092354]'
+                        : 'font-medium text-[#52667E]'
                   }`}
                 >
                   {meta.shortLabel}
                 </span>
 
-                {/* Screen-reader full step name on mobile */}
                 <span className="sr-only sm:hidden">
                   {scene.stepNumber}. {meta.shortLabel}
                 </span>

@@ -1,23 +1,18 @@
 import type {
+  EmployeeSimStep,
   ExperienceAction,
   ExperienceState,
-  Sc06Step,
-  Sc07Step,
   SceneId,
+  SupervisorSimStep,
 } from './experienceTypes';
 
-const SCENE_ORDER: readonly SceneId[] = [
-  'SC01',
-  'SC02',
-  'SC03',
-  'SC04',
-  'SC05',
-  'SC06',
-  'SC07',
-  'SC08',
+const SCENE_ORDER: readonly SceneId[] = ['SC01', 'SC02', 'SC03', 'SC04', 'SC05', 'SC06', 'SC07'];
+const EMPLOYEE_ORDER: readonly EmployeeSimStep[] = ['email', 'details', 'questions', 'handoff'];
+const SUPERVISOR_ORDER: readonly SupervisorSimStep[] = [
+  'notification',
+  'review',
+  'responsibilities',
 ];
-const SC06_ORDER: readonly Sc06Step[] = ['email', 'details', 'questions', 'handoff'];
-const SC07_ORDER: readonly Sc07Step[] = ['notification', 'review', 'responsibilities'];
 
 export const initialExperienceState: ExperienceState = {
   locale: 'en',
@@ -25,8 +20,8 @@ export const initialExperienceState: ExperienceState = {
   sc03BridgeConnected: false,
   sc04SelectedArea: 'knowledge-sharing',
   sc04ChallengeSolved: false,
-  sc06Step: 'email',
-  sc07Step: 'notification',
+  employeeStep: 'email',
+  supervisorStep: 'notification',
   trainingType: 'internal',
   q2Answer: null,
   q3Answer: null,
@@ -90,25 +85,25 @@ export function experienceReducer(
         return state;
       }
 
-      if (state.sceneId === 'SC06') {
-        if (state.sc06Step === 'questions' && (!state.q2Answer || !state.q3Answer)) {
+      if (state.sceneId === 'SC05') {
+        if (state.employeeStep === 'questions' && (!state.q2Answer || !state.q3Answer)) {
           return state;
         }
-        const idx = SC06_ORDER.indexOf(state.sc06Step);
-        const nextSub = SC06_ORDER[idx + 1];
+        const idx = EMPLOYEE_ORDER.indexOf(state.employeeStep);
+        const nextSub = EMPLOYEE_ORDER[idx + 1];
         if (nextSub) {
-          return { ...state, sc06Step: nextSub };
+          return { ...state, employeeStep: nextSub };
         }
-        return { ...state, sceneId: 'SC07', sc07Step: 'notification' };
+        return { ...state, sceneId: 'SC06', supervisorStep: 'notification' };
       }
 
-      if (state.sceneId === 'SC07') {
-        const idx = SC07_ORDER.indexOf(state.sc07Step);
-        const nextSub = SC07_ORDER[idx + 1];
+      if (state.sceneId === 'SC06') {
+        const idx = SUPERVISOR_ORDER.indexOf(state.supervisorStep);
+        const nextSub = SUPERVISOR_ORDER[idx + 1];
         if (nextSub) {
-          return { ...state, sc07Step: nextSub };
+          return { ...state, supervisorStep: nextSub };
         }
-        return { ...state, sceneId: 'SC08' };
+        return { ...state, sceneId: 'SC07' };
       }
 
       const sceneIdx = SCENE_ORDER.indexOf(state.sceneId);
@@ -120,26 +115,26 @@ export function experienceReducer(
     case 'BACK': {
       if (state.isTransitioning) return state;
 
-      if (state.sceneId === 'SC06') {
-        const idx = SC06_ORDER.indexOf(state.sc06Step);
-        const prevSub = SC06_ORDER[idx - 1];
+      if (state.sceneId === 'SC05') {
+        const idx = EMPLOYEE_ORDER.indexOf(state.employeeStep);
+        const prevSub = EMPLOYEE_ORDER[idx - 1];
         if (prevSub) {
-          return { ...state, sc06Step: prevSub };
+          return { ...state, employeeStep: prevSub };
         }
-        return { ...state, sceneId: 'SC05' };
+        return { ...state, sceneId: 'SC04' };
+      }
+
+      if (state.sceneId === 'SC06') {
+        const idx = SUPERVISOR_ORDER.indexOf(state.supervisorStep);
+        const prevSub = SUPERVISOR_ORDER[idx - 1];
+        if (prevSub) {
+          return { ...state, supervisorStep: prevSub };
+        }
+        return { ...state, sceneId: 'SC05', employeeStep: 'handoff' };
       }
 
       if (state.sceneId === 'SC07') {
-        const idx = SC07_ORDER.indexOf(state.sc07Step);
-        const prevSub = SC07_ORDER[idx - 1];
-        if (prevSub) {
-          return { ...state, sc07Step: prevSub };
-        }
-        return { ...state, sceneId: 'SC06', sc06Step: 'handoff' };
-      }
-
-      if (state.sceneId === 'SC08') {
-        return { ...state, sceneId: 'SC07', sc07Step: 'responsibilities' };
+        return { ...state, sceneId: 'SC06', supervisorStep: 'responsibilities' };
       }
 
       const sceneIdx = SCENE_ORDER.indexOf(state.sceneId);

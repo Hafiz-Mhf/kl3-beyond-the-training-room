@@ -16,7 +16,7 @@ interface Spark {
   maxLife: number;
 }
 
-const PALETTE = ['#22D3EE', '#38BDF8', '#60A5FA', '#E0F2FE', '#34D399'];
+const PALETTE = ['#007D87', '#38D5E5', '#2563EB', '#B5B8F5', '#10B981'];
 
 export function ParticleBurst({ trigger, count = 34 }: ParticleBurstProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

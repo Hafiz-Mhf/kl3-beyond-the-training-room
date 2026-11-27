@@ -10,8 +10,8 @@ import {
 } from '../../src/state/experienceStorage';
 import type { ExperienceState } from '../../src/state/experienceTypes';
 
-describe('experienceReducer (8 scenes + SC04 challenge)', () => {
-  it('progresses SC01 -> SC02 -> SC03 -> SC04 -> SC05 with meaningful interaction guards', () => {
+describe('experienceReducer (7 scenes + SC04 -> SC05 direct transition)', () => {
+  it('progresses SC01 -> SC02 -> SC03 -> SC04 -> SC05 (Employee POV) with interaction guards', () => {
     let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC02');
 
@@ -24,13 +24,17 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC04');
 
-    // Guard on SC04 challenge completion
+    // Guard on SC04 challenge completion, then direct transition to SC05 Employee POV
     expect(experienceReducer(state, { type: 'NEXT' }).sceneId).toBe('SC04');
     state = experienceReducer(state, { type: 'SELECT_AREA', payload: 'work-improvement' });
     expect(experienceReducer(state, { type: 'NEXT' }).sceneId).toBe('SC04');
     state = experienceReducer(state, { type: 'SOLVE_CHALLENGE' });
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC05');
+    expect(state.employeeStep).toBe('email');
+
+    // Back from SC05 email returns directly to SC04
+    expect(experienceReducer(state, { type: 'BACK' }).sceneId).toBe('SC04');
   });
 
   it('prevents double navigation while transitioning', () => {
@@ -41,10 +45,10 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
     expect(experienceReducer(transitioning, { type: 'NEXT' }).sceneId).toBe('SC01');
   });
 
-  it('carries SC06 choices into SC07, supports SC08 + Back preservation, and resets on Replay', () => {
+  it('carries SC05 employee choices into SC06 supervisor POV, supports SC07 + Back preservation, and resets on Replay', () => {
     let state: ExperienceState = {
       ...initialExperienceState,
-      sceneId: 'SC06',
+      sceneId: 'SC05',
       sc03BridgeConnected: true,
       sc04SelectedArea: 'knowledge-sharing',
       sc04ChallengeSolved: true,
@@ -52,10 +56,10 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
     };
 
     state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sc06Step).toBe('details');
+    expect(state.employeeStep).toBe('details');
     state = experienceReducer(state, { type: 'SET_TRAINING_TYPE', payload: 'external' });
     state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sc06Step).toBe('questions');
+    expect(state.employeeStep).toBe('questions');
 
     state = experienceReducer(state, {
       type: 'SET_ANSWER',
@@ -66,21 +70,21 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
       payload: { question: 'q3', value: 'yes' },
     });
     state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sc06Step).toBe('handoff');
+    expect(state.employeeStep).toBe('handoff');
 
     state = experienceReducer(state, { type: 'NEXT' });
+    expect(state.sceneId).toBe('SC06');
+    expect(state.supervisorStep).toBe('notification');
+    state = experienceReducer(state, { type: 'NEXT' });
+    expect(state.supervisorStep).toBe('review');
+    state = experienceReducer(state, { type: 'NEXT' });
+    expect(state.supervisorStep).toBe('responsibilities');
+    state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC07');
-    expect(state.sc07Step).toBe('notification');
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sc07Step).toBe('review');
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sc07Step).toBe('responsibilities');
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sceneId).toBe('SC08');
 
     state = experienceReducer(state, { type: 'BACK' });
-    expect(state.sceneId).toBe('SC07');
-    expect(state.sc07Step).toBe('responsibilities');
+    expect(state.sceneId).toBe('SC06');
+    expect(state.supervisorStep).toBe('responsibilities');
     expect(state.q2Answer).toBe('no');
     expect(state.q3Answer).toBe('yes');
     expect(state.trainingType).toBe('external');
@@ -98,8 +102,8 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
     const saved: ExperienceState = {
       ...initialExperienceState,
       locale: 'ms',
-      sceneId: 'SC06',
-      sc06Step: 'questions',
+      sceneId: 'SC05',
+      employeeStep: 'questions',
       trainingType: 'external',
       q2Answer: 'no',
       q3Answer: 'yes',
@@ -108,8 +112,8 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
     saveExperienceState(saved);
     const restored = loadExperienceState();
     expect(restored.locale).toBe('ms');
-    expect(restored.sceneId).toBe('SC06');
-    expect(restored.sc06Step).toBe('questions');
+    expect(restored.sceneId).toBe('SC05');
+    expect(restored.employeeStep).toBe('questions');
     expect(restored.trainingType).toBe('external');
     expect(restored.q2Answer).toBe('no');
     expect(restored.q3Answer).toBe('yes');

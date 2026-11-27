@@ -32,8 +32,13 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
     await expect(page.locator('#sc02-heading')).toBeFocused();
 
-    for (const stage of ['Train', 'Apply', 'Reflect', 'Validate']) {
-      await page.getByRole('button', { name: new RegExp(stage, 'i') }).click();
+    for (const [btnLabel, stage] of [
+      ['01 Train', 'Train'],
+      ['02 Apply', 'Apply'],
+      ['03 Reflect', 'Reflect'],
+      ['04 Validate', 'Validate'],
+    ] as const) {
+      await page.getByRole('button', { name: new RegExp(btnLabel, 'i') }).click();
       await expect(page.locator('[aria-live="polite"]')).toContainText(stage);
     }
     await page.getByRole('button', { name: /^Continue$/i }).click();
@@ -61,24 +66,8 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC05: test 3D flip cards + all 3 month phases
+    // SC05: Email -> Details (Internal + External) -> Questions (No + No)
     await expect(page.locator('#sc05-heading')).toBeFocused();
-    await page.getByRole('button', { name: /Learn: What did you pick up/i }).click();
-    await page.getByRole('button', { name: /Apply: Did you get to use/i }).click();
-    await page.getByRole('button', { name: /Impact: Did it help/i }).click();
-    await expect(page.getByText(/3 of 3 flipped/i)).toBeVisible();
-    for (const [mLabel, phaseText] of [
-      ['Month 1', /Try It Out/i],
-      ['Month 2', /Use It/i],
-      ['Month 3', /Reflect/i],
-    ] as const) {
-      await page.getByRole('button', { name: new RegExp(mLabel, 'i') }).click();
-      await expect(page.locator('[aria-live="polite"]')).toContainText(phaseText);
-    }
-    await page.getByRole('button', { name: /^Continue$/i }).click();
-
-    // SC06: Email -> Details (Internal + External) -> Questions (No + No)
-    await expect(page.locator('#sc06-heading')).toBeFocused();
     await page.getByRole('button', { name: /Open Simulated Form/i }).click();
     await expect(page.getByLabel(/if not listed above/i)).toHaveCount(0);
     await page.getByRole('button', { name: /External Training/i }).click();
@@ -104,9 +93,9 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await submitBtn.click();
 
     await expect(page.getByText(/Simulation Complete — No data was sent/i)).toBeVisible();
-    await page.getByRole('button', { name: /Continue to Supervisor POV/i }).click();
+    await page.getByRole('button', { name: /Continue to Assessment by Supervisor/i }).click();
 
-    // SC07: verify No/No carried over, Go to Inbox disabled, no invented controls
+    // SC06: verify No/No carried over, Go to Inbox disabled, no invented controls
     await expect(page.getByRole('button', { name: /Go to Inbox/i })).toBeDisabled();
     await page.getByRole('button', { name: /^View Task$/i }).click();
     await expect(page.getByText(/have not had a safety drill/i)).toBeVisible();
@@ -116,8 +105,8 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await expect(page.getByRole('button', { name: /Reject/i })).toHaveCount(0);
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC08: Replay resets state but keeps SFX enabled
-    await expect(page.locator('#sc08-heading')).toBeFocused();
+    // SC07: Replay resets state but keeps SFX enabled
+    await expect(page.locator('#sc07-heading')).toBeFocused();
     await page.getByRole('button', { name: /Replay Experience/i }).click();
     await expect(page.locator('#sc01-heading')).toBeFocused();
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
@@ -132,13 +121,17 @@ test.describe('Deep Browser Automation QA Audit', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('responsive touch targets (>=44px), zero overflow across 320/768/1366, WCAG 2.2 AA & perf metrics', async ({
+  test('responsive touch targets (>=44px), zero overflow across all 7 viewports (320-1920), WCAG 2.2 AA & perf metrics', async ({
     page,
   }) => {
     for (const vp of [
       { width: 320, height: 568 },
+      { width: 375, height: 667 },
+      { width: 390, height: 844 },
+      { width: 430, height: 932 },
       { width: 768, height: 1024 },
       { width: 1366, height: 768 },
+      { width: 1920, height: 1080 },
     ]) {
       await page.setViewportSize(vp);
       await page.goto('/');

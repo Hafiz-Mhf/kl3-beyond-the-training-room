@@ -4,7 +4,6 @@ export type SfxKind =
   | 'select'
   | 'complete'
   | 'warp'
-  | 'flip'
   | 'spark'
   | 'nudge'
   | 'fanfare';
@@ -62,9 +61,6 @@ export function playSfx(kind: SfxKind, enabled: boolean): void {
       break;
     case 'select':
       playTone(640, now, 0.08, 0.045);
-      break;
-    case 'flip':
-      playTone(460, now, 0.11, 0.04, 'triangle', 740);
       break;
     case 'warp':
       playTone(260, now, 0.28, 0.05, 'sine', 780);

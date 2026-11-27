@@ -150,17 +150,17 @@ export function SC01Portal() {
     <section
       ref={containerRef}
       aria-labelledby="sc01-heading"
-      className="mx-auto flex w-full max-w-3xl flex-col items-center text-center space-y-5"
+      className="mx-auto flex w-full max-w-3xl flex-col items-center text-center space-y-5 sm:space-y-6"
     >
       {/* Centered Kinetic Title + Concise Lead */}
-      <div className="space-y-2.5">
+      <div className="space-y-2 sm:space-y-2.5">
         <KineticHeading
           id="sc01-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
-          className="text-4xl leading-[1.04] sm:text-5xl lg:text-[3.75rem]"
+          className="text-[2rem] leading-[1.06] sm:text-5xl lg:text-[3.75rem]"
         />
-        <p className="mx-auto max-w-[52ch] text-sm leading-relaxed text-[#A8BDD9] sm:text-base lg:text-lg">
+        <p className="mx-auto max-w-[52ch] text-sm leading-relaxed text-[#52667E] sm:text-base lg:text-lg">
           {copy.subtitle}
         </p>
       </div>
@@ -184,35 +184,46 @@ export function SC01Portal() {
             onClick={handleBegin}
             disabled={opening}
             aria-label={copy.gateOpenAria}
-            className="group block w-full rounded-2xl transition hover:brightness-110 active:scale-[0.995] disabled:opacity-90"
+            className="surface-depth group block w-full overflow-hidden rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA] transition hover:border-[#007D87]/65 active:scale-[0.995] disabled:opacity-90"
           >
             <svg
               viewBox="0 0 560 310"
+              preserveAspectRatio="xMidYMid slice"
               aria-hidden="true"
-              className="surface-depth w-full h-auto rounded-2xl"
+              className="block w-full h-[clamp(184px,34dvh,276px)] sm:h-auto"
             >
             <defs>
+              <linearGradient id="gateSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#DDF1FA" />
+                <stop offset="55%" stopColor="#F2FAFE" />
+                <stop offset="100%" stopColor="#E6F4FA" />
+              </linearGradient>
               <radialGradient id="gateAura" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stopColor="#67E8F9" stopOpacity="0.88" />
-                <stop offset="45%" stopColor="#2563EB" stopOpacity="0.52" />
-                <stop offset="100%" stopColor="#06112E" stopOpacity="0" />
+                <stop offset="0%" stopColor="#38D5E5" stopOpacity="0.46" />
+                <stop offset="48%" stopColor="#B5B8F5" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#F8FCFF" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="gateInteriorBloom" cx="50%" cy="52%" r="58%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                <stop offset="52%" stopColor="#38D5E5" stopOpacity="0.42" />
+                <stop offset="100%" stopColor="#007D87" stopOpacity="0.1" />
               </radialGradient>
               <linearGradient id="gateRunway" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="#081638" stopOpacity="0.2" />
-                <stop offset="55%" stopColor="#2563EB" stopOpacity="0.5" />
-                <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.92" />
+                <stop offset="0%" stopColor="#E8F4FA" stopOpacity="0.15" />
+                <stop offset="55%" stopColor="#38D5E5" stopOpacity="0.26" />
+                <stop offset="100%" stopColor="#007D87" stopOpacity="0.44" />
               </linearGradient>
               <linearGradient id="doorPanelLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#132D68" />
-                <stop offset="100%" stopColor="#071535" />
+                <stop offset="0%" stopColor="#D1EFF7" />
+                <stop offset="100%" stopColor="#F5FCFF" />
               </linearGradient>
               <linearGradient id="doorPanelRight" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#132D68" />
-                <stop offset="100%" stopColor="#071535" />
+                <stop offset="0%" stopColor="#D1EFF7" />
+                <stop offset="100%" stopColor="#F5FCFF" />
               </linearGradient>
               <linearGradient id="interiorSkyline" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.96" />
-                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.4" />
+                <stop offset="0%" stopColor="#092354" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="#007D87" stopOpacity="0.58" />
               </linearGradient>
 
               {/* Clip path matching the inner arch doorway so sliding doors tuck neatly inside frame */}
@@ -221,62 +232,66 @@ export function SC01Portal() {
               </clipPath>
             </defs>
 
-            {/* Stage frame */}
-            <rect
-              x="1"
-              y="1"
-              width="558"
-              height="308"
-              rx="16"
-              fill="#071433"
-              stroke="rgba(34,211,238,0.28)"
+            {/* Stage backdrop fill */}
+            <rect x="0" y="0" width="560" height="310" fill="url(#gateSky)" />
+
+            {/* Subtle flowing Option B ribbons in stage sky */}
+            <path
+              d="M0 78 C 120 34, 240 120, 380 56 C 455 24, 515 36, 560 48 L560 0 L0 0 Z"
+              fill="#B5B8F5"
+              opacity="0.16"
+            />
+            <path
+              d="M0 244 Q 140 218 280 244 T 560 244 L560 310 L0 310 Z"
+              fill="#DDF0F9"
+              opacity="0.55"
             />
 
             {/* Ambient horizon lines */}
-            <line x1="18" y1="244" x2="542" y2="244" stroke="rgba(168,189,217,0.2)" strokeWidth="1" />
-            <line x1="18" y1="268" x2="542" y2="268" stroke="rgba(168,189,217,0.12)" strokeWidth="1" />
-            <line x1="18" y1="292" x2="542" y2="292" stroke="rgba(168,189,217,0.08)" strokeWidth="1" />
+            <line x1="18" y1="244" x2="542" y2="244" stroke="rgba(9,35,84,0.14)" strokeWidth="1" />
+            <line x1="18" y1="268" x2="542" y2="268" stroke="rgba(9,35,84,0.09)" strokeWidth="1" />
+            <line x1="18" y1="292" x2="542" y2="292" stroke="rgba(9,35,84,0.06)" strokeWidth="1" />
 
-            {/* Outer glowing halo */}
-            <circle cx="280" cy="148" r="145" fill="url(#gateAura)" opacity="0.55" />
+            {/* Outer luminous halo */}
+            <circle cx="280" cy="148" r="148" fill="url(#gateAura)" opacity="0.88" />
 
             {/* Concentric outer portal arches */}
             <path
               className="gate-pulse-ring"
               d="M142 244 V138 A138 138 0 0 1 418 138 V244"
               fill="none"
-              stroke="#22D3EE"
-              strokeOpacity="0.22"
-              strokeWidth="2"
+              stroke="#38D5E5"
+              strokeOpacity="0.45"
+              strokeWidth="2.2"
             />
             <path
               className="gate-arch-ring"
               d="M162 244 V140 A118 118 0 0 1 398 140 V244"
               fill="none"
-              stroke="#22D3EE"
-              strokeOpacity="0.4"
+              stroke="#007D87"
+              strokeOpacity="0.35"
               strokeWidth="3"
             />
 
             {/* Clipped Gate Interior + Sliding Twin Doors */}
             <g clipPath="url(#gateDoorwayClip)">
-              {/* Revealed interior workplace vista */}
-              <rect x="180" y="38" width="200" height="206" fill="#0A1E4D" />
+              {/* Revealed interior sunlit workplace vista */}
+              <rect x="180" y="38" width="200" height="206" fill="#E0F7FA" />
               <circle
                 ref={innerBloomRef}
                 cx="280"
                 cy="150"
-                r="112"
-                fill="url(#gateAura)"
-                opacity="0.82"
+                r="114"
+                fill="url(#gateInteriorBloom)"
+                opacity="0.92"
               />
               <line
                 x1="238"
                 y1="238"
                 x2="238"
                 y2="82"
-                stroke="#67E8F9"
-                strokeOpacity="0.4"
+                stroke="#007D87"
+                strokeOpacity="0.32"
                 strokeDasharray="10 20"
                 strokeWidth="1.5"
                 className="animate-stream-up"
@@ -286,8 +301,8 @@ export function SC01Portal() {
                 y1="238"
                 x2="280"
                 y2="68"
-                stroke="#E0F2FE"
-                strokeOpacity="0.55"
+                stroke="#007D87"
+                strokeOpacity="0.45"
                 strokeDasharray="14 24"
                 strokeWidth="2"
                 className="animate-stream-up"
@@ -297,16 +312,16 @@ export function SC01Portal() {
                 y1="238"
                 x2="322"
                 y2="86"
-                stroke="#67E8F9"
-                strokeOpacity="0.4"
+                stroke="#007D87"
+                strokeOpacity="0.32"
                 strokeDasharray="10 20"
                 strokeWidth="1.5"
                 className="animate-stream-up"
               />
-              <rect x="218" y="156" width="20" height="88" rx="2" fill="url(#interiorSkyline)" opacity="0.72" />
+              <rect x="218" y="156" width="20" height="88" rx="2" fill="url(#interiorSkyline)" opacity="0.7" />
               <rect x="244" y="122" width="28" height="122" rx="2" fill="url(#interiorSkyline)" />
-              <rect x="278" y="138" width="24" height="106" rx="2" fill="url(#interiorSkyline)" opacity="0.9" />
-              <rect x="308" y="166" width="20" height="78" rx="2" fill="url(#interiorSkyline)" opacity="0.68" />
+              <rect x="278" y="138" width="24" height="106" rx="2" fill="url(#interiorSkyline)" opacity="0.88" />
+              <rect x="308" y="166" width="20" height="78" rx="2" fill="url(#interiorSkyline)" opacity="0.65" />
 
               {/* Left Sliding Gate Door */}
               <g ref={leftDoorRef}>
@@ -316,13 +331,13 @@ export function SC01Portal() {
                   width="102"
                   height="206"
                   fill="url(#doorPanelLeft)"
-                  stroke="rgba(34,211,238,0.45)"
+                  stroke="rgba(0,125,135,0.42)"
                   strokeWidth="1.5"
                 />
                 <path
                   d="M196 100 L264 134 V224 L196 224 Z"
-                  fill="rgba(37,99,235,0.16)"
-                  stroke="rgba(147,197,253,0.28)"
+                  fill="rgba(56,213,229,0.18)"
+                  stroke="rgba(0,125,135,0.28)"
                   strokeWidth="1.2"
                 />
                 <line
@@ -330,8 +345,8 @@ export function SC01Portal() {
                   y1="56"
                   x2="268"
                   y2="236"
-                  stroke="#22D3EE"
-                  strokeOpacity="0.55"
+                  stroke="#007D87"
+                  strokeOpacity="0.45"
                   strokeWidth="1.5"
                 />
               </g>
@@ -344,13 +359,13 @@ export function SC01Portal() {
                   width="102"
                   height="206"
                   fill="url(#doorPanelRight)"
-                  stroke="rgba(34,211,238,0.45)"
+                  stroke="rgba(0,125,135,0.42)"
                   strokeWidth="1.5"
                 />
                 <path
                   d="M364 100 L296 134 V224 L364 224 Z"
-                  fill="rgba(37,99,235,0.16)"
-                  stroke="rgba(147,197,253,0.28)"
+                  fill="rgba(56,213,229,0.18)"
+                  stroke="rgba(0,125,135,0.28)"
                   strokeWidth="1.2"
                 />
                 <line
@@ -358,8 +373,8 @@ export function SC01Portal() {
                   y1="56"
                   x2="292"
                   y2="236"
-                  stroke="#22D3EE"
-                  strokeOpacity="0.55"
+                  stroke="#007D87"
+                  strokeOpacity="0.45"
                   strokeWidth="1.5"
                 />
               </g>
@@ -371,16 +386,16 @@ export function SC01Portal() {
                   y1="44"
                   x2="280"
                   y2="244"
-                  stroke="#22D3EE"
+                  stroke="#007D87"
                   strokeWidth="3"
-                  strokeOpacity="0.92"
+                  strokeOpacity="0.82"
                 />
                 <circle
                   cx="280"
                   cy="156"
                   r="18"
-                  fill="#06112E"
-                  stroke="#22D3EE"
+                  fill="#FFFFFF"
+                  stroke="#007D87"
                   strokeWidth="2.5"
                 />
                 <circle
@@ -388,7 +403,7 @@ export function SC01Portal() {
                   cx="280"
                   cy="156"
                   r="8"
-                  fill="#67E8F9"
+                  fill="#38D5E5"
                 />
               </g>
             </g>
@@ -398,7 +413,7 @@ export function SC01Portal() {
               className="gate-arch-ring"
               d="M180 244 V142 A100 100 0 0 1 380 142 V244"
               fill="none"
-              stroke="#22D3EE"
+              stroke="#007D87"
               strokeWidth="5"
               strokeLinecap="round"
             />
@@ -410,8 +425,8 @@ export function SC01Portal() {
               y1="244"
               x2="280"
               y2="309"
-              stroke="#E0F2FE"
-              strokeOpacity="0.88"
+              stroke="#007D87"
+              strokeOpacity="0.65"
               strokeDasharray="6 6"
               strokeWidth="2"
               className="animate-stream-up"
@@ -427,7 +442,7 @@ export function SC01Portal() {
           type="button"
           onClick={handleBegin}
           disabled={opening}
-          className="group btn-primary-depth inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-[#2563EB] px-7 py-3 text-base font-semibold text-white transition hover:bg-[#1D4ED8] active:scale-[0.98] disabled:opacity-85"
+          className="group btn-primary-depth inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-[#007D87] px-7 py-3 text-base font-semibold text-white transition hover:bg-[#00646C] active:scale-[0.98] disabled:opacity-85"
         >
           <span>{copy.cta}</span>
           <ArrowRight

@@ -2,35 +2,35 @@ import { initialExperienceState } from './experienceReducer';
 import type {
   ApplicationAreaId,
   BinaryChoice,
+  EmployeeSimStep,
   ExperienceState,
   Locale,
-  Sc06Step,
-  Sc07Step,
   SceneId,
+  SupervisorSimStep,
   TrainingType,
 } from './experienceTypes';
 
-export const EXPERIENCE_STORAGE_KEY = 'mranti-kl3-experience-v1';
+export const EXPERIENCE_STORAGE_KEY = 'mranti-kl3-experience-v2';
 
 const VALID_LOCALES: readonly Locale[] = ['en', 'ms'];
-const VALID_SCENES: readonly SceneId[] = [
-  'SC01',
-  'SC02',
-  'SC03',
-  'SC04',
-  'SC05',
-  'SC06',
-  'SC07',
-  'SC08',
-];
+const VALID_SCENES: readonly SceneId[] = ['SC01', 'SC02', 'SC03', 'SC04', 'SC05', 'SC06', 'SC07'];
 const VALID_AREAS: readonly ApplicationAreaId[] = [
   'knowledge-sharing',
   'work-improvement',
   'problem-solving',
   'collaboration-innovation',
 ];
-const VALID_SC06_STEPS: readonly Sc06Step[] = ['email', 'details', 'questions', 'handoff'];
-const VALID_SC07_STEPS: readonly Sc07Step[] = ['notification', 'review', 'responsibilities'];
+const VALID_EMPLOYEE_STEPS: readonly EmployeeSimStep[] = [
+  'email',
+  'details',
+  'questions',
+  'handoff',
+];
+const VALID_SUPERVISOR_STEPS: readonly SupervisorSimStep[] = [
+  'notification',
+  'review',
+  'responsibilities',
+];
 const VALID_TRAINING_TYPES: readonly TrainingType[] = ['internal', 'external'];
 
 function isBinaryChoice(value: unknown): value is BinaryChoice {
@@ -56,12 +56,14 @@ export function loadExperienceState(): ExperienceState {
     const sc04SelectedArea = VALID_AREAS.includes(parsed.sc04SelectedArea as ApplicationAreaId)
       ? (parsed.sc04SelectedArea as ApplicationAreaId)
       : initialExperienceState.sc04SelectedArea;
-    const sc06Step = VALID_SC06_STEPS.includes(parsed.sc06Step as Sc06Step)
-      ? (parsed.sc06Step as Sc06Step)
-      : initialExperienceState.sc06Step;
-    const sc07Step = VALID_SC07_STEPS.includes(parsed.sc07Step as Sc07Step)
-      ? (parsed.sc07Step as Sc07Step)
-      : initialExperienceState.sc07Step;
+    const employeeStep = VALID_EMPLOYEE_STEPS.includes(parsed.employeeStep as EmployeeSimStep)
+      ? (parsed.employeeStep as EmployeeSimStep)
+      : initialExperienceState.employeeStep;
+    const supervisorStep = VALID_SUPERVISOR_STEPS.includes(
+      parsed.supervisorStep as SupervisorSimStep,
+    )
+      ? (parsed.supervisorStep as SupervisorSimStep)
+      : initialExperienceState.supervisorStep;
     const trainingType = VALID_TRAINING_TYPES.includes(parsed.trainingType as TrainingType)
       ? (parsed.trainingType as TrainingType)
       : initialExperienceState.trainingType;
@@ -78,8 +80,8 @@ export function loadExperienceState(): ExperienceState {
         typeof parsed.sc04ChallengeSolved === 'boolean'
           ? parsed.sc04ChallengeSolved
           : initialExperienceState.sc04ChallengeSolved,
-      sc06Step,
-      sc07Step,
+      employeeStep,
+      supervisorStep,
       trainingType,
       q2Answer: isBinaryChoice(parsed.q2Answer) ? parsed.q2Answer : initialExperienceState.q2Answer,
       q3Answer: isBinaryChoice(parsed.q3Answer) ? parsed.q3Answer : initialExperienceState.q3Answer,

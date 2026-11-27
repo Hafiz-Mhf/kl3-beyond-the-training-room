@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ARTIFACT_DIR =
-  'C:/Users/LENOVO/.gemini/antigravity/brain/27d11d9c-4649-4aff-b771-4e685f78653a/scratch/v3-i18n-screenshots';
+  'C:/Users/LENOVO/.gemini/antigravity/brain/27d11d9c-4649-4aff-b771-4e685f78653a/scratch/v2-light-screenshots';
 
-test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
-  test('full 8-scene click + keyboard journey in ENG, carry-over SC06->SC07, zero outbound requests, axe-core AA clean', async ({
+test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
+  test('full 7-scene click + keyboard journey in ENG, carry-over SC05->SC06, zero outbound requests, axe-core AA clean', async ({
     page,
   }) => {
     fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -33,51 +33,50 @@ test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
 
     // SC01 ENG (sealed centered gate + capture mid-open doors)
     await expect(page.getByRole('heading', { name: /Beyond the Training Room/i })).toBeVisible();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-gate-closed.png'), fullPage: true });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-desktop.png'), fullPage: true });
     await assertAxeClean();
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
     await page.waitForTimeout(320);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-gate-opening.png'), fullPage: true });
 
     // SC02
-    await expect(page.getByRole('heading', { name: /Training is just the start/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Learning Journey/i })).toBeVisible();
     await page.getByRole('button', { name: /Apply/i }).click();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-desktop.png'), fullPage: true });
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
     // SC03 (capture pre-connect affordance + locked bottom hint)
-    await expect(page.getByRole('heading', { name: /Knowing ≠ Doing/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Why KL3 Matters/i })).toBeVisible();
     await expect(page.getByText(/Click "Connect Learning to Work" above to continue/i)).toBeVisible();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc03-affordance.png'), fullPage: true });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc03-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /Connect Learning to Work/i }).click();
     await expect(page.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeVisible();
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC04 Make Your Move (capture pre-pick A/B affordances + locked hint)
-    await expect(page.getByRole('heading', { name: /Pick your next move/i })).toBeVisible();
+    // SC04 Make Your Move -> direct transition to SC05 Employee Self-Assessment
+    await expect(page.getByRole('heading', { name: /Learning in Action/i })).toBeVisible();
     await expect(page.getByText(/Choose one option below:/i)).toBeVisible();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-affordance.png'), fullPage: true });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /Brief teammates on floor evacuation/i }).click();
     await expect(page.getByText(/Spot on — that's KL3 in action/i)).toBeVisible();
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC05 3D Flip + Month 1-3
+    // SC05 Self-Assessment by Employee -> Details (External) -> Assessment Questions -> Submission
+    await expect(page.getByRole('heading', { name: /Self-Assessment by Employee/i })).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: /3 quick questions\. Honest answers only/i }),
+      page.getByText(/Three months after completing a training programme registered by Talent Development/i),
     ).toBeVisible();
-    await page.getByRole('button', { name: /Learn: What did you pick up/i }).click();
-    await page.getByRole('button', { name: /Month 2/i }).click();
-    await assertAxeClean();
-    await page.getByRole('button', { name: /^Continue$/i }).click();
-
-    // SC06 Email -> Details (External) -> Questions (No, Yes) -> Handoff
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-email-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /Open Simulated Form/i }).click();
     await page.getByRole('button', { name: /External Training/i }).click();
     await page.getByRole('button', { name: /^Next$/i }).click();
+    await expect(page.getByText(/Every change matters, whether big or small\./i)).toBeVisible();
+    await expect(page.getByText(/Tip \(Learn\):/i)).toBeVisible();
     await page.screenshot({
-      path: path.join(ARTIFACT_DIR, 'sc06-q2q3-affordance.png'),
+      path: path.join(ARTIFACT_DIR, 'sc05-questions-desktop.png'),
       fullPage: true,
     });
     const noButtons = page.getByRole('button', { name: /^No$/i });
@@ -85,12 +84,13 @@ test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
     await noButtons.nth(0).click();
     await yesButtons.nth(1).click();
     await page.getByRole('button', { name: /Submit Simulation/i }).click();
-    await page.getByRole('button', { name: /Continue to Supervisor POV/i }).click();
+    await page.getByRole('button', { name: /Continue to Assessment by Supervisor/i }).click();
 
-    // SC07 Supervisor POV
+    // SC06 Assessment by Supervisor
+    await expect(page.getByRole('heading', { name: /Assessment by Supervisor/i })).toBeVisible();
     await expect(page.getByText(/A task is assigned to you\./i)).toBeVisible();
     await page.screenshot({
-      path: path.join(ARTIFACT_DIR, 'sc07-viewtask-affordance.png'),
+      path: path.join(ARTIFACT_DIR, 'sc06-desktop.png'),
       fullPage: true,
     });
     await assertAxeClean();
@@ -98,11 +98,15 @@ test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByText(/have not had a safety drill/i)).toBeVisible();
     await assertAxeClean();
     await page.getByRole('button', { name: /Review Responsibilities/i }).click();
-    await expect(page.getByText(/Supervisor Validation Responsibilities/i)).toBeVisible();
+    await expect(page.getByText(/Supervisor Assessment Responsibilities/i)).toBeVisible();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC08 Closing + Keyboard Replay
+    // SC07 Closing + Keyboard Replay
     await expect(page.getByRole('heading', { name: /Make Learning Count/i })).toBeVisible();
+    await expect(
+      page.getByText(/Every change matters\. Even small improvements in your behaviour/i),
+    ).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-desktop.png'), fullPage: true });
     await assertAxeClean();
     await page.getByRole('button', { name: /Replay Experience/i }).focus();
     await page.keyboard.press('Enter');
@@ -126,47 +130,43 @@ test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-bm-desktop.png'), fullPage: true });
 
     await page.getByRole('button', { name: /Mula Sekarang/i }).click();
-    await expect(page.getByRole('heading', { name: /Latihan baru permulaan/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Perjalanan Pembelajaran/i })).toBeVisible();
 
     // Clicking MRANTI logo from SC02 returns to home (SC01) and preserves BM
     await page.getByRole('button', { name: /Kembali ke halaman utama/i }).click();
     await expect(page.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await page.getByRole('button', { name: /Mula Sekarang/i }).click();
-    await expect(page.getByRole('heading', { name: /Latihan baru permulaan/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Perjalanan Pembelajaran/i })).toBeVisible();
 
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
-    await expect(page.getByRole('heading', { name: /Tahu ≠ Buat/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Kenapa KL3 Penting/i })).toBeVisible();
     await page.getByRole('button', { name: /Sambung Ilmu ke Kerja/i }).click();
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
-    await expect(page.getByRole('heading', { name: /Pilih langkah kerja anda/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Ilmu Dalam Tindakan/i })).toBeVisible();
     // Reload on SC04 must preserve exact scene and BM locale (not reset to home)
     await page.reload();
-    await expect(page.getByRole('heading', { name: /Pilih langkah kerja anda/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Ilmu Dalam Tindakan/i })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await page.getByRole('button', { name: /Kongsikan laluan kecemasan/i }).click();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-bm-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
-    await expect(
-      page.getByRole('heading', { name: /3 soalan ringkas\. Jawab dengan jujur/i }),
-    ).toBeVisible();
-    await page.getByRole('button', { name: /^Teruskan$/i }).click();
-
+    await expect(page.getByRole('heading', { name: /Penilaian Kendiri oleh Staf/i })).toBeVisible();
     await page.getByRole('button', { name: /Buka Borang Simulasi/i }).click();
     await page.getByRole('button', { name: /^Seterusnya$/i }).click();
     await page.getByRole('button', { name: /Yes \/ Ya/i }).nth(0).click();
     await page.getByRole('button', { name: /No \/ Tidak/i }).nth(1).click();
     await page.getByRole('button', { name: /Hantar Simulasi/i }).click();
-    await page.getByRole('button', { name: /Lihat Perspektif Pengurus/i }).click();
+    await page.getByRole('button', { name: /Teruskan ke Penilaian Pengurus/i }).click();
     await page.getByRole('button', { name: /^View Task$/i }).click();
     await page.getByRole('button', { name: /Lihat Peranan Pengurus/i }).click();
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Jadikan Ilmu Bermakna/i })).toBeVisible();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc08-bm-desktop.png'), fullPage: true });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-bm-desktop.png'), fullPage: true });
 
     // Replay preserves BM
     await page.getByRole('button', { name: /Ulang Semula Panduan/i }).click();
@@ -186,6 +186,98 @@ test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
     expect(
       axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? '')),
     ).toEqual([]);
+  });
+
+  test('mobile (390x844) renders prominent h1 below sticky header and SC02/SC04 inline accordions with retained state', async ({
+    page,
+  }) => {
+    fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    // SC01 vertical balance check on 390x844 portrait
+    const headerBox = await page.locator('header').boundingBox();
+    const footerBox = await page.locator('footer').boundingBox();
+    const sc01HeadingBox = await page.locator('#sc01-heading').boundingBox();
+    const sc01CtaBox = await page.getByRole('button', { name: /Begin Your Journey/i }).boundingBox();
+    const topGap = sc01HeadingBox!.y - headerBox!.height;
+    const bottomGap = footerBox!.y - (sc01CtaBox!.y + sc01CtaBox!.height);
+    expect(topGap).toBeGreaterThanOrEqual(16);
+    expect(Math.abs(topGap - bottomGap)).toBeLessThanOrEqual(40);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-mobile-390.png') });
+
+    // SC01 landscape (844x390) zero clipping & zero horizontal overflow
+    await page.setViewportSize({ width: 844, height: 390 });
+    const landHeaderBox = await page.locator('header').boundingBox();
+    const landHeadingBox = await page.locator('#sc01-heading').boundingBox();
+    expect(landHeadingBox!.y).toBeGreaterThanOrEqual((landHeaderBox?.height ?? 0) - 2);
+    const landOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(landOverflow).toBe(false);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-mobile-landscape.png') });
+
+    // Return to 390x844 portrait for SC02 & SC04 checks
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('button', { name: /Begin Your Journey/i }).click();
+    const sc02Heading = page.locator('#sc02-heading');
+    await expect(sc02Heading).toBeVisible();
+    const sc02Box = await sc02Heading.boundingBox();
+    expect(sc02Box!.y).toBeGreaterThanOrEqual((headerBox?.height ?? 0) - 2);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-mobile-390.png') });
+
+    await page.getByRole('button', { name: /^Continue$/i }).click();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc03-mobile-390.png') });
+    await page.getByRole('button', { name: /Connect Learning to Work/i }).click();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
+
+    // SC04 mobile inline accordion checks
+    const sc04Heading = page.locator('#sc04-heading');
+    await expect(sc04Heading).toBeVisible();
+    const sc04Box = await sc04Heading.boundingBox();
+    expect(sc04Box!.y).toBeGreaterThanOrEqual((headerBox?.height ?? 0) - 2);
+    await expect(page.locator('button[aria-expanded="true"]')).toHaveCount(1);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-mobile-390.png') });
+
+    // Pick transfer move inside Knowledge Sharing, switch to Work Improvement, then switch back
+    await page.getByRole('button', { name: /Brief teammates on floor evacuation/i }).click();
+    await expect(page.getByText(/Spot on — that's KL3 in action/i)).toBeVisible();
+    await page.getByRole('button', { name: /Work Improvement/i }).click();
+    await expect(page.locator('button[aria-expanded="true"]')).toHaveCount(1);
+    await expect(page.getByText(/better checklist method/i)).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-mobile-work-expanded.png') });
+
+    // Switch back to Knowledge Sharing and confirm solved answer is retained
+    await page.getByRole('button', { name: /Knowledge Sharing/i }).click();
+    await expect(page.getByText(/Spot on — that's KL3 in action/i)).toBeVisible();
+
+    // Advance directly to SC05 -> SC06 -> SC07 and capture all remaining mobile screenshots
+    await page.getByRole('button', { name: /^Continue$/i }).click();
+    await expect(page.getByRole('heading', { name: /Self-Assessment by Employee/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-email-mobile-390.png') });
+
+    await page.getByRole('button', { name: /Open Simulated Form/i }).click();
+    await page.getByRole('button', { name: /^Next$/i }).click();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-questions-mobile-390.png') });
+    await page.getByRole('button', { name: /^Yes$/i }).nth(0).click();
+    await page.getByRole('button', { name: /^Yes$/i }).nth(1).click();
+    await page.getByRole('button', { name: /Submit Simulation/i }).click();
+    await page.getByRole('button', { name: /Continue to Assessment by Supervisor/i }).click();
+
+    await expect(page.getByRole('heading', { name: /Assessment by Supervisor/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc06-mobile-390.png') });
+    await page.getByRole('button', { name: /^View Task$/i }).click();
+    await page.getByRole('button', { name: /Review Responsibilities/i }).click();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
+
+    await expect(page.getByRole('heading', { name: /Make Learning Count/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-mobile-390.png') });
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(false);
   });
 
   test('built dist bundle contains no private Jotform URLs or personal MRANTI emails', () => {

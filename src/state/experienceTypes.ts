@@ -1,17 +1,9 @@
 export type Locale = 'en' | 'ms';
 
-export type SceneId =
-  | 'SC01'
-  | 'SC02'
-  | 'SC03'
-  | 'SC04'
-  | 'SC05'
-  | 'SC06'
-  | 'SC07'
-  | 'SC08';
+export type SceneId = 'SC01' | 'SC02' | 'SC03' | 'SC04' | 'SC05' | 'SC06' | 'SC07';
 
-export type Sc06Step = 'email' | 'details' | 'questions' | 'handoff';
-export type Sc07Step = 'notification' | 'review' | 'responsibilities';
+export type EmployeeSimStep = 'email' | 'details' | 'questions' | 'handoff';
+export type SupervisorSimStep = 'notification' | 'review' | 'responsibilities';
 export type TrainingType = 'internal' | 'external';
 export type BinaryChoice = 'yes' | 'no' | null;
 export type ApplicationAreaId =
@@ -32,8 +24,8 @@ export interface ExperienceState {
   sc03BridgeConnected: boolean;
   sc04SelectedArea: ApplicationAreaId;
   sc04ChallengeSolved: boolean;
-  sc06Step: Sc06Step;
-  sc07Step: Sc07Step;
+  employeeStep: EmployeeSimStep;
+  supervisorStep: SupervisorSimStep;
   trainingType: TrainingType;
   q2Answer: BinaryChoice;
   q3Answer: BinaryChoice;

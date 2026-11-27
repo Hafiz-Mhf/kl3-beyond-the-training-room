@@ -11,10 +11,10 @@ import { ParticleBurst } from '../components/ParticleBurst';
 
 gsap.registerPlugin(useGSAP);
 
-export function SC08Close() {
+export function SC07Close() {
   const { state, dispatch } = useExperience();
   const containerRef = useRef<HTMLElement>(null);
-  const copy = getCopy(state.locale).sc08;
+  const copy = getCopy(state.locale).sc07;
 
   useEffect(() => {
     playSfx('fanfare', state.audio.sfxEnabled);
@@ -38,30 +38,31 @@ export function SC08Close() {
   return (
     <section
       ref={containerRef}
-      aria-labelledby="sc08-heading"
-      className="relative space-y-7 text-center"
+      aria-labelledby="sc07-heading"
+      className="relative space-y-5 sm:space-y-7 text-center"
     >
       <ParticleBurst trigger={1} count={36} />
 
       <svg
-        viewBox="0 0 680 120"
+        viewBox="0 0 680 100"
         aria-hidden="true"
-        className="pointer-events-none mx-auto -mb-10 w-full max-w-2xl h-auto opacity-80"
+        className="pointer-events-none mx-auto -mb-2 sm:-mb-4 w-full max-w-2xl h-auto opacity-85"
       >
         <defs>
           <linearGradient id="horizonArc" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
-            <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+            <stop offset="0%" stopColor="#B5B8F5" stopOpacity="0" />
+            <stop offset="28%" stopColor="#007D87" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#38D5E5" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#B5B8F5" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="horizonBloom" cx="50%" cy="100%" r="55%">
-            <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#06112E" stopOpacity="0" />
+            <stop offset="0%" stopColor="#38D5E5" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#F8FCFF" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <rect x="0" y="0" width="680" height="120" fill="url(#horizonBloom)" />
+        <rect x="0" y="0" width="680" height="100" fill="url(#horizonBloom)" />
         <path
-          d="M20 110 Q340 6 660 110"
+          d="M20 90 Q340 8 660 90"
           fill="none"
           stroke="url(#horizonArc)"
           strokeWidth="3"
@@ -70,29 +71,29 @@ export function SC08Close() {
 
       <div className="space-y-3">
         <KineticHeading
-          id="sc08-heading"
+          id="sc07-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
-          className="text-4xl sm:text-6xl"
+          className="text-[2rem] leading-tight sm:text-5xl lg:text-6xl"
         />
-        <p className="mx-auto max-w-[52ch] text-base leading-relaxed text-[#A8BDD9] sm:text-lg">
+        <p className="mx-auto max-w-[52ch] text-base leading-relaxed text-[#52667E] sm:text-lg">
           {copy.subtitle}
         </p>
       </div>
 
       <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3">
-        <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#22D3EE]/35 bg-[#0B1D45] px-4 py-3 text-sm font-semibold text-[#F8FAFC]">
-          <BookOpen className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
+        <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#D3E3ED] bg-white px-4 py-3 text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
+          <BookOpen className="h-5 w-5 text-[#007D87]" aria-hidden="true" />
           {copy.pillars[0]}
         </div>
-        <ArrowRight className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-        <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#22D3EE]/35 bg-[#0B1D45] px-4 py-3 text-sm font-semibold text-[#F8FAFC]">
-          <Briefcase className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
+        <ArrowRight className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
+        <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#D3E3ED] bg-white px-4 py-3 text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
+          <Briefcase className="h-5 w-5 text-[#007D87]" aria-hidden="true" />
           {copy.pillars[1]}
         </div>
-        <ArrowRight className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-        <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#22D3EE]/35 bg-[#0B1D45] px-4 py-3 text-sm font-semibold text-[#F8FAFC]">
-          <BarChart3 className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
+        <ArrowRight className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
+        <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#D3E3ED] bg-white px-4 py-3 text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
+          <BarChart3 className="h-5 w-5 text-[#007D87]" aria-hidden="true" />
           {copy.pillars[2]}
         </div>
       </div>
@@ -101,18 +102,18 @@ export function SC08Close() {
         {copy.takeaways.map((item) => (
           <li
             key={item}
-            className="flex items-start gap-2 rounded-xl border border-white/12 bg-[#0B1D45]/75 px-3.5 py-3 text-xs sm:text-sm text-[#F8FAFC]"
+            className="flex items-start gap-2 rounded-xl border border-[#D3E3ED] bg-white px-3.5 py-3 text-xs sm:text-sm text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22D3EE] mt-0.5" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#007D87] mt-0.5" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
       </ul>
 
-      <div className="surface-depth mx-auto max-w-2xl rounded-2xl border border-[#22D3EE]/40 bg-[#0B1D45]/95 p-5 text-left space-y-2">
-        <p className="text-sm font-semibold text-[#22D3EE]">{copy.nextStepHeading}</p>
-        <p className="text-sm leading-relaxed text-[#F8FAFC]">{copy.nextStepBody}</p>
-        <p className="border-t border-white/10 pt-2 text-xs text-[#A8BDD9]">{copy.disclaimer}</p>
+      <div className="surface-depth mx-auto max-w-2xl rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA] p-5 text-left space-y-2">
+        <p className="text-sm font-semibold text-[#00646C]">{copy.nextStepHeading}</p>
+        <p className="text-sm leading-relaxed text-[#092354]">{copy.nextStepBody}</p>
+        <p className="border-t border-[#C1D7E6] pt-2 text-xs text-[#52667E]">{copy.disclaimer}</p>
       </div>
 
       <div className="mx-auto w-full max-w-2xl">
@@ -133,3 +134,4 @@ export function SC08Close() {
     </section>
   );
 }
+
