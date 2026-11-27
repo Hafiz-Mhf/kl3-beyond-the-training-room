@@ -3,6 +3,11 @@ import {
   experienceReducer,
   initialExperienceState,
 } from '../../src/state/experienceReducer';
+import {
+  EXPERIENCE_STORAGE_KEY,
+  loadExperienceState,
+  saveExperienceState,
+} from '../../src/state/experienceStorage';
 import type { ExperienceState } from '../../src/state/experienceTypes';
 
 describe('experienceReducer (8 scenes + SC04 challenge)', () => {
@@ -87,5 +92,30 @@ describe('experienceReducer (8 scenes + SC04 challenge)', () => {
     expect(state.q2Answer).toBeNull();
     expect(state.q3Answer).toBeNull();
     expect(state.audio.sfxEnabled).toBe(true);
+  });
+
+  it('persists and restores state across reload while resetting isTransitioning', () => {
+    const saved: ExperienceState = {
+      ...initialExperienceState,
+      locale: 'ms',
+      sceneId: 'SC06',
+      sc06Step: 'questions',
+      trainingType: 'external',
+      q2Answer: 'no',
+      q3Answer: 'yes',
+      isTransitioning: true,
+    };
+    saveExperienceState(saved);
+    const restored = loadExperienceState();
+    expect(restored.locale).toBe('ms');
+    expect(restored.sceneId).toBe('SC06');
+    expect(restored.sc06Step).toBe('questions');
+    expect(restored.trainingType).toBe('external');
+    expect(restored.q2Answer).toBe('no');
+    expect(restored.q3Answer).toBe('yes');
+    expect(restored.isTransitioning).toBe(false);
+
+    window.sessionStorage.setItem(EXPERIENCE_STORAGE_KEY, '{invalid-json');
+    expect(loadExperienceState()).toEqual(initialExperienceState);
   });
 });

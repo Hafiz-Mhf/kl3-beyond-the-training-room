@@ -142,6 +142,10 @@ test.describe('MRANTI KL3 Full 8-Scene Acceptance Suite (ENG + BM)', () => {
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Pilih langkah kerja anda/i })).toBeVisible();
+    // Reload on SC04 must preserve exact scene and BM locale (not reset to home)
+    await page.reload();
+    await expect(page.getByRole('heading', { name: /Pilih langkah kerja anda/i })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await page.getByRole('button', { name: /Kongsikan laluan kecemasan/i }).click();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-bm-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /^Teruskan$/i }).click();

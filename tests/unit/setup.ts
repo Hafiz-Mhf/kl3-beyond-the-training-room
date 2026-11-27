@@ -1,4 +1,9 @@
 import '@testing-library/jest-dom/vitest';
+import { afterEach } from 'vitest';
+
+afterEach(() => {
+  window.sessionStorage.clear();
+});
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

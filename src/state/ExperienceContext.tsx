@@ -1,5 +1,6 @@
-import { createContext, useContext, useReducer, type ReactNode } from 'react';
-import { experienceReducer, initialExperienceState } from './experienceReducer';
+import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
+import { experienceReducer } from './experienceReducer';
+import { loadExperienceState, saveExperienceState } from './experienceStorage';
 import type { ExperienceAction, ExperienceState } from './experienceTypes';
 
 interface ExperienceContextValue {
@@ -10,7 +11,12 @@ interface ExperienceContextValue {
 const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 
 export function ExperienceProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(experienceReducer, initialExperienceState);
+  const [state, dispatch] = useReducer(experienceReducer, undefined, loadExperienceState);
+
+  useEffect(() => {
+    saveExperienceState(state);
+  }, [state]);
+
   return (
     <ExperienceContext.Provider value={{ state, dispatch }}>
       {children}
