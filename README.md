@@ -1,3 +1,96 @@
 # MRANTI KL3 — Beyond the Training Room
-Balanced MasterPlan | 27 November 2026
-Start with AGENTS.md and handover-prompt.md. This is a planning package, not a working application. The approved direction is eight click-driven scenes, with a 2–3 minute self-paced target. Next implementation milestone: local three-scene proof of concept. Read proof-of-concept.md for scope and acceptance gates. Original references and prior planning are preserved under references/; do not publish them. Verify manifest.sha256 before editing. No dependencies installed or builds tested.
+
+Interactive, self-paced web guide (**2–3 minutes**) that helps MRANTI employees and supervisors understand **Kirkpatrick Level 3 (KL3)** — turning post-training knowledge into observable workplace action, reflection, and validation.
+
+> **Simulation Notice:** This application runs 100% locally in the browser with fictional sample data (`DEMO001`). Completing this guide does **not** submit an official KL3 assessment. Staff must use the official Jotform link in their Talent Development email.
+
+---
+
+## Highlights
+
+- **Eight Click-Driven Scenes (`SC01`–`SC08`):**
+  1. **Start (`SC01`)** — Architectural twin-door opening gate leading from training into everyday workplace impact.
+  2. **Journey (`SC02`)** — Interactive 4-stage flow (`Train → Apply → Reflect → Validate`) with sweeping journey rail.
+  3. **Why KL3 (`SC03`)** — *Knowing ≠ Doing* interactive bridge connecting Training to Workplace.
+  4. **In Action (`SC04`)** — 2-choice *Make Your Move* workplace challenge across 4 application areas with instant coaching feedback.
+  5. **3 Questions (`SC05`)** — 3D flip cards (`Learn`, `Apply`, `Impact`) and interactive Month 1–3 evaluation window explorer.
+  6. **Employee POV (`SC06`)** — 4-step local self-assessment simulation (`Email → Details & Course → 3 Questions → Handoff`) with Internal/External branching, grayed-out non-editable preview fields, and equal, non-judgmental Yes/No treatment.
+  7. **Supervisor POV (`SC07`)** — Simulated task notification (`"A task is assigned to you."`, 3-day window), live carry-over of `SC06` responses via `View Task`, and conceptual supervisor validation responsibilities.
+  8. **Wrap Up (`SC08`)** — Closing takeaways, next-step reminder, and Replay.
+- **Instant Bilingual Toggle (`ENG | BM`):** Switch seamlessly between casual corporate English (`KL3 Quick Guide`) and natural Malaysian corporate Bahasa Melayu (`KL3 Panduan Ringkas`) with synchronized `<html lang>`.
+- **Connected Journey Metro Rail & Reload Persistence:** Display-only 8-node progress rail in the sticky header, clickable MRANTI logo returning to `SC01`, and `sessionStorage` persistence so refreshing the browser keeps your current scene, sub-step, language, and sample answers.
+- **Accessible & Motion-Aware:** Built for WCAG 2.2 AA (`axe-core` verified, keyboard navigation, `>=44px` touch targets, `prefers-reduced-motion` support) with zero-license Web Audio API sound effects (off by default) and an optional local audio slot in `src/assets/audio/`.
+- **Privacy by Design:** Zero backend, zero outbound network requests, zero live form submissions, and raw internal references excluded via `.gitignore`.
+
+---
+
+## Tech Stack
+
+- **Core:** React 19, TypeScript (strict), Vite 8, Tailwind CSS 4
+- **Motion & Icons:** GSAP 3 (`@gsap/react`), HTML5 Canvas 2D particles, Lucide React
+- **Typography:** Self-hosted Space Grotesk & Inter (`@fontsource`)
+- **Testing & QA:** Vitest, React Testing Library, Playwright (Chromium), `@axe-core/playwright`, ESLint (`eslint-plugin-jsx-a11y`, `eslint-plugin-react-hooks`)
+
+---
+
+## Getting Started
+
+**Prerequisites:** Node.js `20+` and npm.
+
+```bash
+# Install dependencies
+npm install
+
+# Start local development server (http://localhost:5173/)
+npm run dev
+```
+
+### Available Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start local Vite dev server with hot reload |
+| `npm run typecheck` | Run strict TypeScript check (`tsc --noEmit`) |
+| `npm run lint` | Run ESLint + React Hooks + JSX a11y checks |
+| `npm test` | Run Vitest unit & component tests |
+| `npm run build` | Type-check and build production bundle into `dist/` |
+| `npm run preview` | Preview built `dist/` bundle locally on `127.0.0.1:4173` |
+| `npm run test:e2e` | Run Playwright E2E, responsive, perf, and `axe-core` AA tests |
+
+> If Playwright Chromium is not installed yet on a fresh machine, run `npx playwright install chromium` once before `npm run test:e2e`.
+
+---
+
+## Project Structure
+
+```text
+├── public/                 # Transparent rounded-corner KL3 favicons (.ico, .png)
+├── src/
+│   ├── assets/             # Allowlisted MRANTI brand marks & optional audio slot
+│   ├── audio/              # Off-by-default Web Audio API synthesized SFX engine
+│   ├── components/         # SceneShell, ProgressBar (Metro Rail), NavigationBar, etc.
+│   ├── content/            # Typed ENG/BM dictionary (i18n.ts), scenes metadata, fictional fixture
+│   ├── scenes/             # SC01Portal through SC08Close
+│   ├── state/              # ExperienceContext, reducer, types, sessionStorage persistence
+│   └── styles/             # Tailwind CSS v4 entry & design tokens
+├── tests/
+│   ├── unit/               # Vitest + React Testing Library specs
+│   └── e2e/                # Playwright acceptance, localization, privacy & a11y QA suites
+├── docs/superpowers/       # Design specs and implementation plans
+├── AGENTS.md               # Canonical engineering & governance instructions
+├── current-context.md      # Latest verified build & test status
+└── decision-log.md         # Chronological architecture and UX decisions
+```
+
+---
+
+## Adding Optional Background Music
+
+Background music is disabled by default until an approved track is supplied. See `src/assets/audio/README.md` for drop-in instructions.
+
+---
+
+## Governance & Reference Materials
+
+- Read `AGENTS.md`, `current-context.md`, and `decision-log.md` for full project governance, approved scope, and milestone history.
+- Raw internal screenshots and legacy planning references remain local-only under `/references/` and `/assets/` (excluded by `.gitignore`) and must never be published.
