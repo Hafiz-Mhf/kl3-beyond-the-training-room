@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 interface ParticleBurstProps {
   trigger: number;
   count?: number;
+  originY?: number;
+  ringRadius?: number;
 }
 
 interface Spark {
@@ -18,7 +20,12 @@ interface Spark {
 
 const PALETTE = ['#007D87', '#38D5E5', '#2563EB', '#B5B8F5', '#10B981'];
 
-export function ParticleBurst({ trigger, count = 34 }: ParticleBurstProps) {
+export function ParticleBurst({
+  trigger,
+  count = 34,
+  originY = 0.42,
+  ringRadius = 0,
+}: ParticleBurstProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -45,19 +52,21 @@ export function ParticleBurst({ trigger, count = 34 }: ParticleBurstProps) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const cx = width * 0.5;
-    const cy = height * 0.42;
+    const cy = height * originY;
+    const rx = Math.min(ringRadius, width * 0.34);
+    const ry = Math.min(ringRadius * 0.45, height * 0.14);
     const sparks: Spark[] = Array.from({ length: count }, (_, i) => {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-      const speed = 2.4 + Math.random() * 5.2;
+      const speed = 2.4 + Math.random() * 4.6;
       return {
-        x: cx,
-        y: cy,
+        x: cx + Math.cos(angle) * rx,
+        y: cy + Math.sin(angle) * ry,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.5,
-        size: 2 + Math.random() * 3,
+        vy: Math.sin(angle) * speed - 1.3,
+        size: 2 + Math.random() * 2.8,
         color: PALETTE[i % PALETTE.length]!,
         life: 0,
-        maxLife: 42 + Math.floor(Math.random() * 24),
+        maxLife: 40 + Math.floor(Math.random() * 22),
       };
     });
 
@@ -96,7 +105,7 @@ export function ParticleBurst({ trigger, count = 34 }: ParticleBurstProps) {
       window.cancelAnimationFrame(rafId);
       ctx?.clearRect(0, 0, width, height);
     };
-  }, [trigger, count]);
+  }, [trigger, count, originY, ringRadius]);
 
   return (
     <canvas

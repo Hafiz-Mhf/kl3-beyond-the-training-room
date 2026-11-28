@@ -276,6 +276,52 @@
   box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
 }
 
+/* Dynamic Music Island seek scrubber */
+.island-seek-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.island-seek-slider:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.island-seek-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #38d5e5;
+  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+  transition: transform 150ms ease;
+}
+
+.island-seek-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.island-seek-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #38d5e5;
+  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+}
+
+/* Preserve reading viewport on mobile landscape and high browser zoom */
+@media (max-height: 500px) {
+  .shell-header {
+    position: static;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

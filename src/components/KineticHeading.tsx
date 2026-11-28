@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { useExperience } from '../state/ExperienceContext';
 
 gsap.registerPlugin(useGSAP);
 
@@ -19,9 +20,11 @@ export function KineticHeading({
   className = '',
   focusKey,
 }: KineticHeadingProps) {
+  const { state } = useExperience();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    if (state.navigationCount === 0) return;
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.documentElement.scrollTop = 0;
     headingRef.current?.focus({ preventScroll: true });
@@ -29,7 +32,7 @@ export function KineticHeading({
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     });
     return () => window.cancelAnimationFrame(rafId);
-  }, [focusKey]);
+  }, [state.navigationCount, focusKey]);
 
   useGSAP(
     () => {

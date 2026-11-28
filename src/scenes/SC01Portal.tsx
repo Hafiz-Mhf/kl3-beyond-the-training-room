@@ -225,6 +225,11 @@ export function SC01Portal() {
                 <stop offset="0%" stopColor="#092354" stopOpacity="0.88" />
                 <stop offset="100%" stopColor="#007D87" stopOpacity="0.58" />
               </linearGradient>
+              <linearGradient id="gateLightRay" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stopColor="#38D5E5" stopOpacity="0.28" />
+                <stop offset="65%" stopColor="#B5B8F5" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+              </linearGradient>
 
               {/* Clip path matching the inner arch doorway so sliding doors tuck neatly inside frame */}
               <clipPath id="gateDoorwayClip">
@@ -252,8 +257,11 @@ export function SC01Portal() {
             <line x1="18" y1="268" x2="542" y2="268" stroke="rgba(9,35,84,0.09)" strokeWidth="1" />
             <line x1="18" y1="292" x2="542" y2="292" stroke="rgba(9,35,84,0.06)" strokeWidth="1" />
 
-            {/* Outer luminous halo */}
+            {/* Outer luminous halo + subtle architectural light rays */}
             <circle cx="280" cy="148" r="148" fill="url(#gateAura)" opacity="0.88" />
+            <polygon points="280,12 130,244 214,244" fill="url(#gateLightRay)" opacity="0.72" />
+            <polygon points="280,12 346,244 430,244" fill="url(#gateLightRay)" opacity="0.72" />
+            <polygon points="280,22 214,244 346,244" fill="url(#gateLightRay)" opacity="0.5" />
 
             {/* Concentric outer portal arches */}
             <path

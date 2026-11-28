@@ -183,7 +183,7 @@ export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTr
       aria-hidden="true"
       data-testid="metro-express-train"
       data-station={currentIndex + 1}
-      className="pointer-events-none relative mx-auto mb-0.5 sm:mb-1 h-[14px] sm:h-[19px] w-full"
+      className="pointer-events-none relative mx-auto mb-0 sm:mb-0.5 h-[14px] sm:h-[18px] w-full"
     >
       <div className="absolute inset-y-0 left-[7.14%] right-[7.14%]">
         <div

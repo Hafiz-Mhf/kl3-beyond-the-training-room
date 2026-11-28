@@ -21,10 +21,10 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
   return (
     <nav
       aria-label={copy.shell.progressNavLabel}
-      className="w-full max-w-5xl mx-auto overflow-x-clip px-3 sm:px-4 pt-1 pb-2.5 sm:pb-3"
+      className="w-full max-w-5xl mx-auto overflow-x-clip px-3 sm:px-4 pt-0.5 pb-1.5 sm:pb-2"
     >
       {/* Mobile Progress Row (decoupled from main page heading) */}
-      <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-medium sm:hidden">
+      <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-medium sm:hidden">
         <span className="tabular-nums-ui font-bold text-[#00737D] shrink-0">
           {copy.shell.stepOf(currentScene?.stepNumber ?? 1, ALL_SCENES.length)}
         </span>
@@ -65,7 +65,7 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
               <li
                 key={scene.id}
                 aria-current={isCurrent ? 'step' : undefined}
-                className="relative flex flex-col items-center gap-1.5 min-w-0 px-0.5"
+                className="relative flex flex-col items-center gap-1 min-w-0 px-0.5"
               >
                 <span
                   aria-hidden="true"
@@ -94,7 +94,7 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
 
                 <span
                   title={meta.shortLabel}
-                  className={`hidden sm:block max-w-full text-center text-[10.5px] lg:text-[11px] leading-[1.2] text-balance transition-colors ${
+                  className={`hidden sm:block max-w-full text-center text-[10.5px] lg:text-[11px] leading-[1.12] text-balance transition-colors ${
                     isCurrent
                       ? 'font-bold text-[#00737D]'
                       : isComplete

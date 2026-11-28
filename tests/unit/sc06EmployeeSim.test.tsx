@@ -8,6 +8,9 @@ describe('Full 7-scene user journey in ENG and BM', () => {
     const user = userEvent.setup();
     render(<App />);
 
+    // Initial SC01 mount must NOT steal focus away from Skip to content (A11Y-01)
+    expect(document.activeElement?.id).not.toBe('sc01-heading');
+
     // SC01 -> SC02
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
     expect(
@@ -16,13 +19,14 @@ describe('Full 7-scene user journey in ENG and BM', () => {
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
     // SC03 -> SC04
-    await user.click(screen.getByRole('button', { name: /Connect Learning to Work/i }));
+    await user.click(await screen.findByRole('button', { name: /Connect Learning to Work/i }));
     expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
     // SC04 Make Your Move -> direct to SC05 Employee Self-Assessment
+    const sc04Passive = await screen.findByRole('button', { name: /Save the training slides/i });
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
-    await user.click(screen.getByRole('button', { name: /Save the training slides/i }));
+    await user.click(sc04Passive);
     expect(screen.getByText(/KL3 looks for real action at work/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
 
@@ -32,11 +36,9 @@ describe('Full 7-scene user journey in ENG and BM', () => {
 
     // SC05 Employee Email -> Details (External) -> Questions (No, Yes) -> Submission
     expect(
-      screen.getByRole('heading', { name: /Self-Assessment by Employee/i }),
+      await screen.findByRole('heading', { name: /Self-Assessment by Employee/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/registered by Talent Development/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/registered by Talent Development/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Open Simulated Form/i }));
     await user.click(screen.getByRole('button', { name: /External Training/i }));
     expect(screen.getByLabelText(/if not listed above/i)).toBeInTheDocument();
@@ -51,7 +53,7 @@ describe('Full 7-scene user journey in ENG and BM', () => {
 
     // SC05 -> SC06 Assessment by Supervisor
     await user.click(screen.getByRole('button', { name: /Continue to Assessment by Supervisor/i }));
-    expect(screen.getByText(/A task is assigned to you\./i)).toBeInTheDocument();
+    expect(await screen.findByText(/A task is assigned to you\./i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^View Task$/i }));
 
     expect(screen.getByText(/have not had a safety drill/i)).toBeInTheDocument();
@@ -62,10 +64,12 @@ describe('Full 7-scene user journey in ENG and BM', () => {
 
     // SC06 -> SC07 Closing -> Replay
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
-    expect(screen.getByRole('heading', { name: /Make Learning Count/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /Make Learning Count/i }),
+    ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Replay Experience/i }));
     expect(screen.getByRole('button', { name: /Begin Your Journey/i })).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('switches cleanly to natural Bahasa Melayu and preserves BM across Replay', async () => {
     const user = userEvent.setup();

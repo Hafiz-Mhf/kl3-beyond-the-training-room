@@ -32,6 +32,7 @@ export interface ExperienceState {
   q2Answer: BinaryChoice;
   q3Answer: BinaryChoice;
   isTransitioning: boolean;
+  navigationCount: number;
   audio: AudioState;
 }
 

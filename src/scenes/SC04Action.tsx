@@ -204,24 +204,24 @@ export function SC04Action() {
   };
 
   return (
-    <section aria-labelledby="sc04-heading" className="space-y-5 sm:space-y-8">
+    <section aria-labelledby="sc04-heading" className="space-y-4 sm:space-y-5">
       <ParticleBurst trigger={burstKey} count={22} />
 
-      <div className="space-y-2 sm:space-y-3 text-left sm:text-center">
+      <div className="space-y-1.5 sm:space-y-2 text-left sm:text-center">
         <KineticHeading
           id="sc04-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
-          className="text-[1.875rem] leading-tight sm:text-4xl lg:text-5xl"
+          className="text-[1.875rem] leading-tight sm:text-4xl lg:text-[2.65rem]"
         />
-        <p className="sm:mx-auto max-w-[56ch] text-base text-[#52667E] sm:text-lg">
+        <p className="sm:mx-auto max-w-[56ch] text-sm sm:text-base text-[#52667E]">
           {copy.subtitle}
         </p>
       </div>
 
       {isDesktop ? (
         /* Desktop (>=1024px): Preserved 2-column split experience */
-        <div className="grid gap-5 lg:grid-cols-12 items-stretch">
+        <div className="grid gap-4 lg:grid-cols-12 items-stretch">
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-6">
             {copy.areas.map((area) => {
               const Icon = AREA_ICONS[area.id];
@@ -233,7 +233,7 @@ export function SC04Action() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => handleSelectDesktopArea(area.id)}
-                  className={`group flex min-h-[132px] flex-col justify-between rounded-2xl border p-5 text-left transition hover:-translate-y-0.5 active:scale-[0.99] ${
+                  className={`group flex min-h-[116px] flex-col justify-between rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 active:scale-[0.99] ${
                     selected
                       ? 'border-[#007D87] bg-[#F4FBFD] ring-1 ring-[#007D87]/20 surface-depth'
                       : 'border-[#D3E3ED] bg-white hover:border-[#007D87]/55 hover:bg-[#F8FCFF] shadow-[0_6px_18px_-10px_rgba(9,35,84,0.12)]'
@@ -279,7 +279,7 @@ export function SC04Action() {
             })}
           </div>
 
-          <div className="lg:col-span-6 surface-depth rounded-2xl border border-[#007D87]/30 bg-white p-6">
+          <div className="lg:col-span-6 surface-depth rounded-2xl border border-[#007D87]/30 bg-white p-5">
             {renderScenarioBody(selectedArea, false)}
           </div>
         </div>

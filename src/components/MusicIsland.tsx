@@ -227,21 +227,21 @@ export function MusicIsland() {
 
           {/* Interactive Live Scrubber + Time */}
           <div className="mt-3.5 space-y-1.5">
-            <div
-              role="presentation"
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                if (rect.width > 0) {
-                  seekBackgroundMusic((e.clientX - rect.left) / rect.width);
-                }
+            <input
+              type="range"
+              min={0}
+              max={1000}
+              step={5}
+              value={Math.round(progressRatio * 1000)}
+              disabled={playback.duration <= 0}
+              aria-label={copy.musicSeekAria}
+              aria-valuetext={`${formatTime(playback.currentTime)} / ${playback.duration > 0 ? formatTime(playback.duration) : '0:00'}`}
+              onChange={(e) => seekBackgroundMusic(Number(e.target.value) / 1000)}
+              style={{
+                background: `linear-gradient(90deg, #007D87 0%, #38D5E5 ${Math.max(progressRatio * 100, isActive ? 4 : 0)}%, rgba(255,255,255,0.16) ${Math.max(progressRatio * 100, isActive ? 4 : 0)}%, rgba(255,255,255,0.16) 100%)`,
               }}
-              className="h-2 w-full cursor-pointer overflow-hidden rounded-full bg-white/15"
-            >
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#007D87] via-[#1FB4C3] to-[#38D5E5] transition-[width] duration-200"
-                style={{ width: `${Math.max(progressRatio * 100, isActive ? 4 : 0)}%` }}
-              />
-            </div>
+              className="island-seek-slider w-full"
+            />
             <div className="tabular-nums-ui flex items-center justify-between text-[11px] font-medium text-[#9CC5DC]">
               <span>{formatTime(playback.currentTime)}</span>
               <span>{playback.duration > 0 ? formatTime(playback.duration) : '--:--'}</span>

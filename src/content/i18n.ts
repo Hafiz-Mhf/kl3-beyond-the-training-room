@@ -23,6 +23,7 @@ export interface LocalizedCopy {
     musicPrevAria: string;
     musicNextAria: string;
     musicVolumeAria: string;
+    musicSeekAria: string;
     musicPlaylistAria: string;
     musicCloseAria: string;
     musicUnavailableAria: string;
@@ -185,8 +186,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       next: 'Next',
       sfxLabel: 'SFX',
       musicLabel: 'Music',
-      sfxEnableAria: 'Enable sound effects',
-      sfxMuteAria: 'Mute sound effects',
+      sfxEnableAria: 'SFX — Enable sound effects',
+      sfxMuteAria: 'SFX — Mute sound effects',
       musicPlayAria: 'Play background music',
       musicMuteAria: 'Mute background music',
       musicToggleAria: 'Toggle background music',
@@ -195,6 +196,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicPrevAria: 'Previous track',
       musicNextAria: 'Next track',
       musicVolumeAria: 'Music volume',
+      musicSeekAria: 'Seek track position',
       musicPlaylistAria: 'Select background track',
       musicCloseAria: 'Close music player',
       musicUnavailableAria: 'Background music track not added yet',
@@ -487,8 +489,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       next: 'Seterusnya',
       sfxLabel: 'Bunyi',
       musicLabel: 'Muzik',
-      sfxEnableAria: 'Aktifkan kesan bunyi',
-      sfxMuteAria: 'Senyapkan kesan bunyi',
+      sfxEnableAria: 'Bunyi — Aktifkan kesan bunyi',
+      sfxMuteAria: 'Bunyi — Senyapkan kesan bunyi',
       musicPlayAria: 'Mainkan muzik latar',
       musicMuteAria: 'Senyapkan muzik latar',
       musicToggleAria: 'Tukar muzik latar',
@@ -497,6 +499,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicPrevAria: 'Lagu sebelumnya',
       musicNextAria: 'Lagu seterusnya',
       musicVolumeAria: 'Kelantangan muzik',
+      musicSeekAria: 'Laras kedudukan lagu',
       musicPlaylistAria: 'Pilih lagu latar',
       musicCloseAria: 'Tutup pemain muzik',
       musicUnavailableAria: 'Muzik latar belum dimuat naik',
@@ -594,17 +597,17 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       completedBadge: 'Selesai',
       lockedHint: 'Pilih tindakan KL3 di atas untuk teruskan',
       successLead: 'Tepat sekali — inilah KL3 dalam tindakan.',
-      idleHint: 'Pilih satu tindakan di atas untuk buka butang Teruskan (bidang lain pilihan saja).',
+      idleHint: 'Pilih satu tindakan di atas untuk buka butang Teruskan (bidang lain adalah pilihan sahaja).',
       areas: [
         {
           id: 'knowledge-sharing',
           title: 'Perkongsian Ilmu',
           tagline: 'Kongsi tips berguna dengan rakan sepasukan.',
           scenarioPrompt: 'Anda baru habis BOMBA Training tentang langkah kecemasan di pejabat.',
-          passiveChoice: 'Simpan slaid kursus dalam folder peribadi saja.',
+          passiveChoice: 'Simpan slaid kursus dalam folder peribadi sahaja.',
           transferChoice: 'Kongsikan laluan kecemasan dan peranan berkumpul dengan pasukan.',
           coachingTip:
-            'Simpan nota tu bagus, tapi KL3 nak tengok tindakan sebenar di tempat kerja — cuba pilihan satu lagi.',
+            'Simpan nota itu bagus, tetapi KL3 menilai tindakan sebenar di tempat kerja — cuba pilihan satu lagi.',
           example:
             'Contoh mudah: Buat taklimat ringkas kepada rakan sepasukan tentang laluan kecemasan selepas BOMBA Training.',
         },
@@ -613,10 +616,10 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Penambahbaikan Kerja',
           tagline: 'Mudahkan dan kemaskan tugasan harian.',
           scenarioPrompt: 'Anda belajar cara senarai semak yang lebih teratur semasa kursus.',
-          passiveChoice: 'Teruskan cara lama saja sebab semua orang dah biasa.',
+          passiveChoice: 'Teruskan cara lama sahaja kerana semua orang sudah biasa.',
           transferChoice: 'Kemas kini senarai semak keselamatan atau kerja harian guna cara baru.',
           coachingTip:
-            'Cara lama memang mudah, tapi KL3 lihat macam mana ilmu baru mantapkan kerja — cuba pilihan satu lagi.',
+            'Cara lama memang mudah, tetapi KL3 melihat bagaimana ilmu baharu memantapkan kerja — cuba pilihan satu lagi.',
           example:
             'Contoh mudah: Kemas kini senarai semak keselamatan atau operasi berkala guna langkah baru dari latihan.',
         },
@@ -625,10 +628,10 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Penyelesaian Masalah',
           tagline: 'Guna teknik baru untuk selesai isu berulang.',
           scenarioPrompt: 'Ada isu kerja atau risiko keselamatan yang kerap berulang di unit anda.',
-          passiveChoice: 'Elak isu tu diam-diam tanpa guna teknik yang baru dipelajari.',
+          passiveChoice: 'Elak isu itu secara senyap tanpa menggunakan teknik yang baru dipelajari.',
           transferChoice: 'Guna kaedah latihan untuk kenal pasti punca dan cadangkan solusi.',
           coachingTip:
-            'Mengelak isu tak selesaikan punca sebenar — cuba guna apa yang dipelajari.',
+            'Mengelak isu tidak menyelesaikan punca sebenar — cuba gunakan apa yang dipelajari.',
           example:
             'Contoh mudah: Kenal pasti punca kelewatan atau risiko semasa semakan rutin dan cadangkan penambahbaikan praktikal.',
         },
@@ -637,10 +640,10 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Kolaborasi & Inovasi',
           tagline: 'Bawa idea segar bersama unit lain.',
           scenarioPrompt: 'Idea baru dari kursus anda boleh lancarkan kerjasama dengan unit sebelah.',
-          passiveChoice: 'Simpan idea tu untuk kerja sendiri saja tanpa libatkan pasukan lain.',
+          passiveChoice: 'Simpan idea itu untuk kerja sendiri sahaja tanpa melibatkan pasukan lain.',
           transferChoice: 'Bincang dengan unit lain untuk perkemas aliran kerja bersama.',
           coachingTip:
-            'Impak pasukan bermula bila idea dikongsi — cuba langkah kolaborasi.',
+            'Impak pasukan bermula apabila idea dikongsi — cuba langkah kolaborasi.',
           example:
             'Contoh mudah: Bekerjasama dengan rakan unit lain untuk tambah baik aliran kerja bersama atau latihan kecemasan.',
         },
@@ -727,11 +730,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         { id: 'responsibilities', label: '3. Peranan Pengurus' },
       ],
       simBadge: 'Simulasi Penilaian Pengurus · Jawapan Contoh Sama',
-      conceptualTag: 'Pratonton konsep saja',
+      conceptualTag: 'Pratonton konsep sahaja',
       slaBadge: 'Tempoh 3 hari',
       viewTaskBtn: 'View Task',
       goToInboxBtn: 'Go to Inbox',
-      goToInboxTitle: 'Simulasi setempat saja — klik View Task untuk lihat ringkasan jawapan',
+      goToInboxTitle: 'Simulasi setempat sahaja — klik View Task untuk lihat ringkasan jawapan',
       emailHelper:
         'Klik View Task di atas untuk lihat ringkasan jawapan contoh yang dibawa dari simulasi staf sebelum ini.',
       lockedHint: 'Klik "View Task" di atas untuk teruskan',

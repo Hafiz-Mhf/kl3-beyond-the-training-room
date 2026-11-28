@@ -26,6 +26,7 @@ export const initialExperienceState: ExperienceState = {
   q2Answer: null,
   q3Answer: null,
   isTransitioning: false,
+  navigationCount: 0,
   audio: {
     sfxEnabled: true,
     musicEnabled: true,
@@ -44,7 +45,12 @@ export function experienceReducer(
       return { ...state, locale: action.payload };
 
     case 'GO_HOME':
-      return { ...state, sceneId: 'SC01', isTransitioning: false };
+      return {
+        ...state,
+        sceneId: 'SC01',
+        isTransitioning: false,
+        navigationCount: state.navigationCount + 1,
+      };
 
     case 'SET_TRANSITIONING':
       return { ...state, isTransitioning: action.payload };
@@ -94,24 +100,29 @@ export function experienceReducer(
         const idx = EMPLOYEE_ORDER.indexOf(state.employeeStep);
         const nextSub = EMPLOYEE_ORDER[idx + 1];
         if (nextSub) {
-          return { ...state, employeeStep: nextSub };
+          return { ...state, employeeStep: nextSub, navigationCount: state.navigationCount + 1 };
         }
-        return { ...state, sceneId: 'SC06', supervisorStep: 'notification' };
+        return {
+          ...state,
+          sceneId: 'SC06',
+          supervisorStep: 'notification',
+          navigationCount: state.navigationCount + 1,
+        };
       }
 
       if (state.sceneId === 'SC06') {
         const idx = SUPERVISOR_ORDER.indexOf(state.supervisorStep);
         const nextSub = SUPERVISOR_ORDER[idx + 1];
         if (nextSub) {
-          return { ...state, supervisorStep: nextSub };
+          return { ...state, supervisorStep: nextSub, navigationCount: state.navigationCount + 1 };
         }
-        return { ...state, sceneId: 'SC07' };
+        return { ...state, sceneId: 'SC07', navigationCount: state.navigationCount + 1 };
       }
 
       const sceneIdx = SCENE_ORDER.indexOf(state.sceneId);
       const nextScene = SCENE_ORDER[sceneIdx + 1];
       if (!nextScene) return state;
-      return { ...state, sceneId: nextScene };
+      return { ...state, sceneId: nextScene, navigationCount: state.navigationCount + 1 };
     }
 
     case 'BACK': {
@@ -121,28 +132,38 @@ export function experienceReducer(
         const idx = EMPLOYEE_ORDER.indexOf(state.employeeStep);
         const prevSub = EMPLOYEE_ORDER[idx - 1];
         if (prevSub) {
-          return { ...state, employeeStep: prevSub };
+          return { ...state, employeeStep: prevSub, navigationCount: state.navigationCount + 1 };
         }
-        return { ...state, sceneId: 'SC04' };
+        return { ...state, sceneId: 'SC04', navigationCount: state.navigationCount + 1 };
       }
 
       if (state.sceneId === 'SC06') {
         const idx = SUPERVISOR_ORDER.indexOf(state.supervisorStep);
         const prevSub = SUPERVISOR_ORDER[idx - 1];
         if (prevSub) {
-          return { ...state, supervisorStep: prevSub };
+          return { ...state, supervisorStep: prevSub, navigationCount: state.navigationCount + 1 };
         }
-        return { ...state, sceneId: 'SC05', employeeStep: 'handoff' };
+        return {
+          ...state,
+          sceneId: 'SC05',
+          employeeStep: 'handoff',
+          navigationCount: state.navigationCount + 1,
+        };
       }
 
       if (state.sceneId === 'SC07') {
-        return { ...state, sceneId: 'SC06', supervisorStep: 'responsibilities' };
+        return {
+          ...state,
+          sceneId: 'SC06',
+          supervisorStep: 'responsibilities',
+          navigationCount: state.navigationCount + 1,
+        };
       }
 
       const sceneIdx = SCENE_ORDER.indexOf(state.sceneId);
       const prevScene = SCENE_ORDER[sceneIdx - 1];
       if (!prevScene) return state;
-      return { ...state, sceneId: prevScene };
+      return { ...state, sceneId: prevScene, navigationCount: state.navigationCount + 1 };
     }
 
     case 'REPLAY':
@@ -150,6 +171,7 @@ export function experienceReducer(
         ...initialExperienceState,
         locale: state.locale,
         audio: state.audio,
+        navigationCount: state.navigationCount + 1,
       };
 
     default:

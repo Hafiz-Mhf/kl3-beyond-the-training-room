@@ -155,13 +155,13 @@ function fadeInVolume(audio: HTMLAudioElement, targetVolume: number, durationMs 
   const start = window.performance.now();
   audio.volume = 0;
   const step = (now: number) => {
-    const progress = Math.min(1, (now - start) / durationMs);
-    audio.volume = Number((targetVolume * progress).toFixed(4));
+    const progress = Math.min(1, Math.max(0, (now - start) / durationMs));
+    audio.volume = clampVolume(Number((targetVolume * progress).toFixed(4)));
     if (progress < 1 && !audio.paused && desiredMusicEnabled) {
       fadeRafId = window.requestAnimationFrame(step);
     } else {
       fadeRafId = 0;
-      audio.volume = desiredMusicVolume;
+      audio.volume = clampVolume(desiredMusicVolume);
     }
   };
   fadeRafId = window.requestAnimationFrame(step);
@@ -333,6 +333,7 @@ export function seekBackgroundMusic(ratio: number): void {
 }
 
 export function getBackgroundMusicVolume(): number {
+  if (fadeRafId) return desiredMusicVolume;
   return bgAudio ? bgAudio.volume : desiredMusicVolume;
 }
 

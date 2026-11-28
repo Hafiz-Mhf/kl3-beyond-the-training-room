@@ -63,6 +63,7 @@ describe('SceneShell', () => {
 
     await user.click(islandTrigger);
     expect(islandTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('slider', { name: /Laras kedudukan lagu/i })).toBeInTheDocument();
     expect(screen.getByRole('slider', { name: /Kelantangan muzik/i })).toHaveValue('30');
 
     await user.click(screen.getByRole('button', { name: /Somebody Like Me/i }));

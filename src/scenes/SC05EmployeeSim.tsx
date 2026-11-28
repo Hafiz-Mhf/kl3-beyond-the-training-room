@@ -275,19 +275,22 @@ export function SC05EmployeeSim() {
                 )}
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label
-                    htmlFor="training-obj"
+                  <span
+                    id="training-obj-label"
                     className="block text-xs font-semibold text-[#334155]"
                   >
                     {JOTFORM_COPY.learningObjectivesLabel} <span className="text-red-600">*</span>
-                  </label>
-                  <textarea
+                  </span>
+                  <div
                     id="training-obj"
-                    readOnly
-                    rows={2}
-                    value={BOMBA_SAMPLE.objectivesSummary}
-                    className="w-full resize-none cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
-                  />
+                    role="textbox"
+                    aria-readonly="true"
+                    aria-multiline="true"
+                    aria-labelledby="training-obj-label"
+                    className="w-full cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm leading-relaxed text-[#334155]"
+                  >
+                    {BOMBA_SAMPLE.objectivesSummary}
+                  </div>
                 </div>
               </div>
             </div>
@@ -305,17 +308,20 @@ export function SC05EmployeeSim() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="q1-input" className="block text-sm font-semibold text-[#092354]">
+                <span id="q1-label" className="block text-sm font-semibold text-[#092354]">
                   {JOTFORM_COPY.q1Label} <span className="text-red-600">*</span>
-                </label>
+                </span>
                 <p className="text-xs leading-relaxed text-[#52667E]">{copy.q1Guide}</p>
-                <textarea
+                <div
                   id="q1-input"
-                  readOnly
-                  rows={2}
-                  value={copy.q1Sample}
-                  className="w-full resize-none cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2 text-sm text-[#334155]"
-                />
+                  role="textbox"
+                  aria-readonly="true"
+                  aria-multiline="true"
+                  aria-labelledby="q1-label"
+                  className="w-full cursor-not-allowed rounded-lg border border-[#CBDCE7] bg-[#EBF2F7] px-3 py-2.5 text-sm leading-relaxed text-[#334155]"
+                >
+                  {copy.q1Sample}
+                </div>
               </div>
 
               <fieldset className="space-y-2.5 border-t border-[#D3E3ED] pt-4">

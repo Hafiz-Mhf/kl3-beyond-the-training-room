@@ -87,6 +87,7 @@ export function loadExperienceState(): ExperienceState {
       q2Answer: isBinaryChoice(parsed.q2Answer) ? parsed.q2Answer : initialExperienceState.q2Answer,
       q3Answer: isBinaryChoice(parsed.q3Answer) ? parsed.q3Answer : initialExperienceState.q3Answer,
       isTransitioning: false,
+      navigationCount: 0,
       audio: {
         sfxEnabled:
           typeof parsed.audio?.sfxEnabled === 'boolean'
@@ -120,6 +121,7 @@ export function saveExperienceState(state: ExperienceState): void {
     const serializable: ExperienceState = {
       ...state,
       isTransitioning: false,
+      navigationCount: 0,
     };
     window.sessionStorage.setItem(EXPERIENCE_STORAGE_KEY, JSON.stringify(serializable));
   } catch {

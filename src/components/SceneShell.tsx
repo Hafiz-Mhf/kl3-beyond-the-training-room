@@ -72,14 +72,14 @@ export function SceneShell({ children }: SceneShellProps) {
         {copy.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-[#D3E3ED] bg-[#F8FCFF]/92 pt-[env(safe-area-inset-top)] backdrop-blur-xl shadow-[0_10px_28px_-18px_rgba(9,35,84,0.16)]">
+      <header className="shell-header sticky top-0 z-20 border-b border-[#D3E3ED] bg-[#F8FCFF]/92 pt-[env(safe-area-inset-top)] backdrop-blur-xl shadow-[0_10px_28px_-18px_rgba(9,35,84,0.16)]">
         {/* Top luminous Learning-in-Motion ribbon hairline */}
         <div
           aria-hidden="true"
           className="h-[3px] w-full bg-gradient-to-r from-[#B5B8F5]/75 via-[#38D5E5] to-[#007D87]"
         />
 
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 min-[375px]:px-3 sm:px-4 py-1.5">
           {/* Interactive Native Brand Mark -> Home */}
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -123,7 +123,7 @@ export function SceneShell({ children }: SceneShellProps) {
 
       <main
         id="main-stage"
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-x-clip px-4 py-5 sm:py-10"
+        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-x-clip px-4 py-4 sm:py-6"
       >
         <div ref={stageRef} className="my-auto w-full">
           {children}
