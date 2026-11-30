@@ -10,17 +10,12 @@ import {
 } from '../../src/state/experienceStorage';
 import type { ExperienceState } from '../../src/state/experienceTypes';
 
-describe('experienceReducer (7 scenes + SC04 -> SC05 direct transition)', () => {
-  it('progresses SC01 -> SC02 -> SC03 -> SC04 -> SC05 (Employee POV) with interaction guards', () => {
+describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)', () => {
+  it('progresses SC01 -> SC02 -> SC04 -> SC05 (Employee) with interaction guards and SC04 -> SC02 Back preservation', () => {
     let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC02');
 
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.sceneId).toBe('SC03');
-
-    // Guard on SC03 bridge
-    expect(experienceReducer(state, { type: 'NEXT' }).sceneId).toBe('SC03');
-    state = experienceReducer(state, { type: 'INTERACT_BRIDGE' });
+    // Direct transition from SC02 to SC04 when SC03 is excluded
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC04');
 
@@ -29,6 +24,13 @@ describe('experienceReducer (7 scenes + SC04 -> SC05 direct transition)', () => 
     state = experienceReducer(state, { type: 'SELECT_AREA', payload: 'work-improvement' });
     expect(experienceReducer(state, { type: 'NEXT' }).sceneId).toBe('SC04');
     state = experienceReducer(state, { type: 'SOLVE_CHALLENGE' });
+
+    // Back from SC04 returns directly to SC02 while preserving SC04 state
+    const backToSc02 = experienceReducer(state, { type: 'BACK' });
+    expect(backToSc02.sceneId).toBe('SC02');
+    expect(backToSc02.sc04SelectedArea).toBe('work-improvement');
+    expect(backToSc02.sc04ChallengeSolved).toBe(true);
+
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC05');
     expect(state.employeeStep).toBe('email');
@@ -127,5 +129,29 @@ describe('experienceReducer (7 scenes + SC04 -> SC05 direct transition)', () => 
 
     window.sessionStorage.setItem(EXPERIENCE_STORAGE_KEY, '{invalid-json');
     expect(loadExperienceState()).toEqual(initialExperienceState);
+  });
+
+  it('remaps stale sessionStorage sceneId SC03 to SC02 while preserving locale, audio, and answers', () => {
+    window.sessionStorage.setItem(
+      EXPERIENCE_STORAGE_KEY,
+      JSON.stringify({
+        ...initialExperienceState,
+        sceneId: 'SC03',
+        locale: 'ms',
+        q2Answer: 'yes',
+        audio: {
+          ...initialExperienceState.audio,
+          sfxEnabled: false,
+          musicVolume: 0.45,
+        },
+      }),
+    );
+
+    const restored = loadExperienceState();
+    expect(restored.sceneId).toBe('SC02');
+    expect(restored.locale).toBe('ms');
+    expect(restored.q2Answer).toBe('yes');
+    expect(restored.audio.sfxEnabled).toBe(false);
+    expect(restored.audio.musicVolume).toBe(0.45);
   });
 });

@@ -1,5 +1,6 @@
 import { initialExperienceState } from './experienceReducer';
 import { DEFAULT_MUSIC_VOLUME, normalizeTrackIndex } from '../audio/audioEngine';
+import { ACTIVE_SCENE_IDS } from '../content/scenes';
 import type {
   ApplicationAreaId,
   BinaryChoice,
@@ -14,7 +15,7 @@ import type {
 export const EXPERIENCE_STORAGE_KEY = 'mranti-kl3-experience-v3';
 
 const VALID_LOCALES: readonly Locale[] = ['en', 'ms'];
-const VALID_SCENES: readonly SceneId[] = ['SC01', 'SC02', 'SC03', 'SC04', 'SC05', 'SC06', 'SC07'];
+const VALID_SCENES: readonly SceneId[] = ACTIVE_SCENE_IDS;
 const VALID_AREAS: readonly ApplicationAreaId[] = [
   'knowledge-sharing',
   'work-improvement',
@@ -53,7 +54,9 @@ export function loadExperienceState(): ExperienceState {
       : initialExperienceState.locale;
     const sceneId = VALID_SCENES.includes(parsed.sceneId as SceneId)
       ? (parsed.sceneId as SceneId)
-      : initialExperienceState.sceneId;
+      : parsed.sceneId === 'SC03'
+        ? 'SC02'
+        : initialExperienceState.sceneId;
     const sc04SelectedArea = VALID_AREAS.includes(parsed.sc04SelectedArea as ApplicationAreaId)
       ? (parsed.sc04SelectedArea as ApplicationAreaId)
       : initialExperienceState.sc04SelectedArea;

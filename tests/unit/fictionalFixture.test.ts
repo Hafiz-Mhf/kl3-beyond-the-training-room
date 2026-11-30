@@ -6,19 +6,27 @@ import {
   SUPERVISOR_COPY,
 } from '../../src/content/fictionalFixture';
 import { COPY } from '../../src/content/i18n';
-import { ALL_SCENES } from '../../src/content/scenes';
+import {
+  ACTIVE_SCENES,
+  ALL_SCENES,
+  INCLUDE_WHY_KL3_SCENE,
+  getRailInsetPercent,
+} from '../../src/content/scenes';
 
-describe('fictionalFixture & 7-scene privacy invariants', () => {
-  it('defines all seven approved scenes in order with 4 journey stages and 4 application areas in ENG & BM', () => {
-    expect(ALL_SCENES.map((s) => s.id)).toEqual([
+describe('fictionalFixture & 6-scene active registry privacy invariants', () => {
+  it('defines 6 active scenes excluding dormant SC03 with sequential step numbers and dynamic rail inset', () => {
+    expect(INCLUDE_WHY_KL3_SCENE).toBe(false);
+    expect(ACTIVE_SCENES.map((s) => s.id)).toEqual([
       'SC01',
       'SC02',
-      'SC03',
       'SC04',
       'SC05',
       'SC06',
       'SC07',
     ]);
+    expect(ACTIVE_SCENES.map((s) => s.stepNumber)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(ALL_SCENES.map((s) => s.id)).toContain('SC03');
+    expect(getRailInsetPercent(6)).toBe('8.3333%');
     expect(COPY.en.sc02.stages).toHaveLength(4);
     expect(COPY.ms.sc02.stages).toHaveLength(4);
     expect(COPY.en.sc04.areas).toHaveLength(4);

@@ -1,3 +1,4 @@
+import { ACTIVE_SCENE_IDS } from '../content/scenes';
 import type {
   EmployeeSimStep,
   ExperienceAction,
@@ -6,7 +7,7 @@ import type {
   SupervisorSimStep,
 } from './experienceTypes';
 
-const SCENE_ORDER: readonly SceneId[] = ['SC01', 'SC02', 'SC03', 'SC04', 'SC05', 'SC06', 'SC07'];
+const SCENE_ORDER: readonly SceneId[] = ACTIVE_SCENE_IDS;
 const EMPLOYEE_ORDER: readonly EmployeeSimStep[] = ['email', 'details', 'questions', 'handoff'];
 const SUPERVISOR_ORDER: readonly SupervisorSimStep[] = [
   'notification',

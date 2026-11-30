@@ -8,6 +8,12 @@ export interface SceneMeta {
   shortLabel: string;
 }
 
+/**
+ * Toggle for Page 3 ("Why KL3 Matters" / SC03Bridge).
+ * Kept dormant in source per team direction; flip to `true` to restore the 7-scene flow.
+ */
+export const INCLUDE_WHY_KL3_SCENE = false;
+
 export const ALL_SCENES: readonly SceneMeta[] = [
   {
     id: 'SC01',
@@ -59,3 +65,16 @@ export const ALL_SCENES: readonly SceneMeta[] = [
     shortLabel: 'Wrap Up',
   },
 ] as const;
+
+export const ACTIVE_SCENES: readonly SceneMeta[] = ALL_SCENES.filter(
+  (scene) => INCLUDE_WHY_KL3_SCENE || scene.id !== 'SC03',
+).map((scene, idx) => ({
+  ...scene,
+  stepNumber: idx + 1,
+}));
+
+export const ACTIVE_SCENE_IDS: readonly SceneId[] = ACTIVE_SCENES.map((scene) => scene.id);
+
+export function getRailInsetPercent(stationCount: number): string {
+  return `${(50 / Math.max(1, stationCount)).toFixed(4)}%`;
+}
