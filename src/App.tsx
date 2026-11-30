@@ -1,17 +1,18 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { ExperienceProvider, useExperience } from './state/ExperienceContext';
+import { INCLUDE_WHY_KL3_SCENE } from './content/scenes';
 import { SceneShell } from './components/SceneShell';
 import { SC01Portal } from './scenes/SC01Portal';
 
 const loadSC02 = () => import('./scenes/SC02Journey');
-const loadSC03 = () => import('./scenes/SC03Bridge');
+const loadSC03 = INCLUDE_WHY_KL3_SCENE ? () => import('./scenes/SC03Bridge') : null;
 const loadSC04 = () => import('./scenes/SC04Action');
 const loadSC05 = () => import('./scenes/SC05EmployeeSim');
 const loadSC06 = () => import('./scenes/SC06SupervisorSim');
 const loadSC07 = () => import('./scenes/SC07Close');
 
 const SC02Journey = lazy(() => loadSC02().then((m) => ({ default: m.SC02Journey })));
-const SC03Bridge = lazy(() => loadSC03().then((m) => ({ default: m.SC03Bridge })));
+const SC03Bridge = loadSC03 ? lazy(() => loadSC03().then((m) => ({ default: m.SC03Bridge }))) : null;
 const SC04Action = lazy(() => loadSC04().then((m) => ({ default: m.SC04Action })));
 const SC05EmployeeSim = lazy(() => loadSC05().then((m) => ({ default: m.SC05EmployeeSim })));
 const SC06SupervisorSim = lazy(() => loadSC06().then((m) => ({ default: m.SC06SupervisorSim })));
@@ -36,7 +37,7 @@ function ActiveScene() {
   useEffect(() => {
     const prefetchAll = () => {
       void loadSC02();
-      void loadSC03();
+      if (loadSC03) void loadSC03();
       void loadSC04();
       void loadSC05();
       void loadSC06();
@@ -61,7 +62,7 @@ function ActiveScene() {
   return (
     <Suspense fallback={<SceneFallback />}>
       {state.sceneId === 'SC02' && <SC02Journey />}
-      {state.sceneId === 'SC03' && <SC03Bridge />}
+      {SC03Bridge && state.sceneId === 'SC03' && <SC03Bridge />}
       {state.sceneId === 'SC04' && <SC04Action />}
       {state.sceneId === 'SC05' && <SC05EmployeeSim />}
       {state.sceneId === 'SC06' && <SC06SupervisorSim />}

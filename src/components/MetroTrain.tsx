@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import gsap from 'gsap';
+import { getRailInsetPercent } from '../content/scenes';
 
 interface MetroTrainProps {
   currentIndex: number;
@@ -9,6 +10,7 @@ interface MetroTrainProps {
 
 export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTrainProps) {
   const safeMax = Math.max(1, totalStations - 1);
+  const railInset = getRailInsetPercent(totalStations);
 
   const anchorRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -185,7 +187,7 @@ export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTr
       data-station={currentIndex + 1}
       className="pointer-events-none relative mx-auto mb-0 sm:mb-0.5 h-[14px] sm:h-[18px] w-full"
     >
-      <div className="absolute inset-y-0 left-[7.14%] right-[7.14%]">
+      <div style={{ left: railInset, right: railInset }} className="absolute inset-y-0">
         <div
           ref={anchorRef}
           className="absolute bottom-0 left-0 -translate-x-1/2 will-change-[left]"

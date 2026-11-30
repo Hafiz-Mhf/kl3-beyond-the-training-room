@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ExperienceProvider, useExperience } from '../../src/state/ExperienceContext';
 import { SceneShell } from '../../src/components/SceneShell';
@@ -18,7 +18,7 @@ function ShellHarness() {
 }
 
 describe('SceneShell', () => {
-  it('renders clickable MRANTI logo returning home, ENG/BM switcher, 7-step progress, and off-by-default audio toggles', async () => {
+  it('renders clickable MRANTI logo returning home, ENG/BM switcher, 6-step dynamic rail, and default-ON SFX', async () => {
     const user = userEvent.setup();
     render(
       <ExperienceProvider>
@@ -28,7 +28,22 @@ describe('SceneShell', () => {
 
     expect(screen.getByAltText(/MRANTI/i)).toBeInTheDocument();
     expect(screen.getByText(/Quick Guide/i)).toBeInTheDocument();
-    expect(screen.getByText(/Step 1 of 7/i)).toBeInTheDocument();
+    expect(screen.getByText(/Step 1 of 6/i)).toBeInTheDocument();
+
+    const nav = screen.getByRole('navigation', { name: /Experience progress/i });
+    const stations = within(nav).getAllByRole('listitem');
+    expect(stations).toHaveLength(6);
+    expect(within(nav).queryByText(/Why KL3/i)).not.toBeInTheDocument();
+
+    const listEl = nav.querySelector('ol') as HTMLElement;
+    expect(listEl.style.gridTemplateColumns).toBe('repeat(6, minmax(0, 1fr))');
+    const railTrackEl = listEl.previousElementSibling as HTMLElement;
+    expect(railTrackEl.style.left).toBe('8.3333%');
+    expect(railTrackEl.style.right).toBe('8.3333%');
+
+    const trainTrackEl = screen.getByTestId('metro-express-train').firstElementChild as HTMLElement;
+    expect(trainTrackEl.style.left).toBe('8.3333%');
+    expect(trainTrackEl.style.right).toBe('8.3333%');
 
     // Advance to SC02 then click MRANTI logo -> returns to SC01 (Metro Express train tracks active station)
     expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '1');

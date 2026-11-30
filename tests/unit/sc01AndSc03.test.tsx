@@ -5,40 +5,56 @@ import { ExperienceProvider, useExperience } from '../../src/state/ExperienceCon
 import { SC01Portal } from '../../src/scenes/SC01Portal';
 import { SC02Journey } from '../../src/scenes/SC02Journey';
 import { SC03Bridge } from '../../src/scenes/SC03Bridge';
+import { SC04Action } from '../../src/scenes/SC04Action';
 
-function Harness() {
+function ActiveFlowHarness() {
   const { state } = useExperience();
   return (
     <>
       <div data-testid="scene-id">{state.sceneId}</div>
       {state.sceneId === 'SC01' && <SC01Portal />}
       {state.sceneId === 'SC02' && <SC02Journey />}
-      {state.sceneId === 'SC03' && <SC03Bridge />}
+      {state.sceneId === 'SC04' && <SC04Action />}
     </>
   );
 }
 
-describe('SC01, SC02, SC03 progression and Back retention', () => {
-  it('advances SC01 -> SC02 -> SC03, activates bridge, and preserves connected state on Back', async () => {
+describe('SC01, SC02, SC04 direct progression, Back retention, and dormant SC03Bridge', () => {
+  it('advances SC01 -> SC02 (with KL3 definition) -> SC04 directly and preserves solved state on Back', async () => {
     const user = userEvent.setup();
     render(
       <ExperienceProvider>
-        <Harness />
+        <ActiveFlowHarness />
       </ExperienceProvider>,
     );
 
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
     await waitFor(() => expect(screen.getByTestId('scene-id')).toHaveTextContent('SC02'));
+    expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
-    expect(screen.getByTestId('scene-id')).toHaveTextContent('SC03');
+    expect(screen.getByTestId('scene-id')).toHaveTextContent('SC04');
 
-    await user.click(screen.getByRole('button', { name: /Connect Learning to Work/i }));
+    await user.click(screen.getByRole('button', { name: /Brief teammates on floor evacuation/i }));
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
 
     await user.click(screen.getByRole('button', { name: /^Back$/i }));
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC02');
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
+    expect(screen.getByTestId('scene-id')).toHaveTextContent('SC04');
+    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+  }, 10000);
+
+  it('keeps dormant SC03Bridge functional when rendered directly', async () => {
+    const user = userEvent.setup();
+    render(
+      <ExperienceProvider>
+        <SC03Bridge />
+      </ExperienceProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Connect Learning to Work/i }));
+    expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
   });
 });

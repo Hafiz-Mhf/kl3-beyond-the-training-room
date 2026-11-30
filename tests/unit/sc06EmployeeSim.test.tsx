@@ -3,28 +3,28 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../../src/App';
 
-describe('Full 7-scene user journey in ENG and BM', () => {
-  it('navigates SC01 through SC07 in ENG including SC04 -> SC05 direct transition, SC05->SC06 carry-over, and Replay', async () => {
+describe('Full 6-scene user journey in ENG and BM', () => {
+  it('navigates SC01 -> SC02 -> SC04 -> SC05 -> SC06 -> SC07 in ENG with SC05->SC06 carry-over and Replay', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     // Initial SC01 mount must NOT steal focus away from Skip to content (A11Y-01)
     expect(document.activeElement?.id).not.toBe('sc01-heading');
 
-    // SC01 -> SC02
+    // SC01 -> SC02 (with KL3 definition) -> direct to SC04
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
     expect(
       await screen.findByRole('heading', { name: /The Learning Journey/i }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /^Continue$/i }));
-
-    // SC03 -> SC04
-    await user.click(await screen.findByRole('button', { name: /Connect Learning to Work/i }));
     expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
     // SC04 Make Your Move -> direct to SC05 Employee Self-Assessment
-    const sc04Passive = await screen.findByRole('button', { name: /Save the training slides/i });
+    const sc04Passive = await screen.findByRole(
+      'button',
+      { name: /Save the training slides/i },
+      { timeout: 4000 },
+    );
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
     await user.click(sc04Passive);
     expect(screen.getByText(/KL3 looks for real action at work/i)).toBeInTheDocument();
@@ -81,5 +81,6 @@ describe('Full 7-scene user journey in ENG and BM', () => {
     expect(
       await screen.findByRole('heading', { name: /Perjalanan Pembelajaran/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeInTheDocument();
   });
 });

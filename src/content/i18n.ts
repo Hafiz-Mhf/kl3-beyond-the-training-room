@@ -232,7 +232,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'The Learning',
       accentText: 'Journey',
       subtitle:
-        'Training is just the start — apply immediately after your course across the 3-month window before your KL3 email arrives.',
+        'Kirkpatrick Level 3 (KL3) checks how you apply training on the job — start right after your course across the 3-month window before your KL3 email arrives.',
       tapCue: 'Tap to view',
       activeCue: 'Viewing',
       stages: [
@@ -535,7 +535,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Perjalanan',
       accentText: 'Pembelajaran',
       subtitle:
-        'Latihan baru permulaan — mula amalkan serta-merta sepanjang tempoh 3 bulan sebelum e-mel KL3 anda tiba.',
+        'Kirkpatrick Tahap 3 (KL3) melihat bagaimana anda amalkan ilmu latihan di tempat kerja — mula serta-merta sepanjang tempoh 3 bulan sebelum e-mel KL3 anda tiba.',
       tapCue: 'Klik untuk lihat',
       activeCue: 'Dipilih',
       stages: [

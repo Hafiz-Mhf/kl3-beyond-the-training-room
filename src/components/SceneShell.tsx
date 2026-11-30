@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import mrantiLogo from '../assets/brand/mranti-logo.png';
 import { useExperience } from '../state/ExperienceContext';
-import { ALL_SCENES } from '../content/scenes';
+import { ACTIVE_SCENES } from '../content/scenes';
 import { getCopy } from '../content/i18n';
 import { playSfx } from '../audio/audioEngine';
 import { AmbientBackdrop } from './AmbientBackdrop';
@@ -20,7 +20,7 @@ export function SceneShell({ children }: SceneShellProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneIndex = Math.max(
     0,
-    ALL_SCENES.findIndex((s) => s.id === state.sceneId),
+    ACTIVE_SCENES.findIndex((s) => s.id === state.sceneId),
   );
   const prevSceneIndexRef = useRef(sceneIndex);
 

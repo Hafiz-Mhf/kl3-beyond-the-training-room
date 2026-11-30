@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Check } from 'lucide-react';
-import { ALL_SCENES } from '../content/scenes';
+import { ACTIVE_SCENES, getRailInsetPercent } from '../content/scenes';
 import { getCopy } from '../content/i18n';
 import { MetroTrain } from './MetroTrain';
 import type { Locale, SceneId } from '../state/experienceTypes';
@@ -12,11 +12,12 @@ interface ProgressBarProps {
 
 export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
   const copy = getCopy(locale);
-  const rawIndex = ALL_SCENES.findIndex((s) => s.id === currentSceneId);
+  const rawIndex = ACTIVE_SCENES.findIndex((s) => s.id === currentSceneId);
   const currentIndex = rawIndex >= 0 ? rawIndex : 0;
-  const currentScene = ALL_SCENES[currentIndex];
+  const currentScene = ACTIVE_SCENES[currentIndex];
   const currentMeta = currentScene ? copy.scenesMeta[currentScene.id] : undefined;
   const railFillRef = useRef<HTMLDivElement>(null);
+  const railInset = getRailInsetPercent(ACTIVE_SCENES.length);
 
   return (
     <nav
@@ -26,24 +27,25 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
       {/* Mobile Progress Row (decoupled from main page heading) */}
       <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-medium sm:hidden">
         <span className="tabular-nums-ui font-bold text-[#00737D] shrink-0">
-          {copy.shell.stepOf(currentScene?.stepNumber ?? 1, ALL_SCENES.length)}
+          {copy.shell.stepOf(currentScene?.stepNumber ?? 1, ACTIVE_SCENES.length)}
         </span>
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#52667E] truncate">
           {currentMeta?.actLabel}
         </span>
       </div>
 
-      {/* Connected Journey Metro Rail (Display-only, 7 steps, Option B Light + MRANTI Express) */}
+      {/* Connected Journey Metro Rail (Display-only, dynamic station count, Option B Light + MRANTI Express) */}
       <MetroTrain
         currentIndex={currentIndex}
-        totalStations={ALL_SCENES.length}
+        totalStations={ACTIVE_SCENES.length}
         railFillRef={railFillRef}
       />
 
       <div className="relative">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[7px] sm:top-[11px] left-[7.14%] right-[7.14%] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
+          style={{ left: railInset, right: railInset }}
+          className="pointer-events-none absolute top-[7px] sm:top-[11px] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
         >
           <div
             ref={railFillRef}
@@ -55,8 +57,11 @@ export function ProgressBar({ currentSceneId, locale }: ProgressBarProps) {
           </div>
         </div>
 
-        <ol className="relative z-10 grid grid-cols-7">
-          {ALL_SCENES.map((scene, idx) => {
+        <ol
+          style={{ gridTemplateColumns: `repeat(${ACTIVE_SCENES.length}, minmax(0, 1fr))` }}
+          className="relative z-10 grid"
+        >
+          {ACTIVE_SCENES.map((scene, idx) => {
             const isComplete = idx < currentIndex;
             const isCurrent = idx === currentIndex;
             const meta = copy.scenesMeta[scene.id];
