@@ -19,17 +19,13 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC04');
 
-    // Guard on SC04 challenge completion, then direct transition to SC05 Employee POV
-    expect(experienceReducer(state, { type: 'NEXT' }).sceneId).toBe('SC04');
+    // SC04 allows selecting any area and advancing immediately without a quiz gate
     state = experienceReducer(state, { type: 'SELECT_AREA', payload: 'work-improvement' });
-    expect(experienceReducer(state, { type: 'NEXT' }).sceneId).toBe('SC04');
-    state = experienceReducer(state, { type: 'SOLVE_CHALLENGE' });
 
-    // Back from SC04 returns directly to SC02 while preserving SC04 state
+    // Back from SC04 returns directly to SC02 while preserving selected area
     const backToSc02 = experienceReducer(state, { type: 'BACK' });
     expect(backToSc02.sceneId).toBe('SC02');
     expect(backToSc02.sc04SelectedArea).toBe('work-improvement');
-    expect(backToSc02.sc04ChallengeSolved).toBe(true);
 
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC05');
@@ -53,7 +49,6 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
       sceneId: 'SC05',
       sc03BridgeConnected: true,
       sc04SelectedArea: 'knowledge-sharing',
-      sc04ChallengeSolved: true,
       audio: {
         sfxEnabled: true,
         musicEnabled: false,
@@ -100,7 +95,6 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
     state = experienceReducer(state, { type: 'REPLAY' });
     expect(state.sceneId).toBe('SC01');
     expect(state.sc03BridgeConnected).toBe(false);
-    expect(state.sc04ChallengeSolved).toBe(false);
     expect(state.q2Answer).toBeNull();
     expect(state.q3Answer).toBeNull();
     expect(state.audio.sfxEnabled).toBe(true);

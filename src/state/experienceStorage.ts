@@ -80,10 +80,6 @@ export function loadExperienceState(): ExperienceState {
           ? parsed.sc03BridgeConnected
           : initialExperienceState.sc03BridgeConnected,
       sc04SelectedArea,
-      sc04ChallengeSolved:
-        typeof parsed.sc04ChallengeSolved === 'boolean'
-          ? parsed.sc04ChallengeSolved
-          : initialExperienceState.sc04ChallengeSolved,
       employeeStep,
       supervisorStep,
       trainingType,

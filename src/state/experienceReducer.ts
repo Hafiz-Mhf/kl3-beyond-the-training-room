@@ -20,7 +20,6 @@ export const initialExperienceState: ExperienceState = {
   sceneId: 'SC01',
   sc03BridgeConnected: false,
   sc04SelectedArea: 'knowledge-sharing',
-  sc04ChallengeSolved: false,
   employeeStep: 'email',
   supervisorStep: 'notification',
   trainingType: 'internal',
@@ -62,9 +61,6 @@ export function experienceReducer(
     case 'SELECT_AREA':
       return { ...state, sc04SelectedArea: action.payload };
 
-    case 'SOLVE_CHALLENGE':
-      return { ...state, sc04ChallengeSolved: true };
-
     case 'SET_TRAINING_TYPE':
       return { ...state, trainingType: action.payload };
 
@@ -87,10 +83,6 @@ export function experienceReducer(
       if (state.isTransitioning) return state;
 
       if (state.sceneId === 'SC03' && !state.sc03BridgeConnected) {
-        return state;
-      }
-
-      if (state.sceneId === 'SC04' && !state.sc04ChallengeSolved) {
         return state;
       }
 

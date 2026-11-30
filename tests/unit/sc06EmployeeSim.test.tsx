@@ -19,19 +19,18 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
-    // SC04 Make Your Move -> direct to SC05 Employee Self-Assessment
-    const sc04Passive = await screen.findByRole(
-      'button',
-      { name: /Save the training slides/i },
-      { timeout: 4000 },
-    );
-    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
-    await user.click(sc04Passive);
-    expect(screen.getByText(/KL3 looks for real action at work/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
-
-    await user.click(screen.getByRole('button', { name: /Brief teammates on floor evacuation/i }));
-    expect(screen.getByText(/Spot on — that's KL3 in action/i)).toBeInTheDocument();
+    // SC04 Direct Workplace Application Examples -> SC05 Employee Self-Assessment (no quiz gate)
+    expect(
+      await screen.findByText(
+        /Learning can be demonstrated in various ways such as the following:/i,
+        undefined,
+        { timeout: 4000 },
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
     // SC05 Employee Email -> Details (External) -> Questions (No, Yes) -> Submission
@@ -55,8 +54,8 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     await user.click(screen.getByRole('button', { name: /Submit Simulation/i }));
     expect(screen.getByText(/Simulation Complete — No data was sent/i)).toBeInTheDocument();
 
-    // SC05 -> SC06 Assessment by Supervisor
-    await user.click(screen.getByRole('button', { name: /Continue to Assessment by Supervisor/i }));
+    // SC05 -> SC06 Supervisor Evaluation
+    await user.click(screen.getByRole('button', { name: /Continue to Supervisor Evaluation/i }));
     expect(
       await screen.findByText(/A task is assigned to you\./i, undefined, { timeout: 4000 }),
     ).toBeInTheDocument();
@@ -66,7 +65,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     expect(screen.getByText(/more confident spotting potential fire hazards/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Review Responsibilities/i }));
-    expect(screen.getByText(/Supervisor Assessment Responsibilities/i)).toBeInTheDocument();
+    expect(screen.getByText(/Supervisor Evaluation Responsibilities/i)).toBeInTheDocument();
 
     // SC06 -> SC07 Closing -> Replay
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));

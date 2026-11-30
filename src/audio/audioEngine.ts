@@ -1,15 +1,7 @@
 import lighthouseUrl from '../assets/audio/lighthouse-ncs.mp3';
 import somebodyLikeMeUrl from '../assets/audio/somebody-like-me-ncs.mp3';
 
-export type SfxKind =
-  | 'click'
-  | 'connect'
-  | 'select'
-  | 'complete'
-  | 'warp'
-  | 'spark'
-  | 'nudge'
-  | 'fanfare';
+export type SfxKind = 'click' | 'connect' | 'select' | 'complete' | 'warp' | 'fanfare';
 
 export interface MusicTrack {
   id: string;
@@ -392,14 +384,6 @@ export function playSfx(kind: SfxKind, enabled: boolean): void {
     case 'warp':
       playTone(260, now, 0.28, 0.05, 'sine', 780);
       playTone(390, now + 0.05, 0.25, 0.035, 'triangle', 1040);
-      break;
-    case 'spark':
-      playTone(660, now, 0.12, 0.05);
-      playTone(880, now + 0.07, 0.18, 0.05);
-      playTone(1174.66, now + 0.14, 0.24, 0.04);
-      break;
-    case 'nudge':
-      playTone(310, now, 0.14, 0.045, 'triangle', 240);
       break;
     case 'connect':
       playTone(440, now, 0.22, 0.05);

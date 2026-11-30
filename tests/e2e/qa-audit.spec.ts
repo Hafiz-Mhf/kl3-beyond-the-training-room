@@ -56,21 +56,32 @@ test.describe('Deep Browser Automation QA Audit', () => {
     }
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC04: direct from SC02; verify Back -> SC02 -> Continue -> SC04, then Make Your Move unlock
+    // SC04: direct from SC02; verify Back -> SC02 -> Continue -> SC04, direct examples without quiz gate
     await expect(page.locator('#sc04-heading')).toBeFocused();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(page.locator('#sc02-heading')).toBeFocused();
     await page.getByRole('button', { name: /^Continue$/i }).click();
     await expect(page.locator('#sc04-heading')).toBeFocused();
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
-    await page.getByRole('button', { name: /Save the training slides/i }).click();
-    await expect(page.locator('[aria-live="polite"]')).toContainText(/real action at work/i);
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
+    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+    await expect(
+      page.getByText(/Learning can be demonstrated in various ways such as the following:/i),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+    ).toBeVisible();
 
     await page.getByRole('button', { name: /Work Improvement/i }).click();
-    await page.getByRole('button', { name: /Update a recurring safety/i }).click();
-    await expect(page.locator('[aria-live="polite"]')).toContainText(/Spot on/i);
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+    await expect(
+      page.getByText(/improve your department's emergency evacuation checklist/i),
+    ).toBeVisible();
+    await page.getByRole('button', { name: /Problem Solving/i }).click();
+    await expect(
+      page.getByText(/identify an obstruction along an emergency evacuation route/i),
+    ).toBeVisible();
+    await page.getByRole('button', { name: /Collaboration and Innovation/i }).click();
+    await expect(
+      page.getByText(/collaborate with colleagues to improve workplace emergency preparedness/i),
+    ).toBeVisible();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
     // SC05: Email -> Details (Internal + External) -> Questions (No + No)
@@ -100,7 +111,7 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await submitBtn.click();
 
     await expect(page.getByText(/Simulation Complete — No data was sent/i)).toBeVisible();
-    await page.getByRole('button', { name: /Continue to Assessment by Supervisor/i }).click();
+    await page.getByRole('button', { name: /Continue to Supervisor Evaluation/i }).click();
 
     // SC06: verify No/No carried over, Go to Inbox disabled, no invented controls
     await expect(page.getByRole('button', { name: /Go to Inbox/i })).toBeDisabled();
@@ -122,7 +133,7 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await expect(page.locator('#sc02-heading')).toBeFocused();
     await page.getByRole('button', { name: /^Continue$/i }).click();
     await expect(page.locator('#sc04-heading')).toBeFocused();
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
+    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

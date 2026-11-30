@@ -53,10 +53,7 @@ export function SC06SupervisorSim() {
         <p className="text-sm sm:text-base text-[#52667E]">{copy.subtitle}</p>
       </div>
 
-      <ol
-        className="grid grid-cols-3 gap-1.5 sm:gap-2"
-        aria-label="Supervisor assessment simulation steps"
-      >
+      <ol className="grid grid-cols-3 gap-1.5 sm:gap-2" aria-label={copy.stepsAria}>
         {copy.steps.map((step) => {
           const active = step.id === supervisorStep;
           return (

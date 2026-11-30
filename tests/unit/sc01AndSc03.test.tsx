@@ -20,7 +20,7 @@ function ActiveFlowHarness() {
 }
 
 describe('SC01, SC02, SC04 direct progression, Back retention, and dormant SC03Bridge', () => {
-  it('advances SC01 -> SC02 (with KL3 definition) -> SC04 directly and preserves solved state on Back', async () => {
+  it('advances SC01 -> SC02 (with KL3 definition) -> SC04 direct examples without quiz gate and preserves selected area on Back', async () => {
     const user = userEvent.setup();
     render(
       <ExperienceProvider>
@@ -34,15 +34,26 @@ describe('SC01, SC02, SC04 direct progression, Back retention, and dormant SC03B
 
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC04');
-
-    await user.click(screen.getByRole('button', { name: /Brief teammates on floor evacuation/i }));
+    expect(
+      screen.getByText(/Learning can be demonstrated in various ways such as the following:/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+
+    await user.click(screen.getByRole('button', { name: /Work Improvement/i }));
+    expect(
+      screen.getByText(/improve your department's emergency evacuation checklist/i),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^Back$/i }));
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC02');
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC04');
-    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+    expect(
+      screen.getByText(/improve your department's emergency evacuation checklist/i),
+    ).toBeInTheDocument();
   }, 10000);
 
   it('keeps dormant SC03Bridge functional when rendered directly', async () => {

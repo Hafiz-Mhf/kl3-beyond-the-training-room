@@ -25,7 +25,6 @@ export interface ExperienceState {
   sceneId: SceneId;
   sc03BridgeConnected: boolean;
   sc04SelectedArea: ApplicationAreaId;
-  sc04ChallengeSolved: boolean;
   employeeStep: EmployeeSimStep;
   supervisorStep: SupervisorSimStep;
   trainingType: TrainingType;
@@ -43,7 +42,6 @@ export type ExperienceAction =
   | { type: 'BACK' }
   | { type: 'INTERACT_BRIDGE' }
   | { type: 'SELECT_AREA'; payload: ApplicationAreaId }
-  | { type: 'SOLVE_CHALLENGE' }
   | { type: 'SET_TRAINING_TYPE'; payload: TrainingType }
   | { type: 'SET_ANSWER'; payload: { question: 'q2' | 'q3'; value: 'yes' | 'no' } }
   | { type: 'REPLAY' }

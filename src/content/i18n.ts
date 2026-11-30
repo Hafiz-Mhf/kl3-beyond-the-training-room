@@ -71,21 +71,13 @@ export interface LocalizedCopy {
     leadText: string;
     accentText: string;
     subtitle: string;
-    chooseMoveLabel: string;
+    exampleLabel: string;
     areaTapCue: string;
     areaActiveCue: string;
-    completedBadge: string;
-    lockedHint: string;
-    successLead: string;
-    idleHint: string;
     areas: readonly {
       id: ApplicationAreaId;
       title: string;
       tagline: string;
-      scenarioPrompt: string;
-      passiveChoice: string;
-      transferChoice: string;
-      coachingTip: string;
       example: string;
     }[];
   };
@@ -140,6 +132,7 @@ export interface LocalizedCopy {
     leadText: string;
     accentText: string;
     subtitle: string;
+    stepsAria: string;
     steps: readonly { id: 'notification' | 'review' | 'responsibilities'; label: string }[];
     simBadge: string;
     conceptualTag: string;
@@ -213,8 +206,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         actLabel: 'Experience',
       },
       SC06: {
-        title: 'Assessment by Supervisor',
-        shortLabel: 'Supervisor Assessment',
+        title: 'Supervisor Evaluation',
+        shortLabel: 'Supervisor Evaluation',
         actLabel: 'Experience',
       },
       SC07: { title: 'Make Learning Count', shortLabel: 'Wrap Up', actLabel: 'Closing' },
@@ -286,63 +279,38 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc04: {
       leadText: 'Learning in',
       accentText: 'Action',
-      subtitle:
-        'Choose a workplace area below, then pick the move that shows real KL3 action on the job.',
-      chooseMoveLabel: 'Choose one option below:',
-      areaTapCue: 'Tap',
+      subtitle: 'Learning can be demonstrated in various ways such as the following:',
+      exampleLabel: 'Workplace Application Example',
+      areaTapCue: 'View',
       areaActiveCue: 'Selected',
-      completedBadge: 'Done',
-      lockedHint: 'Pick the KL3 move above to unlock',
-      successLead: "Spot on — that's KL3 in action.",
-      idleHint: 'Pick one option above to unlock Continue (trying other areas is optional).',
       areas: [
         {
           id: 'knowledge-sharing',
           title: 'Knowledge Sharing',
-          tagline: 'Pass useful takeaways to your teammates.',
-          scenarioPrompt: 'You just wrapped up BOMBA Training on workplace evacuation steps.',
-          passiveChoice: 'Save the training slides in a personal folder for later.',
-          transferChoice: 'Brief teammates on floor evacuation routes and assembly steps.',
-          coachingTip:
-            'Saving notes is handy, but KL3 looks for real action at work — try the other move.',
+          tagline: 'Share useful takeaways with teammates.',
           example:
-            'Sample idea: Give your team a quick rundown on evacuation routes and assembly roles after BOMBA Training.',
+            'After attending BOMBA Training, you share the correct emergency evacuation procedures with your teammates during a team briefing.',
         },
         {
           id: 'work-improvement',
           title: 'Work Improvement',
-          tagline: 'Make everyday tasks smoother and cleaner.',
-          scenarioPrompt: 'You picked up a better checklist method during your course.',
-          passiveChoice: 'Stick to the old informal steps because everyone is used to them.',
-          transferChoice: 'Update a recurring safety or workflow checklist with the new steps.',
-          coachingTip:
-            'Old habits feel easy, but KL3 checks how new skills improve daily work — try the other move.',
+          tagline: 'Make everyday workflows clearer and safer.',
           example:
-            'Sample idea: Refresh a regular safety or team checklist using the clearer steps from training.',
+            "You apply what you learned during BOMBA Training to improve your department's emergency evacuation checklist.",
         },
         {
           id: 'problem-solving',
           title: 'Problem Solving',
-          tagline: 'Use new tools to fix recurring hiccups.',
-          scenarioPrompt: 'A recurring bottleneck or safety gap pops up during routine work.',
-          passiveChoice: 'Work around the hiccup quietly without using the new approach.',
-          transferChoice: 'Use what you learned to find the root cause and suggest a fix.',
-          coachingTip:
-            'Working around it leaves the root issue untouched — try putting your training to work.',
+          tagline: 'Use new skills to address workplace issues.',
           example:
-            'Sample idea: Spot a recurring process hiccup or hazard during routine checks and propose a simple fix.',
+            'Using knowledge gained from BOMBA Training, you identify an obstruction along an emergency evacuation route and take appropriate action to address the issue.',
         },
         {
           id: 'collaboration-innovation',
-          title: 'Collaboration & Innovation',
-          tagline: 'Bring fresh ideas across teams.',
-          scenarioPrompt: 'Your new training insight could make handoffs easier for another unit.',
-          passiveChoice: 'Keep the idea on your own to-do list without looping anyone in.',
-          transferChoice: 'Team up with another unit to build a smoother shared workflow.',
-          coachingTip:
-            'Team impact starts when good ideas leave one desk — try the collaborative move.',
+          title: 'Collaboration and Innovation',
+          tagline: 'Work with colleagues to build better practices.',
           example:
-            'Sample idea: Team up with colleagues from another unit to polish a shared workflow or safety drill.',
+            'You collaborate with colleagues to improve workplace emergency preparedness by developing better evacuation procedures using knowledge gained from the training.',
         },
       ],
     },
@@ -415,18 +383,19 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ctaEmail: 'Open Simulated Form',
       ctaDetails: 'Next',
       ctaQuestions: 'Submit Simulation',
-      ctaHandoff: 'Continue to Assessment by Supervisor',
+      ctaHandoff: 'Continue to Supervisor Evaluation',
     },
     sc06: {
-      leadText: 'Assessment',
-      accentText: 'by Supervisor',
-      subtitle: 'See how your supervisor receives and reviews your submitted self-assessment.',
+      leadText: 'Supervisor',
+      accentText: 'Evaluation',
+      subtitle: 'See how your supervisor receives and evaluates your submitted self-assessment.',
+      stepsAria: 'Supervisor evaluation simulation steps',
       steps: [
         { id: 'notification', label: '1. Email Notification' },
         { id: 'review', label: '2. Review Submission' },
         { id: 'responsibilities', label: '3. Supervisor Role' },
       ],
-      simBadge: 'Supervisor Assessment Simulation · Same Sample Answers',
+      simBadge: 'Supervisor Evaluation Simulation · Same Sample Answers',
       conceptualTag: 'Preview only',
       slaBadge: '3-day window',
       viewTaskBtn: 'View Task',
@@ -439,7 +408,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       q1SummaryLabel: 'Q1 · What They Learned',
       q2SummaryLabel: 'Q2 · Applied at Work:',
       q3SummaryLabel: 'Q3 · Helped Job Performance:',
-      respHeading: 'Supervisor Assessment Responsibilities',
+      respHeading: 'Supervisor Evaluation Responsibilities',
       responsibilities: [
         {
           title: '1. Confirm Workplace Application',
@@ -470,7 +439,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
       nextStepHeading: 'Ready for your official assessment?',
       nextStepBody:
-        'Open your original Talent Development KL3 email to access your official Jotform link and deadline. Your supervisor validation follows after you submit.',
+        'Open your original Talent Development KL3 email to access your official Jotform link and deadline. Your supervisor evaluation follows after you submit.',
       disclaimer:
         'Completing this guide does not count as official KL3 assessment completion.',
       replayCta: 'Replay Experience',
@@ -516,8 +485,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         actLabel: 'Simulasi',
       },
       SC06: {
-        title: 'Penilaian oleh Pengurus',
-        shortLabel: 'Penilaian Pengurus',
+        title: 'Penilaian oleh Penyelia',
+        shortLabel: 'Penilaian Penyelia',
         actLabel: 'Simulasi',
       },
       SC07: { title: 'Jadikan Ilmu Bermakna', shortLabel: 'Tamat', actLabel: 'Penutup' },
@@ -563,9 +532,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         {
           id: 'validate',
           title: 'Semakan',
-          summary: 'Pengurus semak dalam tempoh 3 hari.',
+          summary: 'Penyelia semak dalam tempoh 3 hari.',
           detail:
-            'Selepas anda hantar, pengurus anda menerima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja dalam tempoh 3 hari.',
+            'Selepas anda hantar, penyelia anda menerima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja dalam tempoh 3 hari.',
         },
       ],
     },
@@ -589,63 +558,38 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc04: {
       leadText: 'Ilmu Dalam',
       accentText: 'Tindakan',
-      subtitle:
-        'Pilih satu bidang kerja di bawah, kemudian pilih tindakan yang tunjukkan aplikasi KL3 sebenar.',
-      chooseMoveLabel: 'Pilih satu tindakan di bawah:',
-      areaTapCue: 'Klik',
+      subtitle: 'Pembelajaran boleh ditunjukkan melalui pelbagai cara seperti berikut:',
+      exampleLabel: 'Contoh Aplikasi di Tempat Kerja',
+      areaTapCue: 'Lihat',
       areaActiveCue: 'Dipilih',
-      completedBadge: 'Selesai',
-      lockedHint: 'Pilih tindakan KL3 di atas untuk teruskan',
-      successLead: 'Tepat sekali — inilah KL3 dalam tindakan.',
-      idleHint: 'Pilih satu tindakan di atas untuk buka butang Teruskan (bidang lain adalah pilihan sahaja).',
       areas: [
         {
           id: 'knowledge-sharing',
           title: 'Perkongsian Ilmu',
-          tagline: 'Kongsi tips berguna dengan rakan sepasukan.',
-          scenarioPrompt: 'Anda baru habis BOMBA Training tentang langkah kecemasan di pejabat.',
-          passiveChoice: 'Simpan slaid kursus dalam folder peribadi sahaja.',
-          transferChoice: 'Kongsikan laluan kecemasan dan peranan berkumpul dengan pasukan.',
-          coachingTip:
-            'Simpan nota itu bagus, tetapi KL3 menilai tindakan sebenar di tempat kerja — cuba pilihan satu lagi.',
+          tagline: 'Kongsi ilmu berguna dengan rakan sepasukan.',
           example:
-            'Contoh mudah: Buat taklimat ringkas kepada rakan sepasukan tentang laluan kecemasan selepas BOMBA Training.',
+            'Selepas menghadiri Latihan BOMBA, anda berkongsi prosedur evakuasi kecemasan yang betul bersama rakan sepasukan semasa taklimat pasukan.',
         },
         {
           id: 'work-improvement',
           title: 'Penambahbaikan Kerja',
-          tagline: 'Mudahkan dan kemaskan tugasan harian.',
-          scenarioPrompt: 'Anda belajar cara senarai semak yang lebih teratur semasa kursus.',
-          passiveChoice: 'Teruskan cara lama sahaja kerana semua orang sudah biasa.',
-          transferChoice: 'Kemas kini senarai semak keselamatan atau kerja harian guna cara baru.',
-          coachingTip:
-            'Cara lama memang mudah, tetapi KL3 melihat bagaimana ilmu baharu memantapkan kerja — cuba pilihan satu lagi.',
+          tagline: 'Jadikan tugasan harian lebih teratur dan selamat.',
           example:
-            'Contoh mudah: Kemas kini senarai semak keselamatan atau operasi berkala guna langkah baru dari latihan.',
+            'Anda mengaplikasikan ilmu daripada Latihan BOMBA untuk menambah baik senarai semak evakuasi kecemasan jabatan anda.',
         },
         {
           id: 'problem-solving',
           title: 'Penyelesaian Masalah',
-          tagline: 'Guna teknik baru untuk selesai isu berulang.',
-          scenarioPrompt: 'Ada isu kerja atau risiko keselamatan yang kerap berulang di unit anda.',
-          passiveChoice: 'Elak isu itu secara senyap tanpa menggunakan teknik yang baru dipelajari.',
-          transferChoice: 'Guna kaedah latihan untuk kenal pasti punca dan cadangkan solusi.',
-          coachingTip:
-            'Mengelak isu tidak menyelesaikan punca sebenar — cuba gunakan apa yang dipelajari.',
+          tagline: 'Gunakan kemahiran baharu untuk tangani isu kerja.',
           example:
-            'Contoh mudah: Kenal pasti punca kelewatan atau risiko semasa semakan rutin dan cadangkan penambahbaikan praktikal.',
+            'Menggunakan pengetahuan daripada Latihan BOMBA, anda mengenal pasti halangan di laluan evakuasi kecemasan dan mengambil tindakan sewajarnya untuk mengatasinya.',
         },
         {
           id: 'collaboration-innovation',
-          title: 'Kolaborasi & Inovasi',
-          tagline: 'Bawa idea segar bersama unit lain.',
-          scenarioPrompt: 'Idea baru dari kursus anda boleh lancarkan kerjasama dengan unit sebelah.',
-          passiveChoice: 'Simpan idea itu untuk kerja sendiri sahaja tanpa melibatkan pasukan lain.',
-          transferChoice: 'Bincang dengan unit lain untuk perkemas aliran kerja bersama.',
-          coachingTip:
-            'Impak pasukan bermula apabila idea dikongsi — cuba langkah kolaborasi.',
+          title: 'Kolaborasi dan Inovasi',
+          tagline: 'Bekerjasama untuk menambah baik amalan kerja.',
           example:
-            'Contoh mudah: Bekerjasama dengan rakan unit lain untuk tambah baik aliran kerja bersama atau latihan kecemasan.',
+            'Anda bekerjasama dengan rakan sekerja untuk meningkatkan kesiapsiagaan kecemasan di tempat kerja dengan membangunkan prosedur evakuasi yang lebih baik hasil daripada latihan.',
         },
       ],
     },
@@ -660,7 +604,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         { id: 'email', label: '1. E-mel' },
         { id: 'details', label: '2. Maklumat Staf & Latihan' },
         { id: 'questions', label: '3. Soalan Penilaian' },
-        { id: 'handoff', label: '4. Penghantaran ke Pengurus' },
+        { id: 'handoff', label: '4. Penghantaran ke Penyelia' },
       ],
       simBadge: 'Simulasi Interaktif · Data Contoh',
       noNetworkNote: 'Tiada data disimpan atau dihantar',
@@ -707,7 +651,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       },
       handoffTitle: 'Simulasi Selesai — Tiada data dihantar',
       handoffBody: (supervisorName) =>
-        `Dalam aliran sebenar, selepas anda hantar Jotform rasmi, pengurus anda (${supervisorName}) akan terima notifikasi automatik untuk semak dalam tempoh 3 hari.`,
+        `Dalam aliran sebenar, selepas anda hantar Jotform rasmi, penyelia anda (${supervisorName}) akan terima notifikasi automatik untuk semak dalam tempoh 3 hari.`,
       summaryBranch: 'Jenis Latihan',
       summaryQ2: 'S2 Diamalkan di Tempat Kerja',
       summaryQ3: 'S3 Bantu Prestasi Kerja',
@@ -718,18 +662,19 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ctaEmail: 'Buka Borang Simulasi',
       ctaDetails: 'Seterusnya',
       ctaQuestions: 'Hantar Simulasi',
-      ctaHandoff: 'Teruskan ke Penilaian Pengurus',
+      ctaHandoff: 'Teruskan ke Penilaian oleh Penyelia',
     },
     sc06: {
       leadText: 'Penilaian',
-      accentText: 'oleh Pengurus',
-      subtitle: 'Lihat bagaimana pengurus anda menerima dan menyemak penilaian kendiri yang dihantar.',
+      accentText: 'oleh Penyelia',
+      subtitle: 'Lihat bagaimana penyelia anda menerima dan menilai penilaian kendiri yang dihantar.',
+      stepsAria: 'Langkah simulasi penilaian oleh penyelia',
       steps: [
         { id: 'notification', label: '1. Notifikasi E-mel' },
         { id: 'review', label: '2. Semak Jawapan' },
-        { id: 'responsibilities', label: '3. Peranan Pengurus' },
+        { id: 'responsibilities', label: '3. Peranan Penyelia' },
       ],
-      simBadge: 'Simulasi Penilaian Pengurus · Jawapan Contoh Sama',
+      simBadge: 'Simulasi Penilaian Penyelia · Jawapan Contoh Sama',
       conceptualTag: 'Pratonton konsep sahaja',
       slaBadge: 'Tempoh 3 hari',
       viewTaskBtn: 'View Task',
@@ -742,7 +687,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       q1SummaryLabel: 'S1 · Ilmu Yang Dipelajari',
       q2SummaryLabel: 'S2 · Diamalkan di Tempat Kerja:',
       q3SummaryLabel: 'S3 · Bantu Prestasi Kerja:',
-      respHeading: 'Tanggungjawab Penilaian Pengurus',
+      respHeading: 'Tanggungjawab Penilaian oleh Penyelia',
       responsibilities: [
         {
           title: '1. Sahkan Aplikasi di Tempat Kerja',
@@ -756,8 +701,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         },
       ],
       conceptualNote:
-        'Medan penilaian pengurus yang sebenar berada dalam pautan tugasan Jotform rasmi dan dipaparkan secara konsep di sini.',
-      ctaReview: 'Lihat Peranan Pengurus',
+        'Medan penilaian penyelia yang sebenar berada dalam pautan tugasan Jotform rasmi dan dipaparkan secara konsep di sini.',
+      ctaReview: 'Lihat Peranan Penyelia',
       ctaResp: 'Teruskan',
     },
     sc07: {
@@ -769,11 +714,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Mula amalkan ilmu sejurus selepas latihan sepanjang tempoh aplikasi 3 bulan.',
         'Setiap perubahan bermakna. Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
         'Selepas 3 bulan (sehingga 6 bulan bagi kursus kompleks), buka e-mel KL3 bersama objektif pembelajaran untuk refleksi.',
-        'Pengurus anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
+        'Penyelia anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
       ],
       nextStepHeading: 'Sedia untuk penilaian rasmi anda?',
       nextStepBody:
-        'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Semakan pengurus menyusul selepas anda menghantar borang.',
+        'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Penilaian oleh penyelia menyusul selepas anda menghantar borang.',
       disclaimer: 'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',
       replayCta: 'Ulang Semula Panduan',
     },

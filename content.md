@@ -18,7 +18,8 @@ Return to original KL3 email and complete official assessment; supervisor valida
 
 ## Messaging & terminology (V2)
 - Positive learning application voice across SC02, SC05, SC07: `"Every change matters, whether big or small. Share the changes you have applied in your behaviour or work practices as a result of the training. Even small improvements count."` (BM: `"Setiap perubahan bermakna, sama ada besar atau kecil. Kongsikan perubahan yang telah anda laksanakan dalam tingkah laku atau amalan kerja hasil daripada latihan yang diikuti. Penambahbaikan kecil juga diambil kira."`). No guilt or honesty-lecturing copy; Yes and No remain equally valid and non-pressuring.
-- Employee & Supervisor scenes titled **Self-Assessment by Employee** (`Employee Self-Assessment`) and **Assessment by Supervisor** (`Supervisor Assessment`); zero `"POV"` jargon.
+- Employee & Supervisor scenes titled **Self-Assessment by Employee** (`Employee Self-Assessment`) and **Supervisor Evaluation** (`Penilaian oleh Penyelia` / `Penilaian Penyelia` in BM); zero `"POV"` jargon. Authentic Jotform notification wording (`"Manager's Evaluation is assigned to you..."`) preserved verbatim.
+- `SC04` (`Learning in Action`) uses exact stakeholder wording `"Learning can be demonstrated in various ways such as the following:"` (BM: `"Pembelajaran boleh ditunjukkan melalui pelbagai cara seperti berikut:"`) with direct BOMBA-anchored workplace application examples across all four areas and no quiz gating.
 
 ## POV requirements
 Employee and supervisor POV are main journey. Use actual notification subject “A task is assigned to you.” and visible sender noreply@mranti.my. Show View Task as local simulation only. Carry same fictional responses into supervisor preview. Do not invent final approval state. Exact bilingual labels and question text must be checked against source images before coding. Closing: guide completion is not official KL3 completion.

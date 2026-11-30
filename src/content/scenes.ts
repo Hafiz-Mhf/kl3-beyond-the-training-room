@@ -54,8 +54,8 @@ export const ALL_SCENES: readonly SceneMeta[] = [
     id: 'SC06',
     stepNumber: 6,
     act: 'ACT III · EXPERIENCE',
-    title: 'Assessment by Supervisor',
-    shortLabel: 'Supervisor Assessment',
+    title: 'Supervisor Evaluation',
+    shortLabel: 'Supervisor Evaluation',
   },
   {
     id: 'SC07',
