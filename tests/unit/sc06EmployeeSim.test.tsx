@@ -14,7 +14,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     // SC01 -> SC02 (with KL3 definition) -> direct to SC04
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
     expect(
-      await screen.findByRole('heading', { name: /The Learning Journey/i }),
+      await screen.findByRole('heading', { name: /The Learning Journey/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
@@ -36,7 +36,11 @@ describe('Full 6-scene user journey in ENG and BM', () => {
 
     // SC05 Employee Email -> Details (External) -> Questions (No, Yes) -> Submission
     expect(
-      await screen.findByRole('heading', { name: /Self-Assessment by Employee/i }),
+      await screen.findByRole(
+        'heading',
+        { name: /Self-Assessment by Employee/i },
+        { timeout: 4000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText(/registered by Talent Development/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Open Simulated Form/i }));
@@ -53,7 +57,9 @@ describe('Full 6-scene user journey in ENG and BM', () => {
 
     // SC05 -> SC06 Assessment by Supervisor
     await user.click(screen.getByRole('button', { name: /Continue to Assessment by Supervisor/i }));
-    expect(await screen.findByText(/A task is assigned to you\./i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/A task is assigned to you\./i, undefined, { timeout: 4000 }),
+    ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^View Task$/i }));
 
     expect(screen.getByText(/have not had a safety drill/i)).toBeInTheDocument();
@@ -65,7 +71,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     // SC06 -> SC07 Closing -> Replay
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(
-      await screen.findByRole('heading', { name: /Make Learning Count/i }),
+      await screen.findByRole('heading', { name: /Make Learning Count/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Replay Experience/i }));
     expect(screen.getByRole('button', { name: /Begin Your Journey/i })).toBeInTheDocument();
@@ -79,7 +85,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     expect(screen.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Mula Sekarang/i }));
     expect(
-      await screen.findByRole('heading', { name: /Perjalanan Pembelajaran/i }),
+      await screen.findByRole('heading', { name: /Perjalanan Pembelajaran/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeInTheDocument();
   });

@@ -3,11 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ARTIFACT_DIR =
-  'C:/Users/LENOVO/.gemini/antigravity/brain/27d11d9c-4649-4aff-b771-4e685f78653a/scratch/v2-light-screenshots';
+const ARTIFACT_DIR = path.resolve(process.cwd(), 'test-results', 'v2-light-screenshots');
 
-test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
-  test('full 7-scene click + keyboard journey in ENG, carry-over SC05->SC06, zero outbound requests, axe-core AA clean', async ({
+test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
+  test('full 6-scene click + keyboard journey in ENG, carry-over SC05->SC06, zero outbound requests, axe-core AA clean', async ({
     page,
   }) => {
     test.setTimeout(60_000);
@@ -45,27 +44,19 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await page.waitForTimeout(320);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-gate-opening.png'), fullPage: true });
 
-    // SC02
+    // SC02 (carries plain-language KL3 definition) -> direct transition to SC04
     await expect(page.getByRole('heading', { name: /The Learning Journey/i })).toBeVisible();
+    await expect(page.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeVisible();
     await page.getByRole('button', { name: /Apply/i }).click();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-desktop.png'), fullPage: true });
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC03 (capture train mid-glide between Station 2 -> Station 3, then settled affordance)
-    await expect(page.getByRole('heading', { name: /Why KL3 Matters/i })).toBeVisible();
+    // SC04 Make Your Move (capture train mid-glide between Station 2 -> Station 3) -> direct to SC05
+    await expect(page.getByRole('heading', { name: /Learning in Action/i })).toBeVisible();
     await page.waitForTimeout(360);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'train-mid-glide.png') });
     await page.waitForTimeout(600);
-    await expect(page.getByText(/Click "Connect Learning to Work" above to continue/i)).toBeVisible();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc03-desktop.png'), fullPage: true });
-    await page.getByRole('button', { name: /Connect Learning to Work/i }).click();
-    await expect(page.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeVisible();
-    await assertAxeClean();
-    await page.getByRole('button', { name: /^Continue$/i }).click();
-
-    // SC04 Make Your Move -> direct transition to SC05 Employee Self-Assessment
-    await expect(page.getByRole('heading', { name: /Learning in Action/i })).toBeVisible();
     await expect(page.getByText(/Choose one option below:/i)).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /Brief teammates on floor evacuation/i }).click();
@@ -147,11 +138,8 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await page.getByRole('button', { name: /Mula Sekarang/i }).click();
     await expect(page.getByRole('heading', { name: /Perjalanan Pembelajaran/i })).toBeVisible();
+    await expect(page.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeVisible();
 
-    await page.getByRole('button', { name: /^Teruskan$/i }).click();
-
-    await expect(page.getByRole('heading', { name: /Kenapa KL3 Penting/i })).toBeVisible();
-    await page.getByRole('button', { name: /Sambung Ilmu ke Kerja/i }).click();
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Ilmu Dalam Tindakan/i })).toBeVisible();
@@ -181,13 +169,19 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await page.getByRole('button', { name: /Ulang Semula Panduan/i }).click();
     await expect(page.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeVisible();
 
-    // 320px mobile overflow check in BM
+    // 320px mobile overflow check in BM (SC01 and SC02 with KL3 definition)
     await page.setViewportSize({ width: 320, height: 568 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
     expect(overflow).toBe(false);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-bm-mobile.png'), fullPage: true });
+    await page.getByRole('button', { name: /Mula Sekarang/i }).click();
+    await expect(page.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeVisible();
+    const sc02BmOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(sc02BmOverflow).toBe(false);
 
     const axe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
@@ -236,18 +230,18 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
     const sc02Heading = page.locator('#sc02-heading');
     await expect(sc02Heading).toBeVisible();
+    await expect(page.getByText(/Step 2 of 6/i)).toBeVisible();
+    await expect(page.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeVisible();
     const sc02Box = await sc02Heading.boundingBox();
     expect(sc02Box!.y).toBeGreaterThanOrEqual((headerBox?.height ?? 0) - 2);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-mobile-390.png') });
 
     await page.getByRole('button', { name: /^Continue$/i }).click();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc03-mobile-390.png') });
-    await page.getByRole('button', { name: /Connect Learning to Work/i }).click();
-    await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC04 mobile inline accordion checks
+    // SC04 mobile inline accordion checks (Step 3 of 6)
     const sc04Heading = page.locator('#sc04-heading');
     await expect(sc04Heading).toBeVisible();
+    await expect(page.getByText(/Step 3 of 6/i)).toBeVisible();
     const sc04Box = await sc04Heading.boundingBox();
     expect(sc04Box!.y).toBeGreaterThanOrEqual((headerBox?.height ?? 0) - 2);
     await expect(page.locator('button[aria-expanded="true"]')).toHaveCount(1);
@@ -293,7 +287,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     expect(overflow).toBe(false);
   });
 
-  test('built dist bundle contains no private Jotform URLs or personal MRANTI emails', () => {
+  test('built dist bundle omits dormant SC03Bridge chunk and contains no private Jotform URLs or personal MRANTI emails', () => {
     const distDir = path.resolve(process.cwd(), 'dist');
     const files: string[] = [];
     const walk = (dir: string) => {
@@ -305,6 +299,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     };
     walk(distDir);
     for (const file of files) {
+      expect(path.basename(file)).not.toMatch(/SC03Bridge/i);
       const content = fs.readFileSync(file, 'utf8');
       expect(content).not.toMatch(/mranti\.jotform\.com/i);
       expect(content).not.toMatch(/\b(?!noreply@)[a-z0-9._%+-]+@mranti\.my\b/i);

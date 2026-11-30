@@ -56,17 +56,11 @@ test.describe('Deep Browser Automation QA Audit', () => {
     }
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC03: verify gate, connect, back, return
-    await expect(page.locator('#sc03-heading')).toBeFocused();
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toHaveCount(0);
-    await page.getByRole('button', { name: /Connect Learning to Work/i }).click();
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+    // SC04: direct from SC02; verify Back -> SC02 -> Continue -> SC04, then Make Your Move unlock
+    await expect(page.locator('#sc04-heading')).toBeFocused();
     await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(page.locator('#sc02-heading')).toBeFocused();
     await page.getByRole('button', { name: /^Continue$/i }).click();
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
-    await page.getByRole('button', { name: /^Continue$/i }).click();
-
-    // SC04: test Make Your Move passive coaching + transfer unlock
     await expect(page.locator('#sc04-heading')).toBeFocused();
     await expect(page.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
     await page.getByRole('button', { name: /Save the training slides/i }).click();
@@ -127,7 +121,8 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
     await expect(page.locator('#sc02-heading')).toBeFocused();
     await page.getByRole('button', { name: /^Continue$/i }).click();
-    await expect(page.getByRole('button', { name: /Connect Learning to Work/i })).toBeVisible();
+    await expect(page.locator('#sc04-heading')).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeDisabled();
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

@@ -23,4 +23,4 @@ Return to original KL3 email and complete official assessment; supervisor valida
 ## POV requirements
 Employee and supervisor POV are main journey. Use actual notification subject “A task is assigned to you.” and visible sender noreply@mranti.my. Show View Task as local simulation only. Carry same fictional responses into supervisor preview. Do not invent final approval state. Exact bilingual labels and question text must be checked against source images before coding. Closing: guide completion is not official KL3 completion.
 
-See storyboard.md for active seven-scene mapping and exact proposed headline copy. SC05/06 use consistent fictional responses; No is valid.
+See storyboard.md for active six-scene mapping (with `SC03` dormant via `INCLUDE_WHY_KL3_SCENE = false` and plain-language KL3 definition folded into `SC02`) and exact proposed headline copy. SC05/06 use consistent fictional responses; No is valid.

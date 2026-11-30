@@ -1,11 +1,10 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { ExperienceProvider, useExperience } from './state/ExperienceContext';
-import { INCLUDE_WHY_KL3_SCENE } from './content/scenes';
 import { SceneShell } from './components/SceneShell';
 import { SC01Portal } from './scenes/SC01Portal';
 
 const loadSC02 = () => import('./scenes/SC02Journey');
-const loadSC03 = INCLUDE_WHY_KL3_SCENE ? () => import('./scenes/SC03Bridge') : null;
+const loadSC03 = __INCLUDE_WHY_KL3_SCENE__ ? () => import('./scenes/SC03Bridge') : null;
 const loadSC04 = () => import('./scenes/SC04Action');
 const loadSC05 = () => import('./scenes/SC05EmployeeSim');
 const loadSC06 = () => import('./scenes/SC06SupervisorSim');
