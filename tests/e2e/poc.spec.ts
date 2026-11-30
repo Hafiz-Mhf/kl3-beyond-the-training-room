@@ -301,6 +301,9 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     for (const file of files) {
       expect(path.basename(file)).not.toMatch(/SC03Bridge/i);
       const content = fs.readFileSync(file, 'utf8');
+      if (path.basename(file) === 'index.html') {
+        expect(content).not.toMatch(/\b7-scene\b/i);
+      }
       expect(content).not.toMatch(/mranti\.jotform\.com/i);
       expect(content).not.toMatch(/\b(?!noreply@)[a-z0-9._%+-]+@mranti\.my\b/i);
     }
