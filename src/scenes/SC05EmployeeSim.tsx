@@ -1,19 +1,29 @@
-import { useRef, type KeyboardEvent } from 'react';
+import { Suspense, lazy, useRef, type KeyboardEvent } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { FileText, Mail } from 'lucide-react';
+import { ArrowRight, FileText, Mail, ShieldCheck } from 'lucide-react';
+import { FEATURE_FLAGS } from '../config/featureFlags';
 import { getCopy } from '../content/i18n';
 import { useExperience } from '../state/ExperienceContext';
 import { playSfx } from '../audio/audioEngine';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
 import { KL3EmailPreview } from '../components/sc05/KL3EmailPreview';
-import { JotformPreview } from '../components/sc05/JotformPreview';
 import type { EmployeeSimStep } from '../state/experienceTypes';
 
 gsap.registerPlugin(useGSAP);
 
-export function SC05EmployeeSim() {
+// Lazy-loaded so JotformPreview is never fetched, mounted, or initialized when flag is false
+const JotformPreview = lazy(() =>
+  import('../components/sc05/JotformPreview').then((m) => ({ default: m.JotformPreview })),
+);
+
+interface SC05EmployeeSimProps {
+  /** Test-only override for verifying both feature flag states cleanly in unit tests */
+  simulationFlagOverride?: boolean;
+}
+
+export function SC05EmployeeSim({ simulationFlagOverride }: SC05EmployeeSimProps = {}) {
   const { state, dispatch } = useExperience();
   const panelWrapRef = useRef<HTMLDivElement>(null);
   const panelBodyRef = useRef<HTMLDivElement>(null);
@@ -22,13 +32,15 @@ export function SC05EmployeeSim() {
     jotform: null,
   });
 
-  const activeTab: EmployeeSimStep = state.employeeStep === 'jotform' ? 'jotform' : 'email';
+  const simulationEnabled = simulationFlagOverride ?? FEATURE_FLAGS.employeeJotformSimulation;
+  const activeTab: EmployeeSimStep =
+    simulationEnabled && state.employeeStep === 'jotform' ? 'jotform' : 'email';
   const fullCopy = getCopy(state.locale);
   const copy = fullCopy.sc05;
 
   useGSAP(
     () => {
-      if (!panelBodyRef.current) return;
+      if (!simulationEnabled || !panelBodyRef.current) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       gsap.fromTo(
         panelBodyRef.current,
@@ -36,11 +48,11 @@ export function SC05EmployeeSim() {
         { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' },
       );
     },
-    { dependencies: [activeTab] },
+    { dependencies: [activeTab, simulationEnabled] },
   );
 
   const selectTab = (nextTab: EmployeeSimStep, scrollToPanel = false) => {
-    if (nextTab === activeTab) return;
+    if (!simulationEnabled || nextTab === activeTab) return;
     playSfx('select', state.audio.sfxEnabled);
     dispatch({ type: 'SET_EMPLOYEE_TAB', payload: nextTab });
 
@@ -71,7 +83,7 @@ export function SC05EmployeeSim() {
 
   return (
     <section aria-labelledby="sc05-heading" className="space-y-4 sm:space-y-5">
-      {/* Page Heading & Updated Introduction */}
+      {/* Page Heading & Mode-Appropriate Introduction */}
       <div className="space-y-2">
         <KineticHeading
           id="sc05-heading"
@@ -80,64 +92,99 @@ export function SC05EmployeeSim() {
           className="text-[1.75rem] leading-tight sm:text-4xl"
         />
         <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#52667E]">
-          {copy.subtitle}
+          {simulationEnabled ? copy.subtitle : copy.emailOnlySubtitle}
         </p>
       </div>
 
-      {/* Two Freely Switchable Preview Section Tabs */}
-      <div ref={panelWrapRef} className="scroll-mt-44 space-y-4">
-        <div
-          role="tablist"
-          aria-label={copy.tablistAria}
-          className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#D3E3ED] bg-[#EAF4FA] p-1.5"
-        >
-          {copy.tabs.map((tab, idx) => {
-            const isSelected = tab.id === activeTab;
-            const Icon = tab.id === 'email' ? Mail : FileText;
-            return (
-              <button
-                key={tab.id}
-                ref={(node) => {
-                  tabRefs.current[tab.id] = node;
-                }}
-                id={`sc05-tab-${tab.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls={`sc05-panel-${tab.id}`}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => selectTab(tab.id, false)}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition active:scale-[0.99] ${
-                  isSelected
-                    ? 'bg-[#007D87] text-white shadow-[0_6px_16px_-6px_rgba(0,125,135,0.5)]'
-                    : 'bg-transparent text-[#092354] hover:bg-white/75 hover:text-[#006B74]'
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="text-center leading-tight">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      {simulationEnabled ? (
+        /* Restored Two-Tab Interactive Experience (Flag: true) */
+        <div ref={panelWrapRef} className="scroll-mt-44 space-y-4">
+          <div
+            role="tablist"
+            aria-label={copy.tablistAria}
+            className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#D3E3ED] bg-[#EAF4FA] p-1.5"
+          >
+            {copy.tabs.map((tab, idx) => {
+              const isSelected = tab.id === activeTab;
+              const Icon = tab.id === 'email' ? Mail : FileText;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(node) => {
+                    tabRefs.current[tab.id] = node;
+                  }}
+                  id={`sc05-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={`sc05-panel-${tab.id}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => selectTab(tab.id, false)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition active:scale-[0.99] ${
+                    isSelected
+                      ? 'bg-[#007D87] text-white shadow-[0_6px_16px_-6px_rgba(0,125,135,0.5)]'
+                      : 'bg-transparent text-[#092354] hover:bg-white/75 hover:text-[#006B74]'
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="text-center leading-tight">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Active Section Panel */}
-        <div
-          ref={panelBodyRef}
-          id={`sc05-panel-${activeTab}`}
-          role="tabpanel"
-          aria-labelledby={`sc05-tab-${activeTab}`}
-        >
-          {activeTab === 'email' ? (
-            <KL3EmailPreview
-              locale={state.locale}
-              onPreviewJotform={() => selectTab('jotform', true)}
-            />
-          ) : (
-            <JotformPreview locale={state.locale} />
-          )}
+          <div
+            ref={panelBodyRef}
+            id={`sc05-panel-${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`sc05-tab-${activeTab}`}
+          >
+            {activeTab === 'email' ? (
+              <KL3EmailPreview
+                locale={state.locale}
+                onPreviewJotform={() => selectTab('jotform', true)}
+              />
+            ) : (
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex min-h-[200px] items-center justify-center rounded-2xl border border-[#D3E3ED] bg-white"
+                  >
+                    <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#D3E3ED] border-t-[#007D87]" />
+                    <span className="sr-only">Loading form preview</span>
+                  </div>
+                }
+              >
+                <JotformPreview locale={state.locale} />
+              </Suspense>
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        /* Active Email-Only Production Experience (Flag: false) */
+        <div className="space-y-4">
+          <KL3EmailPreview locale={state.locale} />
+
+          {/* Compact Transition Guidance Outside Original Email */}
+          <div className="flex items-start gap-3 rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA]/90 px-4 py-3.5 sm:px-5">
+            <div className="rounded-xl bg-white p-2 text-[#007D87] border border-[#D3E3ED] shrink-0">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="space-y-1 min-w-0">
+              <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[#092354]">
+                <span>{copy.emailOnlyTransitionHeading}</span>
+                <ArrowRight className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
+              </p>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#092354]">
+                {copy.emailOnlyTransition}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Navigation Controls — Always Unlocked */}
       <NavigationBar

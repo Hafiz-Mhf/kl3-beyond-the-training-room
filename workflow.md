@@ -4,11 +4,11 @@ Supervisor: receive email “A task is assigned to you.” from Jotform (noreply
 
 | Source | Active scene | Evidence status |
 |---|---|---|
-| email-01/02.png | SC05 | Historical email, deadline not reusable |
-| employee-details.png, internal-training.png, external-training.png, self-assessment.png | SC05 | Inspect exact labels and conditional logic |
-| supervisor-email-full/detail.png, supervisor-notification.png | SC06 | Notification and visible summary |
-| Missing employee confirmation | SC05 | Replaced separate submission simulation with concise Supervisor Handoff explanation below read-only Jotform preview |
-| Missing View Task destination, manager questions and final confirmation | SC06 | Conceptual review only; no invented controls |
-All source files under references/source/.
+| email-01/02.png | SC05 | Historical email recreated in `KL3EmailPreview.tsx`; active default shows email-only view + compact transition guidance; private Jotform URL omitted |
+| employee-details.png, internal-training.png, external-training.png, self-assessment.png | SC05 (Dormant) | Preserved in `JotformPreview.tsx` behind `FEATURE_FLAGS.employeeJotformSimulation = false` in `src/config/featureFlags.ts` (one-flag restoration) |
+| `supervisor_email_original.webp` (private raw, gitignored) → `src/assets/supervisor/supervisor-email-notification.webp` | SC06 | Permanently anonymised non-generative WebP screenshot (`1181×875`, `40.1 KB`, Gemini/Gmail UI removed, `[Employee ID]` & `[Employee Name]` masked) displayed on single clean page with accessible text summary & 3-day reminder |
+| Missing employee confirmation | SC05 | Replaced by concise transition callout below email (`emailOnlyTransition`) |
+| Missing View Task destination, manager questions and final confirmation | SC06 | Prior 3-step simulation removed from active experience and archived at Git tag `archive/pre-email-only-refinement`; single-page screenshot only, zero invented controls |
+All raw source files remain under gitignored `references/source/` or `KL3_Assessment_Refinement/reference_private/` and are never committed or published.
 
 Use fixed fictional identity (DEMO001, Sample Employee, employee@example.com, Sample Supervisor, supervisor@example.com). Raw screenshots contain identifiers and potentially live links: internal only; redact before any release. Use same demo responses across POV. Never send a real email. Screenshot of Gmail AI-generated due date is not policy; use notification body instruction. Confirm current SLA and policy with Talent Development.

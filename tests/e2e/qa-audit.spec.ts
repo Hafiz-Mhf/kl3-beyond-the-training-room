@@ -84,53 +84,29 @@ test.describe('Deep Browser Automation QA Audit', () => {
     ).toBeVisible();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC05: Two-tab read-only preview (KL3 Email <-> Jotform Self-Assessment), unlocked Continue
+    // SC05: Email-only production view (employee Jotform simulation hidden behind feature flag)
     await expect(page.locator('#sc05-heading')).toBeFocused();
-    await expect(page.getByRole('tab', { name: /KL3 Email/i })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
-    await page.getByRole('button', { name: /Preview Jotform Assessment/i }).click();
-    await expect(page.getByRole('tab', { name: /Jotform Self-Assessment/i })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-    await expect(page.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeVisible();
-    await expect(page.getByText(/Interactive Preview · Nothing is saved or sent/i)).toBeVisible();
-    await expect(page.getByRole('button', { name: /Submit Simulation/i })).toHaveCount(0);
-
-    // Optional Internal / External toggle reveals real External "if not listed above" field
-    await expect(page.getByText(/if not listed above/i)).toHaveCount(0);
-    await page.getByRole('button', { name: /External Training/i }).click();
-    await expect(page.getByText(/if not listed above/i)).toBeVisible();
-    await page.getByRole('button', { name: /Internal Training/i }).click();
-    await expect(page.getByText(/if not listed above/i)).toHaveCount(0);
-
-    // Optional Yes/No reveals matching illustrative Communication Training sample immediately
-    await expect(page.getByText(/structured listening/i)).toBeVisible();
-    const qYes = page.getByRole('button', { name: /^Yes$/i });
-    const qNo = page.getByRole('button', { name: /^No$/i });
-    await qYes.nth(0).click();
-    await qNo.nth(1).click();
-    await expect(qYes.nth(0)).toHaveAttribute('aria-pressed', 'true');
-    await expect(qNo.nth(1)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText(/concise bullet-point summaries/i)).toBeVisible();
-    await expect(page.getByText(/independent desk analysis/i)).toBeVisible();
-
-    // Switch back to Email tab freely and continue straight to SC06 without completing any inputs
-    await page.getByRole('tab', { name: /KL3 Email/i }).click();
+    await expect(page.getByRole('tablist')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Preview Jotform Assessment/i })).toHaveCount(0);
     await expect(page.getByText(/Dear Employee,/i)).toBeVisible();
+    await expect(page.getByText(/Next step after receiving your email/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC06: verify Go to Inbox disabled, default review visible, no invented controls
-    await expect(page.getByRole('button', { name: /Go to Inbox/i })).toBeDisabled();
-    await page.getByRole('button', { name: /^View Task$/i }).click();
-    await expect(page.getByText(/floor evacuation plan/i)).toBeVisible();
-    await expect(page.getByText(/more confident spotting potential fire hazards/i)).toBeVisible();
-    await page.getByRole('button', { name: /Review Responsibilities/i }).click();
+    // SC06: Single-page anonymised supervisor email notification screenshot + optional zoom modal
+    await expect(page.locator('#sc06-heading')).toBeFocused();
+    await expect(
+      page.getByRole('img', { name: /Anonymised Jotform email notification/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/^Within 3 days$/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /View Task/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Go to Inbox/i })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Approve/i })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Reject/i })).toHaveCount(0);
+    await page.getByRole('button', { name: /View full size/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
     // SC07: Replay resets state but keeps SFX enabled

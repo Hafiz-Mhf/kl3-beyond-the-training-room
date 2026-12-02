@@ -5,7 +5,7 @@ import type { Locale } from '../../state/experienceTypes';
 
 interface KL3EmailPreviewProps {
   locale: Locale;
-  onPreviewJotform: () => void;
+  onPreviewJotform?: () => void;
 }
 
 export function KL3EmailPreview({ locale, onPreviewJotform }: KL3EmailPreviewProps) {
@@ -331,23 +331,25 @@ export function KL3EmailPreview({ locale, onPreviewJotform }: KL3EmailPreviewPro
         </article>
       </div>
 
-      {/* Separate Localized Action Outside Original Email Body */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA]/90 px-4 py-3.5 sm:px-5">
-        <p className="text-xs sm:text-sm text-[#092354] leading-relaxed">
-          {copy.previewJotformHint}
-        </p>
-        <button
-          type="button"
-          onClick={onPreviewJotform}
-          className="group btn-primary-depth inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#007D87] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#00646C] active:scale-[0.98]"
-        >
-          <span>{copy.previewJotformCta}</span>
-          <ArrowRight
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </button>
-      </div>
+      {/* Separate Localized Action Outside Original Email Body (Rendered Only When Simulation Flag Enabled) */}
+      {onPreviewJotform && (
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA]/90 px-4 py-3.5 sm:px-5">
+          <p className="text-xs sm:text-sm text-[#092354] leading-relaxed">
+            {copy.previewJotformHint}
+          </p>
+          <button
+            type="button"
+            onClick={onPreviewJotform}
+            className="group btn-primary-depth inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#007D87] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#00646C] active:scale-[0.98]"
+          >
+            <span>{copy.previewJotformCta}</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

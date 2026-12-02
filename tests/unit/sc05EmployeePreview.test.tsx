@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { FEATURE_FLAGS } from '../../src/config/featureFlags';
 import { ExperienceProvider, useExperience } from '../../src/state/ExperienceContext';
 import { SC05EmployeeSim } from '../../src/scenes/SC05EmployeeSim';
 
-function SC05Harness() {
+function SC05Harness({ simulationFlagOverride }: { simulationFlagOverride?: boolean }) {
   const { state, dispatch } = useExperience();
   return (
     <div>
@@ -13,38 +14,43 @@ function SC05Harness() {
       <button type="button" onClick={() => dispatch({ type: 'SET_LOCALE', payload: 'ms' })}>
         Switch BM
       </button>
-      <SC05EmployeeSim />
+      <SC05EmployeeSim simulationFlagOverride={simulationFlagOverride} />
     </div>
   );
 }
 
-function renderSC05() {
+function renderSC05(simulationFlagOverride?: boolean) {
   window.sessionStorage.setItem(
     'mranti-kl3-experience-v3',
     JSON.stringify({ sceneId: 'SC05', employeeStep: 'email', locale: 'en' }),
   );
   return render(
     <ExperienceProvider>
-      <SC05Harness />
+      <SC05Harness simulationFlagOverride={simulationFlagOverride} />
     </ExperienceProvider>,
   );
 }
 
-describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
-  it('defaults to KL3 Email with complete anonymized content and zero private Jotform URL leakage', () => {
+describe('SC05 Employee Self-Assessment (default email-only flag: false + preserved restoration flag: true)', () => {
+  it('defaults FEATURE_FLAGS.employeeJotformSimulation to false and renders email-only view with zero simulation controls', () => {
+    expect(FEATURE_FLAGS.employeeJotformSimulation).toBe(false);
+
     const { container } = renderSC05();
 
     expect(screen.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /KL3 Email/i })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-    expect(screen.getByRole('tab', { name: /Jotform Self-Assessment/i })).toHaveAttribute(
-      'aria-selected',
-      'false',
-    );
+    expect(
+      screen.getByText(/Below is a sample of the email you will receive\./i),
+    ).toBeInTheDocument();
 
-    // Reference badge outside email + faithful generic email metadata & tables
+    // No internal tabs, no Preview Jotform Assessment button, no Jotform simulation in DOM
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Preview Jotform Assessment/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).not.toBeInTheDocument();
+
+    // Complete authentic anonymized KL3 email content
     expect(screen.getByText(/Sample Email · For Reference Only/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
@@ -60,6 +66,12 @@ describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
     expect(screen.getAllByText(/Manager Assessment/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/IMMEDIATE ACTION REQUIRED/i)).toBeInTheDocument();
 
+    // Compact transition guidance outside original email
+    expect(screen.getByText(/Next step after receiving your email/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/your immediate supervisor will receive an email notification/i),
+    ).toBeInTheDocument();
+
     // Hard privacy guarantee: no private Jotform URL and no personal staff names/emails
     const html = container.innerHTML;
     expect(html).not.toMatch(/mranti\.jotform\.com/i);
@@ -68,106 +80,7 @@ describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
     expect(html).not.toMatch(/Original Table 01|Original Table 02|Continue email body|End of email/i);
   });
 
-  it('switches to Jotform Self-Assessment via Preview Jotform Assessment button and displays read-only form + handoff', async () => {
-    const user = userEvent.setup();
-    renderSC05();
-
-    await user.click(screen.getByRole('button', { name: /Preview Jotform Assessment/i }));
-
-    expect(screen.getByTestId('emp-tab')).toHaveTextContent('jotform');
-    expect(screen.getByRole('tab', { name: /Jotform Self-Assessment/i })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-
-    // Consolidated read-only Jotform sections
-    expect(screen.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeInTheDocument();
-    expect(screen.getByText(/Sample Employee/i)).toBeInTheDocument();
-    expect(screen.getByText(/Sample Department/i)).toBeInTheDocument();
-    expect(screen.getByText(/^Communication Training$/i)).toBeInTheDocument();
-    expect(screen.getByText(/Every change matters, whether big or small\./i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/1\. What are the knowledge\/skills\/competencies/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/2\. Have you demonstrated the knowledge and skills gained/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/3\. Has the learning programme helped improve your job performance/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        /Once you submit your self-assessment through the actual Jotform, it will be forwarded to your immediate supervisor for evaluation\./i,
-      ),
-    ).toBeInTheDocument();
-
-    // No mandatory inputs or form submit buttons
-    expect(screen.queryByRole('button', { name: /Submit Simulation/i })).not.toBeInTheDocument();
-    expect(
-      screen.getByText(/Interactive Preview · Nothing is saved or sent/i),
-    ).toBeInTheDocument();
-  });
-
-  it('supports optional Internal/External branch switching and direct Q1/Q2/Q3 sample exploration without saving to sessionStorage', async () => {
-    const user = userEvent.setup();
-    renderSC05();
-
-    await user.click(screen.getByRole('button', { name: /Preview Jotform Assessment/i }));
-
-    const storageBefore = window.sessionStorage.getItem('mranti-kl3-experience-v3');
-
-    // Internal Training is default -> "if not listed above" hidden until External Training is selected
-    expect(screen.getByRole('button', { name: /Internal Training/i })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.queryByText(/if not listed above/i)).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /External Training/i }));
-    expect(screen.getByRole('button', { name: /External Training/i })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.getByText(/if not listed above/i)).toBeInTheDocument();
-
-    // Q1 shows its illustrative sample directly (no extra Show/Hide button)
-    expect(screen.getByText(/Illustrative example · Communication Training/i)).toBeInTheDocument();
-    expect(screen.getByText(/structured listening/i)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Show sample response/i })).not.toBeInTheDocument();
-
-    // Q2 & Q3 start neutral (no sample revealed until Yes/No tapped)
-    expect(screen.queryByText(/concise bullet-point summaries/i)).not.toBeInTheDocument();
-
-    const yesButtons = screen.getAllByRole('button', { name: /^Yes$/i });
-    const noButtons = screen.getAllByRole('button', { name: /^No$/i });
-
-    // Select Yes on Q2 and No on Q3 independently -> matching illustrative responses show immediately
-    await user.click(yesButtons[0]!);
-    expect(yesButtons[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/concise bullet-point summaries/i)).toBeInTheDocument();
-
-    await user.click(noButtons[1]!);
-    expect(noButtons[1]).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/independent desk analysis/i)).toBeInTheDocument();
-
-    // Switching Q2 from Yes -> No updates its illustrative example in place
-    await user.click(noButtons[0]!);
-    expect(noButtons[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/cross-team briefing/i)).toBeInTheDocument();
-
-    // Clicking active No on Q2 clears selection cleanly
-    await user.click(noButtons[0]!);
-    expect(noButtons[0]).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.queryByText(/cross-team briefing/i)).not.toBeInTheDocument();
-
-    // Local preview choices were NEVER persisted to sessionStorage
-    expect(window.sessionStorage.getItem('mranti-kl3-experience-v3')).toBe(storageBefore);
-
-    // Continue stays unlocked at all times
-    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
-  });
-
-  it('allows continuing directly to SC06 from KL3 Email without opening Tab 2 or filling inputs', async () => {
+  it('continues directly to SC06 from email-only SC05 without any compulsory interaction', async () => {
     const user = userEvent.setup();
     renderSC05();
 
@@ -178,25 +91,68 @@ describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC06');
   });
 
-  it('keeps the recreated KL3 Email in English while translating surrounding UI into BM with Penyelia', async () => {
+  it('keeps the recreated KL3 Email in English while translating email-only surrounding UI into BM with Penyelia', async () => {
     const user = userEvent.setup();
     renderSC05();
 
     await user.click(screen.getByRole('button', { name: /Switch BM/i }));
 
     expect(screen.getByRole('heading', { name: /Penilaian Kendiri Staf/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /E-mel KL3/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Penilaian Kendiri Jotform/i })).toBeInTheDocument();
+    expect(
+      screen.getByText(/Berikut merupakan contoh e-mel yang akan anda terima\./i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeInTheDocument();
+    expect(screen.getByText(/Langkah seterusnya selepas menerima e-mel/i)).toBeInTheDocument();
+    expect(screen.getByText(/penyelia terdekat anda akan menerima e-mel pemberitahuan/i)).toBeInTheDocument();
     // Email content remains authentic English
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+  });
 
-    await user.click(screen.getByRole('button', { name: /Lihat Contoh Penilaian Jotform/i }));
+  it('restores the full two-tab Jotform Self-Assessment preview cleanly when employeeJotformSimulation flag is true', async () => {
+    const user = userEvent.setup();
+    renderSC05(true);
+
+    expect(screen.getByRole('tab', { name: /KL3 Email/i })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: /Jotform Self-Assessment/i })).toHaveAttribute(
+      'aria-selected',
+      'false',
+    );
+
+    await user.click(screen.getByRole('button', { name: /Preview Jotform Assessment/i }));
+
+    expect(screen.getByTestId('emp-tab')).toHaveTextContent('jotform');
     expect(
-      screen.getByText(
-        /Selepas anda menghantar penilaian kendiri melalui Jotform sebenar, penilaian tersebut akan dihantar kepada penyelia terdekat anda untuk dinilai\./i,
-      ),
+      await screen.findByText(/Level 3 Kirkpatrick Self Evaluation Form/i),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Every change matters, whether big or small\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Interactive Preview · Nothing is saved or sent/i),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Submit Simulation/i })).not.toBeInTheDocument();
+
+    const storageBefore = window.sessionStorage.getItem('mranti-kl3-experience-v3');
+
+    // Internal/External toggle works cleanly
+    expect(screen.getByRole('button', { name: /Internal Training/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.queryByText(/if not listed above/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /External Training/i }));
+    expect(screen.getByText(/if not listed above/i)).toBeInTheDocument();
+
+    // Direct Q1 sample + optional Yes/No samples on Q2 & Q3
+    expect(screen.getByText(/structured listening/i)).toBeInTheDocument();
+    const yesButtons = screen.getAllByRole('button', { name: /^Yes$/i });
+    const noButtons = screen.getAllByRole('button', { name: /^No$/i });
+    await user.click(yesButtons[0]!);
+    expect(screen.getByText(/concise bullet-point summaries/i)).toBeInTheDocument();
+    await user.click(noButtons[1]!);
+    expect(screen.getByText(/independent desk analysis/i)).toBeInTheDocument();
+
+    // Local preview choices were NEVER persisted to sessionStorage
+    expect(window.sessionStorage.getItem('mranti-kl3-experience-v3')).toBe(storageBefore);
+    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
   });
 });
-

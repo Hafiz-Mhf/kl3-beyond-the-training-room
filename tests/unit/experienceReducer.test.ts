@@ -10,8 +10,8 @@ import {
 } from '../../src/state/experienceStorage';
 import type { ExperienceState } from '../../src/state/experienceTypes';
 
-describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
-  it('progresses SC01 -> SC02 -> SC04 -> SC05 (defaults to email tab) and preserves Back navigation', () => {
+describe('experienceReducer (6 active scenes + email-only SC05 + single-page SC06)', () => {
+  it('progresses SC01 -> SC02 -> SC04 -> SC05 (defaults to email) and preserves Back navigation', () => {
     let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC02');
 
@@ -28,7 +28,7 @@ describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
     expect(state.sceneId).toBe('SC05');
     expect(state.employeeStep).toBe('email');
 
-    // Switch freely between email and jotform tabs
+    // Preserved tab action remains functional when employee simulation flag is enabled
     state = experienceReducer(state, { type: 'SET_EMPLOYEE_TAB', payload: 'jotform' });
     expect(state.employeeStep).toBe('jotform');
 
@@ -36,7 +36,7 @@ describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
     const backToSc04 = experienceReducer(state, { type: 'BACK' });
     expect(backToSc04.sceneId).toBe('SC04');
 
-    // Re-entering SC05 from SC04 always resets to default email tab
+    // Re-entering SC05 from SC04 always resets to default email view
     const reEnterSc05 = experienceReducer(backToSc04, { type: 'NEXT' });
     expect(reEnterSc05.sceneId).toBe('SC05');
     expect(reEnterSc05.employeeStep).toBe('email');
@@ -50,7 +50,7 @@ describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
     expect(experienceReducer(transitioning, { type: 'NEXT' }).sceneId).toBe('SC01');
   });
 
-  it('advances directly from SC05 to SC06 without requiring form completion and resets cleanly on Replay', () => {
+  it('advances directly SC05 -> SC06 -> SC07 (single-page SC06) and resets cleanly on Replay', () => {
     let state: ExperienceState = {
       ...initialExperienceState,
       sceneId: 'SC05',
@@ -64,27 +64,24 @@ describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
       },
     };
 
-    // Continue from SC05 email tab directly to SC06 (no mandatory tab switch or answers)
+    // Continue directly from SC05 to single-page SC06
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC06');
     expect(state.supervisorStep).toBe('notification');
 
-    // Back from SC06 notification returns cleanly to SC05 email tab
+    // Back from SC06 returns cleanly to SC05 email view
     const backToSc05 = experienceReducer(state, { type: 'BACK' });
     expect(backToSc05.sceneId).toBe('SC05');
     expect(backToSc05.employeeStep).toBe('email');
 
-    // Continue through SC06 -> SC07 -> Replay
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.supervisorStep).toBe('review');
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.supervisorStep).toBe('responsibilities');
+    // Single Continue on SC06 advances directly to SC07 (no multi-step supervisor simulation)
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC07');
 
+    // Back from SC07 returns directly to single-page SC06
     state = experienceReducer(state, { type: 'BACK' });
     expect(state.sceneId).toBe('SC06');
-    expect(state.supervisorStep).toBe('responsibilities');
+    expect(state.supervisorStep).toBe('notification');
 
     state = experienceReducer(state, { type: 'REPLAY' });
     expect(state.sceneId).toBe('SC01');
@@ -93,7 +90,7 @@ describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
     expect(state.audio.sfxEnabled).toBe(true);
   });
 
-  it('persists and restores valid two-tab SC05 state and migrates legacy 4-step values safely', () => {
+  it('persists and restores valid state and migrates legacy 4-step values safely', () => {
     const saved: ExperienceState = {
       ...initialExperienceState,
       locale: 'ms',

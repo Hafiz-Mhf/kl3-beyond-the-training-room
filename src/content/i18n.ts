@@ -85,6 +85,9 @@ export interface LocalizedCopy {
     leadText: string;
     accentText: string;
     subtitle: string;
+    emailOnlySubtitle: string;
+    emailOnlyTransitionHeading: string;
+    emailOnlyTransition: string;
     tablistAria: string;
     tabs: readonly { id: 'email' | 'jotform'; label: string }[];
     emailRefBadge: string;
@@ -132,25 +135,14 @@ export interface LocalizedCopy {
     leadText: string;
     accentText: string;
     subtitle: string;
-    stepsAria: string;
-    steps: readonly { id: 'notification' | 'review' | 'responsibilities'; label: string }[];
-    simBadge: string;
-    conceptualTag: string;
-    slaBadge: string;
-    viewTaskBtn: string;
-    goToInboxBtn: string;
-    goToInboxTitle: string;
-    emailHelper: string;
-    lockedHint: string;
-    trainingFieldLabel: string;
-    q1SummaryLabel: string;
-    q2SummaryLabel: string;
-    q3SummaryLabel: string;
-    respHeading: string;
-    responsibilities: readonly { title: string; detail: string }[];
-    conceptualNote: string;
-    ctaReview: string;
-    ctaResp: string;
+    refBadge: string;
+    enlargeBtn: string;
+    closeEnlargeAria: string;
+    dialogAria: string;
+    screenshotAlt: string;
+    accessibleSummaryLabel: string;
+    reminderTitle: string;
+    reminderBody: string;
   };
   sc07: {
     leadText: string;
@@ -319,6 +311,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       accentText: 'Self-Assessment',
       subtitle:
         'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Explore the sample email and Jotform assessment below to understand what to expect.',
+      emailOnlySubtitle:
+        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Below is a sample of the email you will receive.',
+      emailOnlyTransitionHeading: 'Next step after receiving your email',
+      emailOnlyTransition:
+        'Complete your self-assessment through the Jotform link provided in your actual KL3 email. Once submitted, your immediate supervisor will receive an email notification to complete the evaluation.',
       tablistAria: 'Employee Self-Assessment preview sections',
       tabs: [
         { id: 'email', label: 'KL3 Email' },
@@ -384,43 +381,18 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc06: {
       leadText: 'Supervisor',
       accentText: 'Evaluation',
-      subtitle: 'See how your supervisor receives and evaluates your submitted self-assessment.',
-      stepsAria: 'Supervisor evaluation simulation steps',
-      steps: [
-        { id: 'notification', label: '1. Email Notification' },
-        { id: 'review', label: '2. Review Submission' },
-        { id: 'responsibilities', label: '3. Supervisor Role' },
-      ],
-      simBadge: 'Supervisor Evaluation Simulation · Same Sample Answers',
-      conceptualTag: 'Preview only',
-      slaBadge: '3-day window',
-      viewTaskBtn: 'View Task',
-      goToInboxBtn: 'Go to Inbox',
-      goToInboxTitle: 'Local simulation only — tap View Task to preview the summary',
-      emailHelper:
-        'Tap View Task above to preview the submitted sample reflection carried over from your employee walkthrough.',
-      lockedHint: 'Click "View Task" above to continue',
-      trainingFieldLabel: 'Training',
-      q1SummaryLabel: 'Q1 · What They Learned',
-      q2SummaryLabel: 'Q2 · Applied at Work:',
-      q3SummaryLabel: 'Q3 · Helped Job Performance:',
-      respHeading: 'Supervisor Evaluation Responsibilities',
-      responsibilities: [
-        {
-          title: '1. Confirm Workplace Application',
-          detail:
-            'Check whether the staff member had the chance to put their training skills into practice on the job.',
-        },
-        {
-          title: '2. Confirm Real Work Improvement',
-          detail:
-            'Validate noticeable improvements in quality, speed, or readiness — or note when opportunities are still coming up.',
-        },
-      ],
-      conceptualNote:
-        'The actual manager evaluation fields live inside the official Jotform task link and are kept conceptual here.',
-      ctaReview: 'Review Responsibilities',
-      ctaResp: 'Continue',
+      subtitle:
+        'Once the employee submits their self-assessment, the immediate supervisor will receive an email notification from Jotform to complete the evaluation.',
+      refBadge: 'Sample Email Notification · For Reference Only',
+      enlargeBtn: 'View full size',
+      closeEnlargeAria: 'Close full-size email notification preview',
+      dialogAria: 'Full-size supervisor email notification preview',
+      screenshotAlt:
+        "Anonymised Jotform email notification sent to the immediate supervisor with subject 'A task is assigned to you.', instructing: Manager's Evaluation is assigned to you. Please complete this task within 3 days from receipt date, with View Task and Go to Inbox buttons above the Level 3 Kirkpatrick Self Evaluation Form summary.",
+      accessibleSummaryLabel: 'Notification summary',
+      reminderTitle: 'Within 3 days',
+      reminderBody:
+        "The immediate supervisor should review the employee's self-assessment and complete the evaluation within three days of receiving the notification.",
     },
     sc07: {
       leadText: 'Make Learning',
@@ -594,6 +566,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       accentText: 'Staf',
       subtitle:
         'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Terokai contoh e-mel dan penilaian Jotform di bawah untuk memahami proses penilaian tersebut.',
+      emailOnlySubtitle:
+        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Berikut merupakan contoh e-mel yang akan anda terima.',
+      emailOnlyTransitionHeading: 'Langkah seterusnya selepas menerima e-mel',
+      emailOnlyTransition:
+        'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, penyelia terdekat anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
       tablistAria: 'Bahagian pratonton Penilaian Kendiri Staf',
       tabs: [
         { id: 'email', label: 'E-mel KL3' },
@@ -659,43 +636,18 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc06: {
       leadText: 'Penilaian',
       accentText: 'oleh Penyelia',
-      subtitle: 'Lihat bagaimana penyelia anda menerima dan menilai penilaian kendiri yang dihantar.',
-      stepsAria: 'Langkah simulasi penilaian oleh penyelia',
-      steps: [
-        { id: 'notification', label: '1. Notifikasi E-mel' },
-        { id: 'review', label: '2. Semak Jawapan' },
-        { id: 'responsibilities', label: '3. Peranan Penyelia' },
-      ],
-      simBadge: 'Simulasi Penilaian Penyelia · Jawapan Contoh Sama',
-      conceptualTag: 'Pratonton konsep sahaja',
-      slaBadge: 'Tempoh 3 hari',
-      viewTaskBtn: 'View Task',
-      goToInboxBtn: 'Go to Inbox',
-      goToInboxTitle: 'Simulasi setempat sahaja — klik View Task untuk lihat ringkasan jawapan',
-      emailHelper:
-        'Klik View Task di atas untuk lihat ringkasan jawapan contoh yang dibawa dari simulasi staf sebelum ini.',
-      lockedHint: 'Klik "View Task" di atas untuk teruskan',
-      trainingFieldLabel: 'Latihan',
-      q1SummaryLabel: 'S1 · Ilmu Yang Dipelajari',
-      q2SummaryLabel: 'S2 · Diamalkan di Tempat Kerja:',
-      q3SummaryLabel: 'S3 · Bantu Prestasi Kerja:',
-      respHeading: 'Tanggungjawab Penilaian oleh Penyelia',
-      responsibilities: [
-        {
-          title: '1. Sahkan Aplikasi di Tempat Kerja',
-          detail:
-            'Semak sama ada staf berpeluang mempraktikkan ilmu dan kemahiran latihan dalam tugasan sebenar.',
-        },
-        {
-          title: '2. Sahkan Peningkatan Prestasi Kerja',
-          detail:
-            'Sahkan peningkatan kualiti, kelancaran, atau kesiapsiagaan kerja — atau ambil maklum jika peluang aplikasi masih mendatang.',
-        },
-      ],
-      conceptualNote:
-        'Medan penilaian penyelia yang sebenar berada dalam pautan tugasan Jotform rasmi dan dipaparkan secara konsep di sini.',
-      ctaReview: 'Lihat Peranan Penyelia',
-      ctaResp: 'Teruskan',
+      subtitle:
+        'Selepas pekerja menghantar penilaian kendiri, penyelia terdekat akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
+      refBadge: 'Contoh E-mel Pemberitahuan · Untuk Rujukan Sahaja',
+      enlargeBtn: 'Lihat saiz penuh',
+      closeEnlargeAria: 'Tutup paparan penuh e-mel pemberitahuan',
+      dialogAria: 'Paparan penuh e-mel pemberitahuan penyelia',
+      screenshotAlt:
+        "Tangkapan skrin tanpa nama bagi e-mel pemberitahuan Jotform kepada penyelia terdekat bertajuk 'A task is assigned to you.', dengan arahan: Manager's Evaluation is assigned to you. Please complete this task within 3 days from receipt date, bersama butang statik View Task dan Go to Inbox di atas ringkasan Level 3 Kirkpatrick Self Evaluation Form.",
+      accessibleSummaryLabel: 'Ringkasan e-mel pemberitahuan',
+      reminderTitle: 'Dalam tempoh 3 hari',
+      reminderBody:
+        'Penyelia terdekat perlu menyemak penilaian kendiri pekerja dan melengkapkan penilaian dalam tempoh tiga hari selepas menerima e-mel pemberitahuan.',
     },
     sc07: {
       leadText: 'Jadikan Ilmu',

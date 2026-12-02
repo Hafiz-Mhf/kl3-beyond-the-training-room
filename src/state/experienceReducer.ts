@@ -1,17 +1,7 @@
 import { ACTIVE_SCENE_IDS } from '../content/scenes';
-import type {
-  ExperienceAction,
-  ExperienceState,
-  SceneId,
-  SupervisorSimStep,
-} from './experienceTypes';
+import type { ExperienceAction, ExperienceState, SceneId } from './experienceTypes';
 
 const SCENE_ORDER: readonly SceneId[] = ACTIVE_SCENE_IDS;
-const SUPERVISOR_ORDER: readonly SupervisorSimStep[] = [
-  'notification',
-  'review',
-  'responsibilities',
-];
 
 export const initialExperienceState: ExperienceState = {
   locale: 'en',
@@ -106,11 +96,6 @@ export function experienceReducer(
       }
 
       if (state.sceneId === 'SC06') {
-        const idx = SUPERVISOR_ORDER.indexOf(state.supervisorStep);
-        const nextSub = SUPERVISOR_ORDER[idx + 1];
-        if (nextSub) {
-          return { ...state, supervisorStep: nextSub, navigationCount: state.navigationCount + 1 };
-        }
         return { ...state, sceneId: 'SC07', navigationCount: state.navigationCount + 1 };
       }
 
@@ -128,11 +113,6 @@ export function experienceReducer(
       }
 
       if (state.sceneId === 'SC06') {
-        const idx = SUPERVISOR_ORDER.indexOf(state.supervisorStep);
-        const prevSub = SUPERVISOR_ORDER[idx - 1];
-        if (prevSub) {
-          return { ...state, supervisorStep: prevSub, navigationCount: state.navigationCount + 1 };
-        }
         return {
           ...state,
           sceneId: 'SC05',
@@ -145,7 +125,7 @@ export function experienceReducer(
         return {
           ...state,
           sceneId: 'SC06',
-          supervisorStep: 'responsibilities',
+          supervisorStep: 'notification',
           navigationCount: state.navigationCount + 1,
         };
       }
