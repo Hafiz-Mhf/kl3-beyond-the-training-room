@@ -106,7 +106,16 @@ export interface LocalizedCopy {
     q1Placeholder: string;
     q2Placeholder: string;
     q3Placeholder: string;
-    readOnlyOptionsNote: string;
+    selectPromptNote: string;
+    showSampleBtn: string;
+    hideSampleBtn: string;
+    illustrativeBadge: string;
+    illustrativeBadgeChoice: (val: 'yes' | 'no') => string;
+    commSamples: {
+      q1: string;
+      q2: { yes: string; no: string };
+      q3: { yes: string; no: string };
+    };
     yesBtn: string;
     noBtn: string;
     handoffHeading: string;
@@ -321,8 +330,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       emailLanguageNote: 'Historical sample dates · Original English email format',
       previewJotformCta: 'Preview Jotform Assessment',
       previewJotformHint: 'Opens the read-only Jotform preview right here — no live form or sign-in required.',
-      jotformRefBadge: 'Read-Only Form Preview · Sample Reference',
-      jotformReadOnlyNote: 'No input or submission required',
+      jotformRefBadge: 'Interactive Preview · Nothing is saved or sent',
+      jotformReadOnlyNote: 'Optional to explore',
       secEmployee: '1. Employee Information',
       secTraining: '2. Training Information',
       secObjectives: '3. Learning Objectives',
@@ -337,12 +346,28 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       applicationBannerBody:
         'Share the changes you have applied in your behaviour or work practices as a result of the training. Even small improvements count.',
       q1Placeholder:
-        'Example prompt: Briefly list the main knowledge, skills, or competencies you gained from the training.',
+        'Briefly list the main knowledge, skills, or competencies you gained from the training.',
       q2Placeholder:
-        'Example prompt: Describe how you applied the learning at work, or explain if an opportunity has not come up yet.',
+        'Select Yes or No above to explore an illustrative sample response for this question.',
       q3Placeholder:
-        'Example prompt: Note any improvement in work quality, workflow, or readiness, or state if not observed yet.',
-      readOnlyOptionsNote: 'Read-only preview — select Yes or No in the actual Jotform',
+        'Select Yes or No above to explore an illustrative sample response for this question.',
+      selectPromptNote: 'Optional: tap Yes or No to preview how this question works',
+      showSampleBtn: 'Show sample response',
+      hideSampleBtn: 'Hide sample response',
+      illustrativeBadge: 'Illustrative example · Communication Training',
+      illustrativeBadgeChoice: (val) =>
+        `Illustrative example (${val === 'yes' ? 'Yes' : 'No'}) · Communication Training`,
+      commSamples: {
+        q1: 'I learned structured listening, concise message framing, and practical ways to align updates clearly across teams.',
+        q2: {
+          yes: 'I started using concise bullet-point summaries during weekly team updates so action items and owners are clear right away.',
+          no: 'I have not led a cross-team briefing since the course yet, so I plan to apply the structured framing during our next project review.',
+        },
+        q3: {
+          yes: 'Team follow-ups require fewer clarification emails and meeting handoffs run more smoothly.',
+          no: 'I have not observed a measurable change in my daily tasks yet, as my recent work has been mostly independent desk analysis.',
+        },
+      },
       yesBtn: 'Yes',
       noBtn: 'No',
       handoffHeading: 'What happens after you submit?',
@@ -586,8 +611,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       emailLanguageNote: 'Tarikh contoh · E-mel rasmi dihantar dalam Bahasa Inggeris',
       previewJotformCta: 'Lihat Contoh Penilaian Jotform',
       previewJotformHint: 'Membuka pratonton borang Jotform baca sahaja di sini — tiada pautan rasmi atau log masuk diperlukan.',
-      jotformRefBadge: 'Pratonton Borang Baca Sahaja · Rujukan Contoh',
-      jotformReadOnlyNote: 'Tiada input atau penghantaran diperlukan',
+      jotformRefBadge: 'Pratonton Interaktif · Tiada data disimpan atau dihantar',
+      jotformReadOnlyNote: 'Pilihan untuk diterokai',
       secEmployee: '1. Maklumat Staf',
       secTraining: '2. Maklumat Latihan',
       secObjectives: '3. Objektif Pembelajaran',
@@ -602,12 +627,28 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       applicationBannerBody:
         'Kongsikan perubahan yang telah anda laksanakan dalam tingkah laku atau amalan kerja hasil daripada latihan yang diikuti. Penambahbaikan kecil juga diambil kira.',
       q1Placeholder:
-        'Panduan contoh: Nyatakan secara ringkas ilmu, kemahiran, atau kompetensi utama yang diperoleh daripada latihan.',
+        'Nyatakan secara ringkas ilmu, kemahiran, atau kompetensi utama yang diperoleh daripada latihan.',
       q2Placeholder:
-        'Panduan contoh: Kongsikan cara anda mengaplikasikan pembelajaran di tempat kerja, atau nyatakan jika belum berpeluang.',
+        'Pilih Yes atau No di atas untuk melihat contoh jawapan ilustrasi bagi soalan ini.',
       q3Placeholder:
-        'Panduan contoh: Catatkan sebarang peningkatan kualiti, aliran kerja, atau kesiapsiagaan, atau nyatakan jika belum kelihatan.',
-      readOnlyOptionsNote: 'Pratonton baca sahaja — pilih Yes atau No dalam Jotform sebenar',
+        'Pilih Yes atau No di atas untuk melihat contoh jawapan ilustrasi bagi soalan ini.',
+      selectPromptNote: 'Pilihan: klik Yes atau No untuk lihat cara soalan ini berfungsi',
+      showSampleBtn: 'Lihat contoh jawapan',
+      hideSampleBtn: 'Sembunyikan contoh jawapan',
+      illustrativeBadge: 'Contoh ilustrasi · Communication Training',
+      illustrativeBadgeChoice: (val) =>
+        `Contoh ilustrasi (${val === 'yes' ? 'Yes / Ya' : 'No / Tidak'}) · Communication Training`,
+      commSamples: {
+        q1: 'Saya mempelajari teknik mendengar secara berstruktur, penyampaian mesej yang ringkas, serta cara menyelaras maklumat dengan lebih jelas bersama pasukan.',
+        q2: {
+          yes: 'Saya mula menggunakan ringkasan perkara utama semasa mesyuarat mingguan supaya tindakan susulan dan tanggungjawab setiap ahli lebih jelas.',
+          no: 'Saya belum berpeluang mengendalikan taklimat rentas pasukan sejak kursus tamat, dan merancang untuk mempraktikkannya pada semakan projek akan datang.',
+        },
+        q3: {
+          yes: 'Susulan tugasan pasukan memerlukan kurang e-mel penjelasan dan penyerahan kerja selepas mesyuarat berjalan lebih lancar.',
+          no: 'Belum terdapat perubahan ketara pada tugasan harian buat masa ini kerana kerja terkini lebih tertumpu kepada analisis individu.',
+        },
+      },
       yesBtn: 'Yes',
       noBtn: 'No',
       handoffHeading: 'Apa berlaku selepas penghantaran?',

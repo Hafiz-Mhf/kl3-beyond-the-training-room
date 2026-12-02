@@ -97,8 +97,20 @@ test.describe('Deep Browser Automation QA Audit', () => {
       'true',
     );
     await expect(page.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeVisible();
+    await expect(page.getByText(/Interactive Preview · Nothing is saved or sent/i)).toBeVisible();
     await expect(page.getByText(/if not listed above/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /Submit Simulation/i })).toHaveCount(0);
+
+    // Explore optional Yes/No + Show sample response on Jotform preview (non-compulsory, zero save)
+    const qYes = page.getByRole('button', { name: /^Yes$/i });
+    const qNo = page.getByRole('button', { name: /^No$/i });
+    await qYes.nth(0).click();
+    await qNo.nth(1).click();
+    await expect(qYes.nth(0)).toHaveAttribute('aria-pressed', 'true');
+    await expect(qNo.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    const sampleToggles = page.getByRole('button', { name: /Show sample response/i });
+    await sampleToggles.nth(1).click();
+    await expect(page.getByText(/concise bullet-point summaries/i)).toBeVisible();
 
     // Switch back to Email tab freely and continue straight to SC06 without completing any inputs
     await page.getByRole('tab', { name: /KL3 Email/i }).click();

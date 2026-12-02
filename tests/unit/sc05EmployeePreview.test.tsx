@@ -103,6 +103,69 @@ describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
 
     // No mandatory inputs or form submit buttons
     expect(screen.queryByRole('button', { name: /Submit Simulation/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/Interactive Preview · Nothing is saved or sent/i),
+    ).toBeInTheDocument();
+  });
+
+  it('supports optional independent Q1/Q2/Q3 sample exploration without saving to sessionStorage or gating Continue', async () => {
+    const user = userEvent.setup();
+    renderSC05();
+
+    await user.click(screen.getByRole('button', { name: /Preview Jotform Assessment/i }));
+
+    // Samples are hidden by default (never pre-filled automatically)
+    expect(screen.queryByText(/structured listening/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/concise bullet-point summaries/i)).not.toBeInTheDocument();
+
+    const storageBefore = window.sessionStorage.getItem('mranti-kl3-experience-v3');
+
+    // Q1 optional sample toggle
+    await user.click(screen.getByRole('button', { name: /Show sample response/i }));
+    expect(screen.getByText(/Illustrative example · Communication Training/i)).toBeInTheDocument();
+    expect(screen.getByText(/structured listening/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Hide sample response/i }));
+    expect(screen.queryByText(/structured listening/i)).not.toBeInTheDocument();
+
+    // Q2 & Q3 independent Yes/No selection + optional sample reveal
+    const yesButtons = screen.getAllByRole('button', { name: /^Yes$/i });
+    const noButtons = screen.getAllByRole('button', { name: /^No$/i });
+
+    // Select Yes on Q2 and No on Q3 independently
+    await user.click(yesButtons[0]!);
+    expect(yesButtons[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(yesButtons[1]).toHaveAttribute('aria-pressed', 'false');
+    expect(noButtons[1]).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(noButtons[1]!);
+    expect(noButtons[1]).toHaveAttribute('aria-pressed', 'true');
+    expect(yesButtons[0]).toHaveAttribute('aria-pressed', 'true');
+
+    // Reveal both Q2 (Yes) and Q3 (No) illustrative examples independently
+    const showBtns = screen.getAllByRole('button', { name: /Show sample response/i });
+    expect(showBtns).toHaveLength(3); // Q1 + Q2 + Q3
+    await user.click(showBtns[1]!);
+    expect(screen.getByText(/concise bullet-point summaries/i)).toBeInTheDocument();
+
+    const remainingShowBtns = screen.getAllByRole('button', { name: /Show sample response/i });
+    await user.click(remainingShowBtns[1]!);
+    expect(screen.getByText(/independent desk analysis/i)).toBeInTheDocument();
+
+    // Switching Q2 from Yes -> No updates its illustrative example in place
+    await user.click(noButtons[0]!);
+    expect(noButtons[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/cross-team briefing/i)).toBeInTheDocument();
+
+    // Clicking active No on Q2 clears selection cleanly
+    await user.click(noButtons[0]!);
+    expect(noButtons[0]).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByText(/cross-team briefing/i)).not.toBeInTheDocument();
+
+    // Local preview choices were NEVER persisted to sessionStorage
+    expect(window.sessionStorage.getItem('mranti-kl3-experience-v3')).toBe(storageBefore);
+
+    // Continue stays unlocked at all times
+    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
   });
 
   it('allows continuing directly to SC06 from KL3 Email without opening Tab 2 or filling inputs', async () => {
