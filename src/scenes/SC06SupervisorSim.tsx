@@ -13,6 +13,7 @@ export function SC06SupervisorSim() {
   const { state, dispatch } = useExperience();
   const [enlarged, setEnlarged] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRegionRef = useRef<HTMLDivElement>(null);
 
@@ -21,13 +22,14 @@ export function SC06SupervisorSim() {
 
   const openModal = () => {
     playSfx('click', state.audio.sfxEnabled);
+    openerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : triggerRef.current;
     setEnlarged(true);
   };
 
   const closeModal = () => {
     playSfx('click', state.audio.sfxEnabled);
     setEnlarged(false);
-    triggerRef.current?.focus();
   };
 
   useEffect(() => {
@@ -36,6 +38,7 @@ export function SC06SupervisorSim() {
     const prevOverflow = document.body.style.overflow;
     const rootEl = document.getElementById('root') as (HTMLElement & { inert?: boolean }) | null;
     const prevInert = rootEl?.inert ?? false;
+    const fallbackTrigger = triggerRef.current;
 
     document.body.style.overflow = 'hidden';
     if (rootEl) rootEl.inert = true;
@@ -46,7 +49,6 @@ export function SC06SupervisorSim() {
       if (event.key === 'Escape') {
         event.preventDefault();
         setEnlarged(false);
-        triggerRef.current?.focus();
         return;
       }
 
@@ -76,6 +78,8 @@ export function SC06SupervisorSim() {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
       if (rootEl) rootEl.inert = prevInert;
+      const returnTarget = openerRef.current ?? fallbackTrigger;
+      returnTarget?.focus();
     };
   }, [enlarged]);
 

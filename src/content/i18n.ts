@@ -28,6 +28,10 @@ export interface LocalizedCopy {
     musicCloseAria: string;
     musicUnavailableAria: string;
     musicUnavailableTitle: string;
+    audioControlsAria: string;
+    languageSwitcherAria: string;
+    taglineAria: string;
+    musicOffLabel: string;
   };
   scenesMeta: Record<SceneId, { title: string; shortLabel: string; actLabel: string }>;
   sc01: {
@@ -191,6 +195,10 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicCloseAria: 'Close music player',
       musicUnavailableAria: 'Background music track not added yet',
       musicUnavailableTitle: 'Music slot ready — add an approved track later',
+      audioControlsAria: 'Audio controls',
+      languageSwitcherAria: 'Language switcher',
+      taglineAria: 'MRANTI corporate tagline',
+      musicOffLabel: 'Off',
     },
     scenesMeta: {
       SC01: { title: 'Beyond the Training Room', shortLabel: 'Start', actLabel: 'Discover' },
@@ -223,7 +231,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       accentText: 'Journey',
       subtitle:
         'Kirkpatrick Level 3 (KL3) checks how you apply training on the job — start right after your course across the 3-month window before your KL3 email arrives.',
-      tapCue: 'Tap to view',
+      tapCue: 'View',
       activeCue: 'Viewing',
       stages: [
         {
@@ -464,6 +472,10 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       musicCloseAria: 'Tutup pemain muzik',
       musicUnavailableAria: 'Muzik latar belum dimuat naik',
       musicUnavailableTitle: 'Slot muzik sedia — muat naik trek rasmi kemudian',
+      audioControlsAria: 'Kawalan audio',
+      languageSwitcherAria: 'Penukar bahasa',
+      taglineAria: 'Slogan korporat MRANTI',
+      musicOffLabel: 'Dimatikan',
     },
     scenesMeta: {
       SC01: { title: 'Dari Teori ke Praktik', shortLabel: 'Mula', actLabel: 'Kenali' },
@@ -496,7 +508,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       accentText: 'Pembelajaran',
       subtitle:
         'Kirkpatrick Tahap 3 (KL3) melihat bagaimana anda amalkan ilmu latihan di tempat kerja — mula serta-merta sepanjang tempoh 3 bulan sebelum e-mel KL3 anda tiba.',
-      tapCue: 'Klik untuk lihat',
+      tapCue: 'Lihat',
       activeCue: 'Dipilih',
       stages: [
         {

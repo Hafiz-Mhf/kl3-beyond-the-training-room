@@ -141,7 +141,7 @@ export function MusicIsland() {
         aria-expanded={expanded}
         aria-controls="music-island-panel"
         aria-label={`${copy.musicIslandAria}: ${activeTrack.title}`}
-        title={`${copy.musicLabel}: ${activeTrack.title} (${isAudioOn ? `${volumePct}%` : 'Off'})`}
+        title={`${copy.musicLabel}: ${activeTrack.title} (${isAudioOn ? `${volumePct}%` : copy.musicOffLabel})`}
         className={`group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 min-[375px]:gap-1.5 rounded-full border px-2 min-[375px]:px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.97] ${
           isAudioOn
             ? 'border-[#007D87] bg-[#E8F7F9] text-[#005B63] shadow-[0_4px_12px_-6px_rgba(0,125,135,0.35)] hover:bg-[#DCF3F6]'

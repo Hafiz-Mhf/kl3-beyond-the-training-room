@@ -69,8 +69,8 @@ export function SC04Action() {
   };
 
   const handleSelectMobileArea = (id: ApplicationAreaId) => {
-    playSfx('select', state.audio.sfxEnabled);
     if (expandedAreaId === id) return;
+    playSfx('select', state.audio.sfxEnabled);
     setExpandedAreaId(id);
     dispatch({ type: 'SELECT_AREA', payload: id });
 
@@ -146,8 +146,8 @@ export function SC04Action() {
                     </span>
                   </div>
                   <div className="mt-4 space-y-1">
-                    <h2 className="text-base font-bold text-[#092354]">{area.title}</h2>
-                    <p className="text-xs leading-snug text-[#52667E]">{area.tagline}</p>
+                    <span className="block text-base font-bold text-[#092354]">{area.title}</span>
+                    <span className="block text-xs leading-snug text-[#52667E]">{area.tagline}</span>
                   </div>
                 </button>
               );
@@ -210,42 +210,43 @@ export function SC04Action() {
                     : 'border-[#D3E3ED] bg-white hover:border-[#007D87]/55 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]'
                 }`}
               >
-                <button
-                  type="button"
-                  aria-expanded={isExpanded}
-                  aria-controls={panelId}
-                  onClick={() => handleSelectMobileArea(area.id)}
-                  className="flex w-full min-h-[54px] items-center gap-3 px-3.5 py-2.5 text-left"
-                >
-                  <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition ${AREA_CHIP_STYLES[area.id]}`}
+                <h2 className="m-0">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() => handleSelectMobileArea(area.id)}
+                    className="flex w-full min-h-[54px] items-center gap-3 px-3.5 py-2.5 text-left"
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                    <span
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition ${AREA_CHIP_STYLES[area.id]}`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
 
-                  <div className="min-w-0 flex-1">
-                    <h2 className="text-[15px] font-bold text-[#092354] leading-snug">
-                      {area.title}
-                    </h2>
-                    {!isExpanded && (
-                      <p className="text-xs leading-snug text-[#52667E] line-clamp-1">
-                        {area.tagline}
-                      </p>
-                    )}
-                  </div>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-bold text-[#092354] leading-snug">
+                        {area.title}
+                      </span>
+                      {!isExpanded && (
+                        <span className="block text-xs font-normal leading-snug text-[#52667E] line-clamp-1">
+                          {area.tagline}
+                        </span>
+                      )}
+                    </span>
 
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`h-4 w-4 shrink-0 text-[#52667E] transition-transform duration-200 ${
-                      isExpanded ? 'rotate-180 text-[#007D87]' : ''
-                    }`}
-                  />
-                </button>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 shrink-0 text-[#52667E] transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180 text-[#007D87]' : ''
+                      }`}
+                    />
+                  </button>
+                </h2>
 
                 {isExpanded && (
                   <div
                     id={panelId}
-                    aria-live="polite"
                     className="rounded-b-2xl border-t border-[#007D87]/20 bg-white px-3.5 pb-3 pt-2.5"
                   >
                     <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#00737D]">

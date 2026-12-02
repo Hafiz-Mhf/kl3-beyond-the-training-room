@@ -40,6 +40,7 @@ export function SC02Journey() {
         duration: 0.5,
         stagger: 0.09,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     },
     { scope: containerRef },
@@ -81,6 +82,7 @@ export function SC02Journey() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => {
+                      if (isSelected) return;
                       playSfx('select', state.audio.sfxEnabled);
                       setSelectedStageId(stage.id);
                     }}
@@ -105,8 +107,8 @@ export function SC02Journey() {
                       </span>
                     </div>
                     <div className="mt-4 space-y-1">
-                      <h2 className="text-lg font-bold text-[#092354]">{stage.title}</h2>
-                      <p className="text-sm leading-snug text-[#52667E]">{stage.summary}</p>
+                      <span className="block text-lg font-bold text-[#092354]">{stage.title}</span>
+                      <span className="block text-sm leading-snug text-[#52667E]">{stage.summary}</span>
                     </div>
                     <div
                       aria-hidden="true"
@@ -162,46 +164,50 @@ export function SC02Journey() {
                     : 'border-[#D3E3ED] bg-white hover:border-[#007D87]/55 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]'
                 }`}
               >
-                <button
-                  type="button"
-                  aria-expanded={isSelected}
-                  aria-controls={panelId}
-                  onClick={() => {
-                    playSfx('select', state.audio.sfxEnabled);
-                    setSelectedStageId(stage.id);
-                  }}
-                  className="flex w-full min-h-[64px] items-center gap-3.5 p-4 text-left"
-                >
-                  <span
-                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
-                      isSelected
-                        ? 'border-[#007D87] bg-[#007D87] text-white'
-                        : 'border-[#B9DCEB] bg-[#E8F4FA] text-[#007D87]'
-                    }`}
+                <h2 className="m-0">
+                  <button
+                    type="button"
+                    aria-expanded={isSelected}
+                    aria-controls={panelId}
+                    onClick={() => {
+                      if (isSelected) return;
+                      playSfx('select', state.audio.sfxEnabled);
+                      setSelectedStageId(stage.id);
+                    }}
+                    className="flex w-full min-h-[64px] items-center gap-3.5 p-4 text-left"
                   >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <span className="tabular-nums-ui text-xs font-semibold text-[#00737D]">
-                        0{idx + 1}
+                    <span
+                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
+                        isSelected
+                          ? 'border-[#007D87] bg-[#007D87] text-white'
+                          : 'border-[#B9DCEB] bg-[#E8F4FA] text-[#007D87]'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1 space-y-0.5">
+                      <span className="flex items-center gap-2">
+                        <span className="tabular-nums-ui text-xs font-semibold text-[#00737D]">
+                          0{idx + 1}
+                        </span>
+                        <span className="text-base font-bold text-[#092354]">{stage.title}</span>
                       </span>
-                      <h2 className="text-base font-bold text-[#092354]">{stage.title}</h2>
-                    </div>
-                    <p className="text-xs leading-snug text-[#52667E]">{stage.summary}</p>
-                  </div>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`h-5 w-5 shrink-0 text-[#52667E] transition-transform duration-200 ${
-                      isSelected ? 'rotate-180 text-[#007D87]' : ''
-                    }`}
-                  />
-                </button>
+                      <span className="block text-xs font-normal leading-snug text-[#52667E]">
+                        {stage.summary}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-5 w-5 shrink-0 text-[#52667E] transition-transform duration-200 ${
+                        isSelected ? 'rotate-180 text-[#007D87]' : ''
+                      }`}
+                    />
+                  </button>
+                </h2>
 
                 {isSelected && (
                   <div
                     id={panelId}
-                    aria-live="polite"
                     className="border-t border-[#007D87]/20 bg-white/85 px-4 pb-4 pt-3 text-sm leading-relaxed text-[#092354] rounded-b-2xl"
                   >
                     <strong className="text-[#00737D]">{stage.title}:</strong>{' '}

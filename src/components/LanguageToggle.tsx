@@ -1,9 +1,11 @@
 import { useExperience } from '../state/ExperienceContext';
 import { playSfx } from '../audio/audioEngine';
+import { getCopy } from '../content/i18n';
 import type { Locale } from '../state/experienceTypes';
 
 export function LanguageToggle() {
   const { state, dispatch } = useExperience();
+  const copy = getCopy(state.locale).shell;
 
   const selectLocale = (next: Locale) => {
     if (state.locale === next) return;
@@ -14,7 +16,7 @@ export function LanguageToggle() {
   return (
     <div
       role="group"
-      aria-label="Language switcher"
+      aria-label={copy.languageSwitcherAria}
       className="inline-flex items-center rounded-full bg-[#E8F4FA] p-0.5"
     >
       <button

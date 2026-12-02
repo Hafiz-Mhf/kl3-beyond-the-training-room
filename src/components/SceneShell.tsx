@@ -144,7 +144,7 @@ export function SceneShell({ children }: SceneShellProps) {
 
       <footer className="relative z-10 border-t border-[#D3E3ED] bg-white/85 backdrop-blur-sm px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <ul
-          aria-label="MRANTI corporate tagline"
+          aria-label={copy.taglineAria}
           className="mx-auto flex max-w-5xl flex-nowrap items-center justify-center gap-x-2 sm:gap-x-3.5 font-[var(--font-display)] text-[9.5px] sm:text-xs font-bold tracking-[0.05em] sm:tracking-[0.16em] text-[#092354]"
         >
           <li className="whitespace-nowrap">WIN TOGETHER</li>

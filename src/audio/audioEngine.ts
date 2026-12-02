@@ -272,6 +272,12 @@ export function syncBackgroundMusic(
   desiredTrackIndex = nextIndex;
   desiredMusicVolume = clampVolume(volume);
 
+  // Do not instantiate or preload MP3 audio until the user explicitly opts in
+  if (!enabled && !bgAudio) {
+    removeUnlockListeners();
+    return;
+  }
+
   const audio = getOrCreateBgAudio();
   if (!audio) return;
 

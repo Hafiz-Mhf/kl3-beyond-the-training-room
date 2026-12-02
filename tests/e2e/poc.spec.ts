@@ -21,7 +21,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
 
     const assertAxeClean = async () => {
       const axe = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
       expect(
         axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? '')),
@@ -98,16 +98,18 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
       fullPage: true,
     });
     await assertAxeClean();
-    // Optional accessible enlargement modal opens via screenshot click, passes axe-core while open, and closes via Escape
-    await page
-      .getByRole('button', { name: /View supervisor email notification in full size/i })
-      .click();
+    // Optional accessible enlargement modal opens via screenshot click, passes axe-core while open, and restores focus on Escape
+    const screenshotZoomBtn = page.getByRole('button', {
+      name: /View supervisor email notification in full size/i,
+    });
+    await screenshotZoomBtn.click();
     await expect(
       page.getByRole('dialog', { name: /Full-size supervisor email notification preview/i }),
     ).toBeVisible();
     await assertAxeClean();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(screenshotZoomBtn).toBeFocused();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
     // SC07 Closing + Keyboard Replay

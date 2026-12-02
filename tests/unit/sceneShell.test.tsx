@@ -46,7 +46,7 @@ describe('SceneShell', () => {
     expect(trainTrackEl.style.right).toBe('8.3333%');
 
     // Clickable Metro Rail station jumps directly to SC06 (Step 5)
-    await user.click(within(nav).getByRole('button', { name: /5\. Supervisor Evaluation/i }));
+    await user.click(within(nav).getByRole('button', { name: /5 Supervisor Evaluation/i }));
     expect(screen.getByTestId('current-scene')).toHaveTextContent('SC06');
     expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '5');
 

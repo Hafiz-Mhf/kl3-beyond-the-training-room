@@ -16,7 +16,7 @@ export function AudioControls() {
   };
 
   return (
-    <div className="flex items-center gap-1" aria-label="Audio controls">
+    <div role="group" className="flex items-center gap-1" aria-label={copy.audioControlsAria}>
       <button
         type="button"
         onClick={toggleSfx}

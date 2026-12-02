@@ -30,8 +30,8 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
         <span className="tabular-nums-ui font-bold text-[#00737D] shrink-0">
           {copy.shell.stepOf(currentScene?.stepNumber ?? 1, ACTIVE_SCENES.length)}
         </span>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#52667E] truncate">
-          {currentMeta?.actLabel}
+        <span className="text-[11px] font-bold text-[#52667E] truncate">
+          {currentMeta?.shortLabel}
         </span>
       </div>
 
@@ -46,7 +46,7 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
         <div
           aria-hidden="true"
           style={{ left: railInset, right: railInset }}
-          className="pointer-events-none absolute top-[11px] sm:top-[13px] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
+          className="pointer-events-none absolute top-[21px] sm:top-[15px] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
         >
           <div
             ref={railFillRef}
@@ -72,12 +72,10 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
                 <button
                   type="button"
                   aria-current={isCurrent ? 'step' : undefined}
-                  aria-label={`${scene.stepNumber}. ${meta.shortLabel}`}
                   onClick={() => onSelectScene?.(scene.id)}
-                  className="group flex min-h-[28px] sm:min-h-[44px] w-full flex-col items-center justify-start gap-1 rounded-xl pt-1 pb-0.5 transition focus-visible:outline-2 focus-visible:outline-[#007D87]"
+                  className="group flex min-h-[44px] w-full flex-col items-center justify-center sm:justify-start gap-1 rounded-xl sm:pt-1 pb-0.5 transition focus-visible:outline-2 focus-visible:outline-[#007D87]"
                 >
                   <span
-                    aria-hidden="true"
                     className={`tabular-nums-ui inline-flex items-center justify-center rounded-full transition-all duration-200 ${
                       isCurrent
                         ? 'h-4 w-4 sm:h-6 sm:w-6 bg-white border-2 border-[#007D87] text-[#00737D] ring-[3px] ring-[#38D5E5]/35 shadow-[0_4px_12px_-3px_rgba(0,125,135,0.38)] text-[10px] font-extrabold'
@@ -87,23 +85,28 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
                     }`}
                   >
                     {isComplete ? (
-                      <Check
-                        className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 stroke-[2.75]"
-                        aria-hidden="true"
-                      />
+                      <>
+                        <Check
+                          className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 stroke-[2.75]"
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">{scene.stepNumber} </span>
+                      </>
                     ) : isCurrent ? (
                       <>
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#007D87] sm:hidden" />
-                        <span className="hidden sm:inline">{scene.stepNumber}</span>
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[#007D87] sm:hidden"
+                        />
+                        <span className="sr-only sm:not-sr-only">{scene.stepNumber} </span>
                       </>
                     ) : (
-                      <span className="hidden sm:inline">{scene.stepNumber}</span>
+                      <span className="sr-only sm:not-sr-only">{scene.stepNumber}</span>
                     )}
-                  </span>
-
+                  </span>{' '}
                   <span
                     title={meta.shortLabel}
-                    className={`hidden sm:block max-w-full text-center text-[10.5px] lg:text-[11px] leading-[1.12] text-balance transition-colors ${
+                    className={`sr-only sm:not-sr-only sm:block max-w-full text-center text-[10.5px] lg:text-[11px] leading-[1.12] text-balance transition-colors ${
                       isCurrent
                         ? 'font-bold text-[#00737D]'
                         : isComplete

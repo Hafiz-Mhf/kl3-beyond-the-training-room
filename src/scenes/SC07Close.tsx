@@ -34,6 +34,7 @@ export function SC07Close() {
         duration: 0.5,
         stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     },
     { scope: containerRef },
@@ -45,7 +46,7 @@ export function SC07Close() {
       aria-labelledby="sc07-heading"
       className="relative space-y-4 sm:space-y-5 text-center"
     >
-      <ParticleBurst trigger={1} count={30} originY={0.26} ringRadius={210} />
+      <ParticleBurst trigger={1} count={26} originY={0.15} ringRadius={220} />
 
       <div className="relative z-10 space-y-4 sm:space-y-5">
         <svg
