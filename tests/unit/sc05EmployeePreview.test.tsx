@@ -104,6 +104,9 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     expect(screen.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeInTheDocument();
     expect(screen.getByText(/Langkah seterusnya selepas menerima e-mel/i)).toBeInTheDocument();
     expect(screen.getByText(/pengurus terdekat anda akan menerima e-mel pemberitahuan/i)).toBeInTheDocument();
+    // Embedded English terms inside BM prose are italicized
+    const italicEn = screen.getAllByText(/^Talent Development$/i, { selector: 'em.italic[lang="en"]' });
+    expect(italicEn.length).toBeGreaterThanOrEqual(2);
     // Email content remains authentic English
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();

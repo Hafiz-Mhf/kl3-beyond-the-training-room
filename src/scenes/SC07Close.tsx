@@ -7,6 +7,7 @@ import { useExperience } from '../state/ExperienceContext';
 import { MUSIC_TRACKS, playSfx } from '../audio/audioEngine';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
+import { LocalizedText } from '../components/LocalizedText';
 import { ParticleBurst } from '../components/ParticleBurst';
 
 gsap.registerPlugin(useGSAP);
@@ -112,10 +113,22 @@ export function SC07Close() {
 
       <div className="surface-depth mx-auto max-w-2xl rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA] p-4 text-left space-y-1.5">
         <p className="text-sm font-semibold text-[#00646C]">{copy.nextStepHeading}</p>
-        <p className="text-sm leading-relaxed text-[#092354]">{copy.nextStepBody}</p>
+        <p className="text-sm leading-relaxed text-[#092354]">
+          <LocalizedText text={copy.nextStepBody} locale={state.locale} />
+        </p>
         <p className="border-t border-[#C1D7E6] pt-2 text-xs text-[#52667E]">{copy.disclaimer}</p>
         <p className="text-[11px] text-[#52667E]">
-          Music (NoCopyrightSounds):{' '}
+          {state.locale === 'ms' ? (
+            <>
+              Muzik (
+              <em lang="en" className="italic">
+                NoCopyrightSounds
+              </em>
+              ):{' '}
+            </>
+          ) : (
+            'Music (NoCopyrightSounds): '
+          )}
           {MUSIC_TRACKS.map((track, idx) => (
             <span key={track.id}>
               {idx > 0 ? ' · ' : ''}
@@ -123,7 +136,9 @@ export function SC07Close() {
                 href={track.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#006B74] underline hover:text-[#00555D]"
+                className={`font-medium text-[#006B74] underline hover:text-[#00555D]${
+                  state.locale === 'ms' ? ' italic' : ''
+                }`}
               >
                 {track.title}
               </a>

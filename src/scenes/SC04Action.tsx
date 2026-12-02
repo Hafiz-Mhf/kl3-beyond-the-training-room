@@ -16,6 +16,7 @@ import { playSfx } from '../audio/audioEngine';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
+import { LocalizedText } from '../components/LocalizedText';
 import type { ApplicationAreaId } from '../state/experienceTypes';
 
 gsap.registerPlugin(useGSAP);
@@ -181,7 +182,9 @@ export function SC04Action() {
                     className="mt-1 h-5 w-5 shrink-0 text-[#007D87]"
                     aria-hidden="true"
                   />
-                  <span>{selectedArea.example}</span>
+                  <span>
+                    <LocalizedText text={selectedArea.example} locale={state.locale} />
+                  </span>
                 </p>
               </div>
             </div>
@@ -248,7 +251,9 @@ export function SC04Action() {
                     <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#00737D]">
                       {copy.exampleLabel}
                     </p>
-                    <p className="text-sm leading-relaxed text-[#092354]">{area.example}</p>
+                    <p className="text-sm leading-relaxed text-[#092354]">
+                      <LocalizedText text={area.example} locale={state.locale} />
+                    </p>
                   </div>
                 )}
               </div>

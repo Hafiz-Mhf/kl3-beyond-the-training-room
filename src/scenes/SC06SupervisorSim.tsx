@@ -90,7 +90,7 @@ export function SC06SupervisorSim() {
           {/* Accessible Text Summary Reproducing Essential Notification Wording Outside Image */}
           <figcaption className="mx-auto mt-3 max-w-3xl rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#475569]">
             <span className="font-semibold text-[#092354]">{copy.accessibleSummaryLabel}:</span>{' '}
-            <span lang="en">
+            <span lang="en" className={state.locale === 'ms' ? 'italic' : undefined}>
               &ldquo;{SUPERVISOR_COPY.emailSubject}&rdquo; ({SUPERVISOR_COPY.emailSender}) &mdash;{' '}
               {SUPERVISOR_COPY.instruction}
             </span>

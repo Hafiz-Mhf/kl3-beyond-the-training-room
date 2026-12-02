@@ -16,6 +16,7 @@ import { playSfx } from '../audio/audioEngine';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
+import { LocalizedText } from '../components/LocalizedText';
 
 gsap.registerPlugin(useGSAP);
 
@@ -140,7 +141,7 @@ export function SC02Journey() {
             {selectedStage && (
               <p>
                 <strong className="text-[#00737D]">{selectedStage.title}:</strong>{' '}
-                {selectedStage.detail}
+                <LocalizedText text={selectedStage.detail} locale={state.locale} />
               </p>
             )}
           </div>
@@ -203,7 +204,8 @@ export function SC02Journey() {
                     aria-live="polite"
                     className="border-t border-[#007D87]/20 bg-white/85 px-4 pb-4 pt-3 text-sm leading-relaxed text-[#092354] rounded-b-2xl"
                   >
-                    <strong className="text-[#00737D]">{stage.title}:</strong> {stage.detail}
+                    <strong className="text-[#00737D]">{stage.title}:</strong>{' '}
+                    <LocalizedText text={stage.detail} locale={state.locale} />
                   </div>
                 )}
               </div>

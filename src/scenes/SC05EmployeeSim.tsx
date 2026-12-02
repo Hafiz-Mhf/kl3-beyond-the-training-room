@@ -8,6 +8,7 @@ import { useExperience } from '../state/ExperienceContext';
 import { playSfx } from '../audio/audioEngine';
 import { NavigationBar } from '../components/NavigationBar';
 import { KineticHeading } from '../components/KineticHeading';
+import { LocalizedText } from '../components/LocalizedText';
 import { KL3EmailPreview } from '../components/sc05/KL3EmailPreview';
 import type { EmployeeSimStep } from '../state/experienceTypes';
 
@@ -92,7 +93,10 @@ export function SC05EmployeeSim({ simulationFlagOverride }: SC05EmployeeSimProps
           className="text-[1.75rem] leading-tight sm:text-4xl"
         />
         <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#52667E]">
-          {simulationEnabled ? copy.subtitle : copy.emailOnlySubtitle}
+          <LocalizedText
+            text={simulationEnabled ? copy.subtitle : copy.emailOnlySubtitle}
+            locale={state.locale}
+          />
         </p>
       </div>
 

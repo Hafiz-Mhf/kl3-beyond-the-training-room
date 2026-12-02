@@ -90,6 +90,7 @@ describe('SC06 Supervisor Evaluation (single-page anonymised notification screen
     await user.click(screen.getByRole('button', { name: /Switch BM/i }));
     expect(screen.getByRole('heading', { name: /Penilaian oleh Pengurus/i })).toBeInTheDocument();
     expect(screen.getByText(/Dalam tempoh 3 hari/i)).toBeInTheDocument();
+    expect(screen.getByText(/A task is assigned to you\./i).closest('span[lang="en"]')).toHaveClass('italic');
     expect(screen.getByRole('button', { name: /Lihat saiz penuh/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^Teruskan$/i }));

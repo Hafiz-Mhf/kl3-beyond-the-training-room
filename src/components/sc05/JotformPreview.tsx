@@ -9,6 +9,7 @@ import {
 import { getCopy } from '../../content/i18n';
 import { useExperience } from '../../state/ExperienceContext';
 import { playSfx } from '../../audio/audioEngine';
+import { LocalizedText } from '../LocalizedText';
 import type { Locale, TrainingType } from '../../state/experienceTypes';
 
 interface JotformPreviewProps {
@@ -254,7 +255,7 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
               </p>
               <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1">
                 <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
-                  {copy.illustrativeBadge}
+                  <LocalizedText text={copy.illustrativeBadge} locale={locale} />
                 </p>
                 <p className="text-sm text-[#092354] leading-relaxed">{copy.commSamples.q1}</p>
               </div>
@@ -297,7 +298,9 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                     );
                   })}
                 </div>
-                <p className="text-[11px] text-[#52667E]">{copy.selectPromptNote}</p>
+                <p className="text-[11px] text-[#52667E]">
+                  <LocalizedText text={copy.selectPromptNote} locale={locale} />
+                </p>
               </div>
 
               <div aria-live="polite" className="space-y-1.5">
@@ -308,7 +311,7 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                 {q2Choice ? (
                   <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1 transition-colors duration-150">
                     <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
-                      {copy.illustrativeBadgeChoice(q2Choice)}
+                      <LocalizedText text={copy.illustrativeBadgeChoice(q2Choice)} locale={locale} />
                     </p>
                     <p className="text-sm text-[#092354] leading-relaxed">
                       {copy.commSamples.q2[q2Choice]}
@@ -359,7 +362,9 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                     );
                   })}
                 </div>
-                <p className="text-[11px] text-[#52667E]">{copy.selectPromptNote}</p>
+                <p className="text-[11px] text-[#52667E]">
+                  <LocalizedText text={copy.selectPromptNote} locale={locale} />
+                </p>
               </div>
 
               <div aria-live="polite" className="space-y-1.5">
@@ -370,7 +375,7 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                 {q3Choice ? (
                   <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1 transition-colors duration-150">
                     <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
-                      {copy.illustrativeBadgeChoice(q3Choice)}
+                      <LocalizedText text={copy.illustrativeBadgeChoice(q3Choice)} locale={locale} />
                     </p>
                     <p className="text-sm text-[#092354] leading-relaxed">
                       {copy.commSamples.q3[q3Choice]}
