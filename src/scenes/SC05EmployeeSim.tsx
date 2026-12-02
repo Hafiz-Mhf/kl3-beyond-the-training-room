@@ -1,7 +1,7 @@
 import { Suspense, lazy, useRef, type KeyboardEvent } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, FileText, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileText, Mail, ShieldCheck } from 'lucide-react';
 import { FEATURE_FLAGS } from '../config/featureFlags';
 import { getCopy } from '../content/i18n';
 import { useExperience } from '../state/ExperienceContext';
@@ -85,14 +85,14 @@ export function SC05EmployeeSim({ simulationFlagOverride }: SC05EmployeeSimProps
   return (
     <section aria-labelledby="sc05-heading" className="space-y-4 sm:space-y-5">
       {/* Page Heading & Mode-Appropriate Introduction */}
-      <div className="space-y-2">
+      <div className="space-y-2 text-left sm:text-center">
         <KineticHeading
           id="sc05-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
           className="text-[1.75rem] leading-tight sm:text-4xl"
         />
-        <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#52667E]">
+        <p className="sm:mx-auto max-w-[68ch] text-sm sm:text-base leading-relaxed text-[#52667E]">
           <LocalizedText
             text={simulationEnabled ? copy.subtitle : copy.emailOnlySubtitle}
             locale={state.locale}
@@ -170,6 +170,30 @@ export function SC05EmployeeSim({ simulationFlagOverride }: SC05EmployeeSimProps
       ) : (
         /* Active Email-Only Production Experience (Flag: false) */
         <div className="space-y-4">
+          {/* Scannable 3-Point Reassurance Summary Above Sample Email */}
+          <div className="rounded-2xl border border-[#B9DCEB] bg-[#F4FBFD] px-4 py-3.5 sm:px-5 sm:py-4 space-y-2.5">
+            <p className="text-xs sm:text-sm font-bold text-[#005B63]">
+              {copy.emailHighlightsHeading}
+            </p>
+            <ul className="grid gap-2.5 sm:grid-cols-3">
+              {copy.emailHighlights.map((item) => (
+                <li
+                  key={item.label}
+                  className="flex items-start gap-2 rounded-xl border border-[#D3E3ED] bg-white px-3 py-2.5 text-xs leading-relaxed text-[#092354]"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#007D87]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-semibold text-[#092354]">{item.label}:</strong>{' '}
+                    <LocalizedText text={item.text} locale={state.locale} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <KL3EmailPreview locale={state.locale} />
 
           {/* Compact Transition Guidance Outside Original Email */}

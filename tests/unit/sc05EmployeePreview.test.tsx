@@ -50,8 +50,13 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).not.toBeInTheDocument();
 
+    // Scannable 3-point reassurance summary above sample email
+    expect(screen.getByText(/What to look out for in your KL3 email/i)).toBeInTheDocument();
+    expect(screen.getByText(/Every change counts:/i)).toBeInTheDocument();
+
     // Complete authentic anonymized KL3 email content
     expect(screen.getByText(/Sample Email · For Reference Only/i)).toBeInTheDocument();
+    expect(screen.getByText(/Sample dates · Original English email format/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         name: /Kirkpatrick Level 3 Application - Self Assessment for Communication Training/i,

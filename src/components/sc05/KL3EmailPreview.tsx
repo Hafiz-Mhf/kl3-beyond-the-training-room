@@ -296,11 +296,14 @@ export function KL3EmailPreview({ locale, onPreviewJotform }: KL3EmailPreviewPro
               </p>
             </div>
 
-            {/* Authentic Underlined Blue Link Lookalike — Never Exposes Private Jotform URL */}
-            <p className="break-words">
-              <strong>Jotform Link: </strong>
-              <span className="font-bold text-[#1155CC] underline decoration-[#1155CC] underline-offset-2">
-                {COMMUNICATION_SAMPLE.safeJotformLinkLabel}
+            {/* Clear Non-Interactive Reference Chip — Never Exposes Private Jotform URL */}
+            <p className="break-words flex flex-wrap items-center gap-1.5">
+              <strong>Jotform Link:</strong>
+              <span className="inline-flex flex-wrap items-center gap-1.5 rounded-md border border-[#C7DAFF] bg-[#F0F6FF] px-2 py-0.5 font-semibold text-[#1155CC]">
+                <span>{COMMUNICATION_SAMPLE.safeJotformLinkLabel}</span>
+                <span className="rounded bg-white px-1.5 py-0.5 text-[11px] font-medium text-[#475569] border border-[#D8E5FB]">
+                  {copy.sampleLinkNote}
+                </span>
               </span>
             </p>
 

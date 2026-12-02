@@ -38,6 +38,7 @@ export interface ExperienceState {
 export type ExperienceAction =
   | { type: 'SET_LOCALE'; payload: Locale }
   | { type: 'GO_HOME' }
+  | { type: 'GO_TO_SCENE'; payload: SceneId }
   | { type: 'NEXT' }
   | { type: 'BACK' }
   | { type: 'INTERACT_BRIDGE' }

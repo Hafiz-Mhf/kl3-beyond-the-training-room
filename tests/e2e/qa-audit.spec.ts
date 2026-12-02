@@ -20,15 +20,16 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
 
-    // Audio controls QA (SFX on by default; Dynamic Music Island expands, starts at 30%, switches between 2 NCS tracks)
+    // Audio controls QA (SFX on by default; opt-in Music Control starts OFF, turns on to 30% when track selected)
     const sfxBtn = page.getByRole('button', { name: /sound effects/i });
     const islandTrigger = page.getByRole('button', { name: /Open music player: Lighthouse/i });
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
     await expect(islandTrigger).toHaveAttribute('aria-expanded', 'false');
     await islandTrigger.click();
     await expect(islandTrigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('slider', { name: /Music volume/i })).toHaveValue('30');
+    await expect(page.getByRole('slider', { name: /Music volume/i })).toHaveValue('0');
     await page.getByRole('button', { name: /Next track/i }).click();
+    await expect(page.getByRole('slider', { name: /Music volume/i })).toHaveValue('30');
     await expect(
       page.getByRole('button', { name: /Open music player: Somebody Like Me/i }),
     ).toBeVisible();

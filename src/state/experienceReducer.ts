@@ -17,7 +17,7 @@ export const initialExperienceState: ExperienceState = {
   navigationCount: 0,
   audio: {
     sfxEnabled: true,
-    musicEnabled: true,
+    musicEnabled: false,
     musicAvailable: true,
     musicVolume: 0.3,
     musicTrackIndex: 0,
@@ -39,6 +39,21 @@ export function experienceReducer(
         isTransitioning: false,
         navigationCount: state.navigationCount + 1,
       };
+
+    case 'GO_TO_SCENE': {
+      if (state.isTransitioning) return state;
+      if (!SCENE_ORDER.includes(action.payload) || action.payload === state.sceneId) {
+        return state;
+      }
+      return {
+        ...state,
+        sceneId: action.payload,
+        employeeStep: 'email',
+        supervisorStep: 'notification',
+        isTransitioning: false,
+        navigationCount: state.navigationCount + 1,
+      };
+    }
 
     case 'SET_TRANSITIONING':
       return { ...state, isTransitioning: action.payload };

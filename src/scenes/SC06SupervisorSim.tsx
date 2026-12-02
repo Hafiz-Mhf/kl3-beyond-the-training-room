@@ -14,23 +14,15 @@ export function SC06SupervisorSim() {
   const [enlarged, setEnlarged] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollRegionRef = useRef<HTMLDivElement>(null);
 
   const fullCopy = getCopy(state.locale);
   const copy = fullCopy.sc06;
 
-  useEffect(() => {
-    if (!enlarged) return;
-    closeRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setEnlarged(false);
-        triggerRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [enlarged]);
+  const openModal = () => {
+    playSfx('click', state.audio.sfxEnabled);
+    setEnlarged(true);
+  };
 
   const closeModal = () => {
     playSfx('click', state.audio.sfxEnabled);
@@ -38,17 +30,66 @@ export function SC06SupervisorSim() {
     triggerRef.current?.focus();
   };
 
+  useEffect(() => {
+    if (!enlarged) return;
+
+    const prevOverflow = document.body.style.overflow;
+    const rootEl = document.getElementById('root') as (HTMLElement & { inert?: boolean }) | null;
+    const prevInert = rootEl?.inert ?? false;
+
+    document.body.style.overflow = 'hidden';
+    if (rootEl) rootEl.inert = true;
+
+    closeRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setEnlarged(false);
+        triggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const candidates: Array<HTMLElement | null> = [closeRef.current, scrollRegionRef.current];
+        const focusables = candidates.filter((el): el is HTMLElement => el !== null);
+        if (focusables.length === 0) return;
+
+        const first = focusables[0]!;
+        const last = focusables[focusables.length - 1]!;
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !focusables.includes(active as HTMLElement)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !focusables.includes(active as HTMLElement)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      if (rootEl) rootEl.inert = prevInert;
+    };
+  }, [enlarged]);
+
   return (
     <section aria-labelledby="sc06-heading" className="space-y-4 sm:space-y-5">
       {/* Page Heading & Introduction */}
-      <div className="space-y-2">
+      <div className="space-y-2 text-left sm:text-center">
         <KineticHeading
           id="sc06-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
           className="text-[1.75rem] leading-tight sm:text-4xl"
         />
-        <p className="max-w-[70ch] text-sm sm:text-base leading-relaxed text-[#52667E]">
+        <p className="sm:mx-auto max-w-[68ch] text-sm sm:text-base leading-relaxed text-[#52667E]">
           {copy.subtitle}
         </p>
       </div>
@@ -64,28 +105,30 @@ export function SC06SupervisorSim() {
           <button
             ref={triggerRef}
             type="button"
-            onClick={() => {
-              playSfx('click', state.audio.sfxEnabled);
-              setEnlarged(true);
-            }}
-            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-lg border border-[#C1D7E6] bg-white px-3 py-1.5 text-xs font-semibold text-[#006B74] transition hover:border-[#007D87] hover:bg-[#EDF9FB]"
+            onClick={openModal}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#C1D7E6] bg-white px-3 py-1.5 text-xs font-semibold text-[#006B74] transition hover:border-[#007D87] hover:bg-[#EDF9FB]"
           >
             <Maximize2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{copy.enlargeBtn}</span>
           </button>
         </div>
 
-        {/* Static Anonymised Actual Screenshot (Non-Interactive Buttons) */}
+        {/* Click-to-Zoom Anonymised Actual Screenshot */}
         <figure className="bg-[#F8FAFC] p-3 sm:p-5">
-          <div className="mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-[0_8px_24px_-16px_rgba(9,35,84,0.22)]">
+          <button
+            type="button"
+            onClick={openModal}
+            aria-label={copy.imageZoomAria}
+            className="group mx-auto block w-full max-w-3xl cursor-zoom-in overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-[0_8px_24px_-16px_rgba(9,35,84,0.22)] transition hover:border-[#007D87] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007D87]"
+          >
             <img
               src={supervisorEmailImg}
               alt={copy.screenshotAlt}
               width={1181}
               height={875}
-              className="block w-full h-auto"
+              className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.005]"
             />
-          </div>
+          </button>
 
           {/* Accessible Text Summary Reproducing Essential Notification Wording Outside Image */}
           <figcaption className="mx-auto mt-3 max-w-3xl rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#475569]">
@@ -111,7 +154,7 @@ export function SC06SupervisorSim() {
         </div>
       </div>
 
-      {/* Accessible Full-Size Screenshot Viewer Modal (Portaled above sticky header) */}
+      {/* Accessible Full-Size Screenshot Viewer Modal (Portaled, Focus-Trapped, Scroll-Locked) */}
       {enlarged &&
         typeof document !== 'undefined' &&
         createPortal(
@@ -143,7 +186,14 @@ export function SC06SupervisorSim() {
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
-              <div className="overflow-auto bg-[#F8FAFC] p-3 sm:p-5">
+              <div
+                ref={scrollRegionRef}
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- WCAG scrollable-region-focusable requires tabIndex={0} for keyboard scrolling
+                tabIndex={0}
+                role="region"
+                aria-label={copy.scrollRegionAria}
+                className="overflow-auto bg-[#F8FAFC] p-3 sm:p-5 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#007D87]"
+              >
                 <img
                   src={supervisorEmailImg}
                   alt={copy.screenshotAlt}

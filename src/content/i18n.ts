@@ -86,6 +86,9 @@ export interface LocalizedCopy {
     accentText: string;
     subtitle: string;
     emailOnlySubtitle: string;
+    emailHighlightsHeading: string;
+    emailHighlights: readonly { label: string; text: string }[];
+    sampleLinkNote: string;
     emailOnlyTransitionHeading: string;
     emailOnlyTransition: string;
     tablistAria: string;
@@ -137,6 +140,8 @@ export interface LocalizedCopy {
     subtitle: string;
     refBadge: string;
     enlargeBtn: string;
+    imageZoomAria: string;
+    scrollRegionAria: string;
     closeEnlargeAria: string;
     dialogAria: string;
     screenshotAlt: string;
@@ -195,12 +200,12 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       SC05: {
         title: 'Employee Self-Assessment',
         shortLabel: 'Employee Self-Assessment',
-        actLabel: 'Experience',
+        actLabel: 'Preview',
       },
       SC06: {
         title: 'Supervisor Evaluation',
         shortLabel: 'Supervisor Evaluation',
-        actLabel: 'Experience',
+        actLabel: 'Preview',
       },
       SC07: { title: 'Make Learning Count', shortLabel: 'Wrap Up', actLabel: 'Closing' },
     },
@@ -313,6 +318,22 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Explore the sample email and Jotform assessment below to understand what to expect.',
       emailOnlySubtitle:
         'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Below is a sample of the email you will receive.',
+      emailHighlightsHeading: 'What to look out for in your KL3 email',
+      emailHighlights: [
+        {
+          label: 'When it arrives',
+          text: 'Sent about 3 months after completing registered training (up to 6 months for complex programmes).',
+        },
+        {
+          label: 'Every change counts',
+          text: 'Share real changes in your work or behaviour — small improvements count, and honest Yes or No responses are both valid.',
+        },
+        {
+          label: 'Official Jotform link',
+          text: 'Open the link in your actual email and log in or sign up to Jotform to submit.',
+        },
+      ],
+      sampleLinkNote: 'Sample preview',
       emailOnlyTransitionHeading: 'Next step after receiving your email',
       emailOnlyTransition:
         'Complete your self-assessment through the Jotform link provided in your actual KL3 email. Once submitted, your immediate supervisor will receive an email notification to complete the evaluation.',
@@ -322,7 +343,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         { id: 'jotform', label: 'Jotform Self-Assessment' },
       ],
       emailRefBadge: 'Sample Email · For Reference Only',
-      emailLanguageNote: 'Historical sample dates · Original English email format',
+      emailLanguageNote: 'Sample dates · Original English email format',
       previewJotformCta: 'Preview Jotform Assessment',
       previewJotformHint: 'Opens the read-only Jotform preview right here — no live form or sign-in required.',
       jotformRefBadge: 'Interactive Preview · Nothing is saved or sent',
@@ -385,6 +406,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Once the employee submits their self-assessment, the immediate supervisor will receive an email notification from Jotform to complete the evaluation.',
       refBadge: 'Sample Email Notification · For Reference Only',
       enlargeBtn: 'View full size',
+      imageZoomAria: 'View supervisor email notification in full size',
+      scrollRegionAria: 'Full-size supervisor email notification image',
       closeEnlargeAria: 'Close full-size email notification preview',
       dialogAria: 'Full-size supervisor email notification preview',
       screenshotAlt:
@@ -450,12 +473,12 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       SC05: {
         title: 'Penilaian Kendiri Staf',
         shortLabel: 'Penilaian Kendiri Staf',
-        actLabel: 'Simulasi',
+        actLabel: 'Pratonton',
       },
       SC06: {
         title: 'Penilaian oleh Pengurus',
         shortLabel: 'Penilaian Pengurus',
-        actLabel: 'Simulasi',
+        actLabel: 'Pratonton',
       },
       SC07: { title: 'Jadikan Ilmu Bermakna', shortLabel: 'Tamat', actLabel: 'Penutup' },
     },
@@ -568,6 +591,22 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Terokai contoh e-mel dan penilaian Jotform di bawah untuk memahami proses penilaian tersebut.',
       emailOnlySubtitle:
         'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Berikut merupakan contoh e-mel yang akan anda terima.',
+      emailHighlightsHeading: 'Perkara utama dalam e-mel KL3 anda',
+      emailHighlights: [
+        {
+          label: 'Masa diterima',
+          text: 'Dihantar kira-kira 3 bulan selepas tamat latihan berdaftar (sehingga 6 bulan bagi kursus kompleks).',
+        },
+        {
+          label: 'Setiap perubahan bermakna',
+          text: 'Kongsikan perubahan sebenar dalam kerja atau tingkah laku — penambahbaikan kecil juga diambil kira, dan jawapan Yes atau No yang jujur kedua-duanya sah.',
+        },
+        {
+          label: 'Pautan rasmi Jotform',
+          text: 'Gunakan pautan dalam e-mel sebenar anda dan log masuk atau daftar Jotform untuk menghantar borang.',
+        },
+      ],
+      sampleLinkNote: 'Contoh pratonton',
       emailOnlyTransitionHeading: 'Langkah seterusnya selepas menerima e-mel',
       emailOnlyTransition:
         'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, pengurus terdekat anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
@@ -640,6 +679,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Selepas pekerja menghantar penilaian kendiri, pengurus terdekat akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
       refBadge: 'Contoh E-mel Pemberitahuan · Untuk Rujukan Sahaja',
       enlargeBtn: 'Lihat saiz penuh',
+      imageZoomAria: 'Lihat e-mel pemberitahuan pengurus dalam saiz penuh',
+      scrollRegionAria: 'Paparan penuh gambar e-mel pemberitahuan pengurus',
       closeEnlargeAria: 'Tutup paparan penuh e-mel pemberitahuan',
       dialogAria: 'Paparan penuh e-mel pemberitahuan pengurus',
       screenshotAlt:

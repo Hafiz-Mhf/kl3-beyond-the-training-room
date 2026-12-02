@@ -98,11 +98,14 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
       fullPage: true,
     });
     await assertAxeClean();
-    // Optional accessible enlargement modal opens and closes cleanly via Escape
-    await page.getByRole('button', { name: /View full size/i }).click();
+    // Optional accessible enlargement modal opens via screenshot click, passes axe-core while open, and closes via Escape
+    await page
+      .getByRole('button', { name: /View supervisor email notification in full size/i })
+      .click();
     await expect(
       page.getByRole('dialog', { name: /Full-size supervisor email notification preview/i }),
     ).toBeVisible();
+    await assertAxeClean();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.getByRole('button', { name: /^Continue$/i }).click();

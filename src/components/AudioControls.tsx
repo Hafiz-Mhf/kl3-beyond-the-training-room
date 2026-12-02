@@ -22,7 +22,7 @@ export function AudioControls() {
         onClick={toggleSfx}
         aria-pressed={sfxEnabled}
         aria-label={sfxEnabled ? copy.sfxMuteAria : copy.sfxEnableAria}
-        className={`inline-flex min-h-[44px] min-w-[36px] sm:min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2 sm:px-3 text-xs font-semibold transition ${
+        className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2 sm:px-3 text-xs font-semibold transition ${
           sfxEnabled
             ? 'text-[#006B74] hover:bg-[#E8F4FA]'
             : 'text-[#52667E] hover:bg-[#E8F4FA] hover:text-[#092354]'

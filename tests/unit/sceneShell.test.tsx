@@ -45,11 +45,12 @@ describe('SceneShell', () => {
     expect(trainTrackEl.style.left).toBe('8.3333%');
     expect(trainTrackEl.style.right).toBe('8.3333%');
 
-    // Advance to SC02 then click MRANTI logo -> returns to SC01 (Metro Express train tracks active station)
-    expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '1');
-    await user.click(screen.getByRole('button', { name: /Go SC02/i }));
-    expect(screen.getByTestId('current-scene')).toHaveTextContent('SC02');
-    expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '2');
+    // Clickable Metro Rail station jumps directly to SC06 (Step 5)
+    await user.click(within(nav).getByRole('button', { name: /5\. Supervisor Evaluation/i }));
+    expect(screen.getByTestId('current-scene')).toHaveTextContent('SC06');
+    expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '5');
+
+    // Clicking MRANTI logo -> returns to SC01
     await user.click(screen.getByRole('button', { name: /MRANTI 30 Years/i }));
     expect(screen.getByTestId('current-scene')).toHaveTextContent('SC01');
     expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '1');
@@ -70,7 +71,7 @@ describe('SceneShell', () => {
       'false',
     );
 
-    // Dynamic Music Island opens cleanly, starts at 30% default volume, switches tracks, and toggles play/mute
+    // Opt-in Music Control starts OFF (volume slider 0%), turns on to 30% default on Play/track select
     const islandTrigger = screen.getByRole('button', { name: /Buka pemain muzik: Lighthouse/i });
     expect(islandTrigger).toHaveAttribute('aria-expanded', 'false');
     expect(DEFAULT_MUSIC_VOLUME).toBe(0.3);
@@ -79,12 +80,13 @@ describe('SceneShell', () => {
     await user.click(islandTrigger);
     expect(islandTrigger).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('slider', { name: /Laras kedudukan lagu/i })).toBeInTheDocument();
-    expect(screen.getByRole('slider', { name: /Kelantangan muzik/i })).toHaveValue('30');
+    expect(screen.getByRole('slider', { name: /Kelantangan muzik/i })).toHaveValue('0');
 
     await user.click(screen.getByRole('button', { name: /Somebody Like Me/i }));
     expect(
       screen.getByRole('button', { name: /Buka pemain muzik: Somebody Like Me/i }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: /Kelantangan muzik/i })).toHaveValue('30');
 
     const pauseBtn = screen.getAllByRole('button', { name: /Senyapkan muzik latar/i })[0]!;
     await user.click(pauseBtn);

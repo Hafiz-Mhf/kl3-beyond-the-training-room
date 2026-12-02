@@ -77,8 +77,13 @@ describe('SC06 Supervisor Evaluation (single-page anonymised notification screen
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    // Reopen and close via close button
-    await user.click(screen.getByRole('button', { name: /View full size/i }));
+    // Reopen by clicking the screenshot image itself and close via close button
+    await user.click(
+      screen.getByRole('button', { name: /View supervisor email notification in full size/i }),
+    );
+    expect(
+      screen.getByRole('dialog', { name: /Full-size supervisor email notification preview/i }),
+    ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Close full-size email notification preview/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });

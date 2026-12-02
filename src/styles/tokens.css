@@ -241,42 +241,46 @@
   animation: trainMaglevIdle 2.6s ease-in-out infinite;
 }
 
-/* Dynamic Music Island volume slider */
+p {
+  text-wrap: pretty;
+}
+
+/* Light-Theme Music Popover volume slider */
 .island-volume-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: #d3e3ed;
   cursor: pointer;
 }
 
 .island-volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
-  background: #38d5e5;
-  border: 2px solid #092354;
-  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+  background: #007d87;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 125, 135, 0.38);
   transition: transform 150ms ease;
 }
 
 .island-volume-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.14);
+  transform: scale(1.12);
 }
 
 .island-volume-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
-  background: #38d5e5;
-  border: 2px solid #092354;
-  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+  background: #007d87;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 125, 135, 0.38);
 }
 
-/* Dynamic Music Island seek scrubber */
+/* Light-Theme Music Popover seek scrubber */
 .island-seek-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -293,26 +297,26 @@
 .island-seek-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 999px;
   background: #ffffff;
-  border: 2px solid #38d5e5;
-  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+  border: 2px solid #007d87;
+  box-shadow: 0 2px 8px rgba(0, 125, 135, 0.35);
   transition: transform 150ms ease;
 }
 
 .island-seek-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+  transform: scale(1.12);
 }
 
 .island-seek-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 999px;
   background: #ffffff;
-  border: 2px solid #38d5e5;
-  box-shadow: 0 2px 8px rgba(56, 213, 229, 0.55);
+  border: 2px solid #007d87;
+  box-shadow: 0 2px 8px rgba(0, 125, 135, 0.35);
 }
 
 /* Preserve reading viewport on mobile landscape and high browser zoom */

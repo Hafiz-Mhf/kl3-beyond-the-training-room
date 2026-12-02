@@ -9,6 +9,7 @@ import { AmbientBackdrop } from './AmbientBackdrop';
 import { AudioControls } from './AudioControls';
 import { LanguageToggle } from './LanguageToggle';
 import { ProgressBar } from './ProgressBar';
+import type { SceneId } from '../state/experienceTypes';
 
 interface SceneShellProps {
   children: ReactNode;
@@ -61,6 +62,12 @@ export function SceneShell({ children }: SceneShellProps) {
     dispatch({ type: 'GO_HOME' });
   };
 
+  const handleSelectScene = (targetScene: SceneId) => {
+    if (targetScene === state.sceneId) return;
+    playSfx('click', state.audio.sfxEnabled);
+    dispatch({ type: 'GO_TO_SCENE', payload: targetScene });
+  };
+
   return (
     <div className="relative min-h-[100dvh] flex flex-col bg-[linear-gradient(180deg,#F8FCFF_0%,#EFF7FC_48%,#E8F4FA_100%)] text-[#092354]">
       <AmbientBackdrop />
@@ -79,7 +86,7 @@ export function SceneShell({ children }: SceneShellProps) {
           className="h-[3px] w-full bg-gradient-to-r from-[#B5B8F5]/75 via-[#38D5E5] to-[#007D87]"
         />
 
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 min-[375px]:px-3 sm:px-4 py-1.5">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 min-[375px]:px-3 sm:px-4 py-1 sm:py-1.5">
           {/* Interactive Native Brand Mark -> Home */}
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -118,12 +125,17 @@ export function SceneShell({ children }: SceneShellProps) {
           </div>
         </div>
 
-        <ProgressBar currentSceneId={state.sceneId} locale={state.locale} />
+        <ProgressBar
+          currentSceneId={state.sceneId}
+          locale={state.locale}
+          onSelectScene={handleSelectScene}
+        />
       </header>
 
       <main
         id="main-stage"
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-x-clip px-4 py-4 sm:py-6"
+        tabIndex={-1}
+        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-x-clip px-4 py-4 sm:py-6 outline-none"
       >
         <div ref={stageRef} className="my-auto w-full">
           {children}

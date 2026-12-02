@@ -53,7 +53,7 @@ export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTr
 
     const hops = Math.abs(currentIndex - prevIndex);
     const direction = currentIndex > prevIndex ? 1 : -1;
-    const glideDuration = Math.min(1.05, 0.72 + hops * 0.14);
+    const glideDuration = Math.min(0.84, 0.48 + hops * 0.1);
 
     const tl = gsap.timeline();
     timelineRef.current = tl;
