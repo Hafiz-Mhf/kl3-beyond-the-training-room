@@ -227,20 +227,6 @@
   animation: islandMorphIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes trainMaglevIdle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-1.25px);
-  }
-}
-
-.animate-train-idle {
-  animation: trainMaglevIdle 2.6s ease-in-out infinite;
-}
-
 p {
   text-wrap: pretty;
 }
@@ -342,8 +328,7 @@ p {
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3,
-  .animate-island-open,
-  .animate-train-idle {
+  .animate-island-open {
     animation: none !important;
   }
 }

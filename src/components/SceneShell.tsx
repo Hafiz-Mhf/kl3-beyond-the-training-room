@@ -127,6 +127,8 @@ export function SceneShell({ children }: SceneShellProps) {
 
         <ProgressBar
           currentSceneId={state.sceneId}
+          visitedScenes={state.visitedScenes}
+          completedScenes={state.completedScenes}
           locale={state.locale}
           onSelectScene={handleSelectScene}
         />

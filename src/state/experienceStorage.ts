@@ -35,6 +35,17 @@ function isBinaryChoice(value: unknown): value is BinaryChoice {
   return value === 'yes' || value === 'no' || value === null;
 }
 
+function sanitizeSceneList(raw: unknown): SceneId[] {
+  if (!Array.isArray(raw)) return [];
+  const unique: SceneId[] = [];
+  for (const item of raw) {
+    if (VALID_SCENES.includes(item as SceneId) && !unique.includes(item as SceneId)) {
+      unique.push(item as SceneId);
+    }
+  }
+  return unique;
+}
+
 export function loadExperienceState(): ExperienceState {
   if (typeof window === 'undefined') return initialExperienceState;
 
@@ -71,10 +82,15 @@ export function loadExperienceState(): ExperienceState {
     const trainingType = VALID_TRAINING_TYPES.includes(parsed.trainingType as TrainingType)
       ? (parsed.trainingType as TrainingType)
       : initialExperienceState.trainingType;
+    const rawVisited = sanitizeSceneList(parsed.visitedScenes);
+    const visitedScenes = rawVisited.includes(sceneId) ? rawVisited : [...rawVisited, sceneId];
+    const completedScenes = sanitizeSceneList(parsed.completedScenes);
 
     return {
       locale,
       sceneId,
+      visitedScenes,
+      completedScenes,
       sc03BridgeConnected:
         typeof parsed.sc03BridgeConnected === 'boolean'
           ? parsed.sc03BridgeConnected

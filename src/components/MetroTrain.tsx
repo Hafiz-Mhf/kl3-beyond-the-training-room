@@ -5,36 +5,64 @@ import { getRailInsetPercent } from '../content/scenes';
 interface MetroTrainProps {
   currentIndex: number;
   totalStations: number;
-  railFillRef: RefObject<HTMLDivElement | null>;
+  railClipRectRef: RefObject<SVGRectElement | null>;
 }
 
-export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTrainProps) {
+/**
+ * Reuses the approved MRANTI Express train artwork seated cleanly onto the
+ * shared-geometry double-rail SVG track.
+ * - Distance-aware timing capped at <= 1,200 ms total.
+ * - Smooth mid-flight retargeting from live visual position on rapid clicks/Back/jumps.
+ * - Zero continuous idle animation; instant settle under prefers-reduced-motion.
+ */
+export function MetroTrain({ currentIndex, totalStations, railClipRectRef }: MetroTrainProps) {
   const safeMax = Math.max(1, totalStations - 1);
   const railInset = getRailInsetPercent(totalStations);
 
   const anchorRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const trailsRef = useRef<SVGGElement>(null);
   const headlightRef = useRef<SVGPathElement>(null);
   const arrivalRippleRef = useRef<HTMLSpanElement>(null);
-  const prevIndexRef = useRef<number>(currentIndex);
+
+  const hasMountedRef = useRef(false);
+  const positionPctRef = useRef<number>((currentIndex / safeMax) * 100);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
     const body = bodyRef.current;
-    const railFill = railFillRef.current;
+    const clipRect = railClipRectRef.current;
     if (!anchor || !body) return;
 
-    const prevIndex = prevIndexRef.current;
-    prevIndexRef.current = currentIndex;
-
-    const fromPct = (prevIndex / safeMax) * 100;
     const toPct = (currentIndex / safeMax) * 100;
 
-    if (prevIndex === currentIndex) {
-      gsap.set(anchor, { left: `${toPct}%` });
-      if (railFill) gsap.set(railFill, { width: `${toPct}%` });
+    const applyPosition = (pct: number) => {
+      positionPctRef.current = pct;
+      anchor.style.left = `${pct}%`;
+      if (clipRect) {
+        clipRect.setAttribute('width', `${pct}%`);
+      }
+    };
+
+    // Initial load or refresh: settle immediately at current station with zero replay
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      applyPosition(toPct);
+      gsap.set(body, { scaleX: 1, scaleY: 1, rotate: 0, y: 0 });
+      if (headlightRef.current) {
+        gsap.set(headlightRef.current, { opacity: currentIndex === safeMax ? 0.65 : 0.42, scaleX: 1 });
+      }
+      if (arrivalRippleRef.current) {
+        gsap.set(arrivalRippleRef.current, { opacity: 0, scale: 0.65 });
+      }
+      return;
+    }
+
+    const fromPct = positionPctRef.current;
+    const deltaPct = Math.abs(toPct - fromPct);
+
+    if (deltaPct < 0.05) {
+      applyPosition(toPct);
       return;
     }
 
@@ -42,167 +70,140 @@ export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTr
     timelineRef.current?.kill();
 
     if (reduced) {
-      gsap.set(anchor, { left: `${toPct}%` });
-      if (railFill) gsap.set(railFill, { width: `${toPct}%` });
+      applyPosition(toPct);
       gsap.set(body, { scaleX: 1, scaleY: 1, rotate: 0, y: 0 });
-      if (trailsRef.current) gsap.set(trailsRef.current, { opacity: 0 });
-      if (headlightRef.current) gsap.set(headlightRef.current, { opacity: 0.45, scaleX: 1 });
-      if (arrivalRippleRef.current) gsap.set(arrivalRippleRef.current, { opacity: 0, scale: 0.6 });
+      if (headlightRef.current) gsap.set(headlightRef.current, { opacity: 0.42, scaleX: 1 });
+      if (arrivalRippleRef.current) gsap.set(arrivalRippleRef.current, { opacity: 0, scale: 0.65 });
       return;
     }
 
-    const hops = Math.abs(currentIndex - prevIndex);
-    const direction = currentIndex > prevIndex ? 1 : -1;
-    const glideDuration = Math.min(0.84, 0.48 + hops * 0.1);
+    const hops = Math.max(1, (deltaPct / 100) * safeMax);
+    const direction = toPct > fromPct ? 1 : -1;
+
+    // Distance-aware timing: ~0.88s adjacent, smoothly scaled up to <=0.98s for 5-hop jump,
+    // plus brief ~0.22s destination-only arrival halo (total strictly <= 1,200 ms).
+    const travelDuration = Math.min(0.98, 0.8 + (hops - 1) * 0.045);
+    const haloDuration = 0.22;
+    const proxy = { pct: fromPct };
 
     const tl = gsap.timeline();
     timelineRef.current = tl;
 
-    // 1. Orient MRANTI Express in travel direction + subtle acceleration crouch
-    tl.set(body, { scaleX: direction, transformOrigin: '50% 65%' });
+    // 1. Orient in travel direction + subtle departure acceleration pitch (0–160ms)
+    tl.set(body, { scaleX: direction, transformOrigin: '50% 80%' });
     tl.to(
       body,
       {
-        rotate: direction * -3,
-        scaleY: 0.96,
+        rotate: direction * -1.8,
+        scaleY: 0.98,
         duration: 0.16,
         ease: 'power2.out',
       },
       0,
     );
 
-    // 2. Flare speed streaks & extend aqua headlight cone during transit
-    if (trailsRef.current) {
-      tl.fromTo(
-        trailsRef.current,
-        { opacity: 0, scaleX: 0.5, x: 4, transformOrigin: '100% 50%' },
-        { opacity: 1, scaleX: 1.25, x: 0, duration: 0.2, ease: 'power2.out' },
-        0,
-      );
-    }
     if (headlightRef.current) {
       tl.to(
         headlightRef.current,
-        { opacity: 1, scaleX: 1.35, transformOrigin: '0% 50%', duration: 0.18, ease: 'power2.out' },
+        { opacity: 0.85, scaleX: 1.22, transformOrigin: '0% 50%', duration: 0.16, ease: 'power2.out' },
         0,
       );
     }
 
-    // 3. Drive MRANTI Express smoothly from previous station to new station (frame-locked with teal rail!)
-    tl.fromTo(
-      anchor,
-      { left: `${fromPct}%` },
+    // 2. Smooth ease-in-out glide with 1:1 synchronized Ocean Teal rail reveal
+    tl.to(
+      proxy,
       {
-        left: `${toPct}%`,
-        duration: glideDuration,
+        pct: toPct,
+        duration: travelDuration,
         ease: 'power2.inOut',
+        onUpdate: () => applyPosition(proxy.pct),
       },
       0,
     );
 
-    if (railFill) {
-      tl.fromTo(
-        railFill,
-        { width: `${fromPct}%` },
-        {
-          width: `${toPct}%`,
-          duration: glideDuration,
-          ease: 'power2.inOut',
-        },
-        0,
-      );
-    }
-
-    // 4. Taper speed streaks & pitch into smooth station braking
-    const brakeStart = Math.max(0.2, glideDuration - 0.22);
-    if (trailsRef.current) {
-      tl.to(
-        trailsRef.current,
-        { opacity: 0, scaleX: 0.6, x: -3, duration: 0.22, ease: 'power2.in' },
-        brakeStart,
-      );
-    }
-
+    // 3. Gentle deceleration & dock settle into destination station
     tl.to(
       body,
       {
-        rotate: direction * 2.2,
-        scaleY: 1.02,
-        y: -1.5,
-        duration: 0.16,
+        rotate: direction * 1.1,
+        scaleY: 1.01,
+        duration: 0.14,
         ease: 'power2.out',
       },
-      glideDuration - 0.12,
+      Math.max(0.16, travelDuration - 0.14),
     );
 
-    // 5. Dock cushion settle + station arrival ripple ring
     tl.to(
       body,
       {
         rotate: 0,
         scaleY: 1,
         y: 0,
-        duration: 0.22,
-        ease: 'power2.inOut',
+        duration: 0.16,
+        ease: 'power2.out',
       },
-      glideDuration + 0.04,
+      travelDuration,
     );
 
     if (headlightRef.current) {
       tl.to(
         headlightRef.current,
         {
-          opacity: currentIndex === safeMax ? 0.78 : 0.48,
+          opacity: currentIndex === safeMax ? 0.65 : 0.42,
           scaleX: 1,
-          duration: 0.28,
+          duration: 0.2,
           ease: 'power2.out',
         },
-        glideDuration - 0.08,
+        Math.max(0.16, travelDuration - 0.08),
       );
     }
 
+    // 4. Destination-only brief arrival halo (never activates on intermediate skipped stations)
     if (arrivalRippleRef.current) {
       tl.fromTo(
         arrivalRippleRef.current,
-        { opacity: 0.85, scale: 0.55 },
-        { opacity: 0, scale: 2.1, duration: 0.45, ease: 'power2.out' },
-        glideDuration - 0.05,
+        { opacity: 0.78, scale: 0.72 },
+        { opacity: 0, scale: 1.85, duration: haloDuration, ease: 'power2.out' },
+        Math.max(0, travelDuration - 0.02),
       );
     }
 
-    // 6. After reversing, smoothly turn nose forward ready for next departure
+    // 5. After reversing, orient nose cleanly forward again without jarring jump
     if (direction === -1) {
-      tl.to(body, { scaleX: 1, duration: 0.22, ease: 'power2.inOut' }, glideDuration + 0.18);
+      tl.to(body, { scaleX: 1, duration: 0.18, ease: 'power2.inOut' }, travelDuration + 0.04);
     }
 
     return () => {
       tl.kill();
     };
-  }, [currentIndex, railFillRef, safeMax]);
+  }, [currentIndex, railClipRectRef, safeMax]);
 
   return (
     <div
       aria-hidden="true"
       data-testid="metro-express-train"
       data-station={currentIndex + 1}
-      className="pointer-events-none relative mx-auto mb-0 sm:mb-0.5 h-[14px] sm:h-[18px] w-full"
+      className="pointer-events-none relative mx-auto -mb-[8px] sm:-mb-[3px] h-[16px] sm:h-[20px] w-full z-20"
     >
       <div style={{ left: railInset, right: railInset }} className="absolute inset-y-0">
         <div
           ref={anchorRef}
-          className="absolute bottom-0 left-0 -translate-x-1/2 will-change-[left]"
+          className="absolute bottom-0 left-0 -translate-x-1/2"
         >
-          {/* Arrival ripple ring centered over destination station node */}
+          {/* Destination-only arrival halo centered over destination station marker */}
           <span
             ref={arrivalRippleRef}
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute left-1/2 top-[15px] sm:top-[22px] h-5 w-5 sm:h-7 sm:w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#38D5E5]"
+            className="pointer-events-none absolute left-1/2 top-[29px] sm:top-[33px] h-5 w-5 sm:h-7 sm:w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#38D5E5]"
           />
 
-          <div ref={bodyRef} className="animate-train-idle flex items-end justify-center">
+          <div ref={bodyRef} className="flex items-end justify-center">
+            {/* Existing Approved MRANTI Express Train Artwork (Preserved) */}
             <svg
               viewBox="0 0 64 20"
-              className="block h-[14px] w-[44px] sm:h-[19px] sm:w-[60px] overflow-visible"
+              className="block h-[15px] w-[48px] sm:h-[19px] sm:w-[60px] overflow-visible"
+              focusable="false"
             >
               <defs>
                 <linearGradient id="mrantiTrainBody" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -214,53 +215,18 @@ export function MetroTrain({ currentIndex, totalStations, railFillRef }: MetroTr
                   <stop offset="0%" stopColor="#38D5E5" stopOpacity="0.92" />
                   <stop offset="100%" stopColor="#38D5E5" stopOpacity="0" />
                 </linearGradient>
-                <linearGradient id="mrantiTrainTrail" x1="100%" y1="50%" x2="0%" y2="50%">
-                  <stop offset="0%" stopColor="#38D5E5" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#B5B8F5" stopOpacity="0" />
-                </linearGradient>
               </defs>
-
-              {/* Speed streaks behind tail (visible during express transit) */}
-              <g ref={trailsRef} opacity={0}>
-                <line
-                  x1="12"
-                  y1="7.5"
-                  x2="-2"
-                  y2="7.5"
-                  stroke="url(#mrantiTrainTrail)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1="12"
-                  y1="11"
-                  x2="-6"
-                  y2="11"
-                  stroke="url(#mrantiTrainTrail)"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1="13"
-                  y1="14"
-                  x2="1"
-                  y2="14"
-                  stroke="url(#mrantiTrainTrail)"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-              </g>
 
               {/* Soft aqua headlight beam ahead of bullet nose */}
               <path
                 ref={headlightRef}
                 d="M52 10.5 L64 6.5 L64 15 Z"
                 fill="url(#mrantiTrainHeadlight)"
-                opacity="0.48"
+                opacity="0.42"
               />
 
-              {/* Subtle maglev under-shadow */}
-              <ellipse cx="33" cy="17.5" rx="18" ry="1.8" fill="rgba(9,35,84,0.18)" />
+              {/* Subtle undercarriage contact shadow seated onto rails */}
+              <ellipse cx="33" cy="16.4" rx="19" ry="1.4" fill="rgba(9,35,84,0.18)" />
 
               {/* Aerodynamic MRANTI Express bullet train fuselage */}
               <path

@@ -2,23 +2,33 @@ import { useRef } from 'react';
 import { Check } from 'lucide-react';
 import { ACTIVE_SCENES, getRailInsetPercent } from '../content/scenes';
 import { getCopy } from '../content/i18n';
+import { MetroRailwayTrack } from './MetroRailwayTrack';
 import { MetroTrain } from './MetroTrain';
 import type { Locale, SceneId } from '../state/experienceTypes';
 
 interface ProgressBarProps {
   currentSceneId: SceneId;
+  visitedScenes?: readonly SceneId[];
+  completedScenes?: readonly SceneId[];
   locale: Locale;
   onSelectScene?: (sceneId: SceneId) => void;
 }
 
-export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressBarProps) {
+export function ProgressBar({
+  currentSceneId,
+  visitedScenes = [currentSceneId],
+  completedScenes = [],
+  locale,
+  onSelectScene,
+}: ProgressBarProps) {
   const copy = getCopy(locale);
   const rawIndex = ACTIVE_SCENES.findIndex((s) => s.id === currentSceneId);
   const currentIndex = rawIndex >= 0 ? rawIndex : 0;
   const currentScene = ACTIVE_SCENES[currentIndex];
   const currentMeta = currentScene ? copy.scenesMeta[currentScene.id] : undefined;
-  const railFillRef = useRef<HTMLDivElement>(null);
+  const railClipRectRef = useRef<SVGRectElement>(null);
   const railInset = getRailInsetPercent(ACTIVE_SCENES.length);
+  const initialWidthPct = `${(currentIndex / Math.max(1, ACTIVE_SCENES.length - 1)) * 100}%`;
 
   return (
     <nav
@@ -35,40 +45,44 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
         </span>
       </div>
 
-      {/* Connected Journey Metro Rail (Interactive Stations + MRANTI Express) */}
+      {/* MRANTI Express Train Aligned to Shared Railway Geometry */}
       <MetroTrain
         currentIndex={currentIndex}
         totalStations={ACTIVE_SCENES.length}
-        railFillRef={railFillRef}
+        railClipRectRef={railClipRectRef}
       />
 
       <div className="relative">
-        <div
-          aria-hidden="true"
-          style={{ left: railInset, right: railInset }}
-          className="pointer-events-none absolute top-[21px] sm:top-[15px] h-[2.5px] rounded-full bg-[#D3E3ED] overflow-hidden"
-        >
-          <div
-            ref={railFillRef}
-            className="relative h-full w-0 rounded-full bg-gradient-to-r from-[#007D87] via-[#1CA7B5] to-[#38D5E5]"
-          >
-            {currentIndex > 0 && (
-              <div className="animate-pulse-sweep h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-white/45 to-transparent" />
-            )}
-          </div>
-        </div>
+        {/* Minimalist Responsive SVG Double-Rail & Sleepers Track */}
+        <MetroRailwayTrack
+          railInset={railInset}
+          initialWidthPct={initialWidthPct}
+          railClipRectRef={railClipRectRef}
+        />
 
         <ol
           style={{ gridTemplateColumns: `repeat(${ACTIVE_SCENES.length}, minmax(0, 1fr))` }}
           className="relative z-10 grid"
         >
-          {ACTIVE_SCENES.map((scene, idx) => {
-            const isComplete = idx < currentIndex;
-            const isCurrent = idx === currentIndex;
+          {ACTIVE_SCENES.map((scene) => {
+            const isCurrent = scene.id === currentSceneId;
+            const isComplete = completedScenes.includes(scene.id);
+            const isVisited = visitedScenes.includes(scene.id);
+            const stationState = isCurrent
+              ? 'current'
+              : isComplete
+                ? 'completed'
+                : isVisited
+                  ? 'visited'
+                  : 'upcoming';
             const meta = copy.scenesMeta[scene.id];
 
             return (
-              <li key={scene.id} className="relative flex flex-col items-center min-w-0 px-0.5">
+              <li
+                key={scene.id}
+                data-station-state={stationState}
+                className="relative flex flex-col items-center min-w-0 px-0.5"
+              >
                 <button
                   type="button"
                   aria-current={isCurrent ? 'step' : undefined}
@@ -81,16 +95,18 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
                         ? 'h-4 w-4 sm:h-6 sm:w-6 bg-white border-2 border-[#007D87] text-[#00737D] ring-[3px] ring-[#38D5E5]/35 shadow-[0_4px_12px_-3px_rgba(0,125,135,0.38)] text-[10px] font-extrabold'
                         : isComplete
                           ? 'h-4 w-4 sm:h-6 sm:w-6 bg-[#007D87] border border-[#00646C] text-white shadow-[0_3px_10px_-2px_rgba(0,125,135,0.45)] group-hover:scale-110 group-hover:bg-[#00646C]'
-                          : 'h-3.5 w-3.5 sm:h-6 sm:w-6 mt-[1px] sm:mt-0 bg-white border border-[#C1D5E3] text-[#52667E] text-[10px] font-semibold group-hover:scale-110 group-hover:border-[#007D87] group-hover:text-[#00737D]'
+                          : isVisited
+                            ? 'h-4 w-4 sm:h-6 sm:w-6 bg-[#EDF9FB] border-2 border-[#5FA8B0] text-[#006B74] text-[10px] font-bold group-hover:scale-110 group-hover:border-[#007D87]'
+                            : 'h-3.5 w-3.5 sm:h-6 sm:w-6 mt-[1px] sm:mt-0 bg-white border border-[#B3CAD5] text-[#52667E] text-[10px] font-semibold group-hover:scale-110 group-hover:border-[#007D87] group-hover:text-[#00737D]'
                     }`}
                   >
-                    {isComplete ? (
+                    {isComplete && !isCurrent ? (
                       <>
                         <Check
                           className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 stroke-[2.75]"
                           aria-hidden="true"
                         />
-                        <span className="sr-only">{scene.stepNumber} </span>
+                        <span className="sr-only">{scene.stepNumber}</span>
                       </>
                     ) : isCurrent ? (
                       <>
@@ -98,7 +114,7 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
                           aria-hidden="true"
                           className="h-1.5 w-1.5 rounded-full bg-[#007D87] sm:hidden"
                         />
-                        <span className="sr-only sm:not-sr-only">{scene.stepNumber} </span>
+                        <span className="sr-only sm:not-sr-only">{scene.stepNumber}</span>
                       </>
                     ) : (
                       <span className="sr-only sm:not-sr-only">{scene.stepNumber}</span>
@@ -111,7 +127,9 @@ export function ProgressBar({ currentSceneId, locale, onSelectScene }: ProgressB
                         ? 'font-bold text-[#00737D]'
                         : isComplete
                           ? 'font-semibold text-[#092354] group-hover:text-[#00737D]'
-                          : 'font-medium text-[#52667E] group-hover:text-[#092354]'
+                          : isVisited
+                            ? 'font-semibold text-[#092354]/85 group-hover:text-[#00737D]'
+                            : 'font-medium text-[#52667E] group-hover:text-[#092354]'
                     }`}
                   >
                     {meta.shortLabel}

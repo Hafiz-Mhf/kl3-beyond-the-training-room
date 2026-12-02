@@ -23,6 +23,8 @@ export interface AudioState {
 export interface ExperienceState {
   locale: Locale;
   sceneId: SceneId;
+  visitedScenes: SceneId[];
+  completedScenes: SceneId[];
   sc03BridgeConnected: boolean;
   sc04SelectedArea: ApplicationAreaId;
   employeeStep: EmployeeSimStep;

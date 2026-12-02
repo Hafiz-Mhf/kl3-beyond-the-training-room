@@ -3,9 +3,15 @@ import type { ExperienceAction, ExperienceState, SceneId } from './experienceTyp
 
 const SCENE_ORDER: readonly SceneId[] = ACTIVE_SCENE_IDS;
 
+function addUniqueScene(list: readonly SceneId[], id: SceneId): SceneId[] {
+  return list.includes(id) ? [...list] : [...list, id];
+}
+
 export const initialExperienceState: ExperienceState = {
   locale: 'en',
   sceneId: 'SC01',
+  visitedScenes: ['SC01'],
+  completedScenes: [],
   sc03BridgeConnected: false,
   sc04SelectedArea: 'knowledge-sharing',
   employeeStep: 'email',
@@ -36,6 +42,7 @@ export function experienceReducer(
       return {
         ...state,
         sceneId: 'SC01',
+        visitedScenes: addUniqueScene(state.visitedScenes, 'SC01'),
         isTransitioning: false,
         navigationCount: state.navigationCount + 1,
       };
@@ -45,9 +52,11 @@ export function experienceReducer(
       if (!SCENE_ORDER.includes(action.payload) || action.payload === state.sceneId) {
         return state;
       }
+      // Direct jump visits only the destination; skipped intermediate stations remain unvisited & uncompleted.
       return {
         ...state,
         sceneId: action.payload,
+        visitedScenes: addUniqueScene(state.visitedScenes, action.payload),
         employeeStep: 'email',
         supervisorStep: 'notification',
         isTransitioning: false,
@@ -92,10 +101,14 @@ export function experienceReducer(
         return state;
       }
 
+      const nextCompleted = addUniqueScene(state.completedScenes, state.sceneId);
+
       if (state.sceneId === 'SC04') {
         return {
           ...state,
           sceneId: 'SC05',
+          visitedScenes: addUniqueScene(state.visitedScenes, 'SC05'),
+          completedScenes: nextCompleted,
           employeeStep: 'email',
           navigationCount: state.navigationCount + 1,
         };
@@ -105,32 +118,53 @@ export function experienceReducer(
         return {
           ...state,
           sceneId: 'SC06',
+          visitedScenes: addUniqueScene(state.visitedScenes, 'SC06'),
+          completedScenes: nextCompleted,
           supervisorStep: 'notification',
           navigationCount: state.navigationCount + 1,
         };
       }
 
       if (state.sceneId === 'SC06') {
-        return { ...state, sceneId: 'SC07', navigationCount: state.navigationCount + 1 };
+        return {
+          ...state,
+          sceneId: 'SC07',
+          visitedScenes: addUniqueScene(state.visitedScenes, 'SC07'),
+          completedScenes: nextCompleted,
+          navigationCount: state.navigationCount + 1,
+        };
       }
 
       const sceneIdx = SCENE_ORDER.indexOf(state.sceneId);
       const nextScene = SCENE_ORDER[sceneIdx + 1];
       if (!nextScene) return state;
-      return { ...state, sceneId: nextScene, navigationCount: state.navigationCount + 1 };
+      return {
+        ...state,
+        sceneId: nextScene,
+        visitedScenes: addUniqueScene(state.visitedScenes, nextScene),
+        completedScenes: nextCompleted,
+        navigationCount: state.navigationCount + 1,
+      };
     }
 
     case 'BACK': {
       if (state.isTransitioning) return state;
 
+      // Navigating backwards preserves previously completed stations.
       if (state.sceneId === 'SC05') {
-        return { ...state, sceneId: 'SC04', navigationCount: state.navigationCount + 1 };
+        return {
+          ...state,
+          sceneId: 'SC04',
+          visitedScenes: addUniqueScene(state.visitedScenes, 'SC04'),
+          navigationCount: state.navigationCount + 1,
+        };
       }
 
       if (state.sceneId === 'SC06') {
         return {
           ...state,
           sceneId: 'SC05',
+          visitedScenes: addUniqueScene(state.visitedScenes, 'SC05'),
           employeeStep: 'email',
           navigationCount: state.navigationCount + 1,
         };
@@ -140,6 +174,7 @@ export function experienceReducer(
         return {
           ...state,
           sceneId: 'SC06',
+          visitedScenes: addUniqueScene(state.visitedScenes, 'SC06'),
           supervisorStep: 'notification',
           navigationCount: state.navigationCount + 1,
         };
@@ -148,7 +183,12 @@ export function experienceReducer(
       const sceneIdx = SCENE_ORDER.indexOf(state.sceneId);
       const prevScene = SCENE_ORDER[sceneIdx - 1];
       if (!prevScene) return state;
-      return { ...state, sceneId: prevScene, navigationCount: state.navigationCount + 1 };
+      return {
+        ...state,
+        sceneId: prevScene,
+        visitedScenes: addUniqueScene(state.visitedScenes, prevScene),
+        navigationCount: state.navigationCount + 1,
+      };
     }
 
     case 'REPLAY':

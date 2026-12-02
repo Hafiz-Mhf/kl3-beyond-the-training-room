@@ -118,6 +118,39 @@ describe('experienceReducer (6 active scenes + email-only SC05 + single-page SC0
     expect(loadExperienceState()).toEqual(initialExperienceState);
   });
 
+  it('keeps skipped stations unvisited and uncompleted on direct jump while preserving completed stations on Back', () => {
+    // Advance Step 1 -> Step 2 (SC01 completed, SC02 current + visited)
+    let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
+    expect(state.sceneId).toBe('SC02');
+    expect(state.completedScenes).toEqual(['SC01']);
+    expect(state.visitedScenes).toEqual(['SC01', 'SC02']);
+
+    // Direct jump from Step 2 (SC02) to Step 5 (SC06): SC04 and SC05 stay unvisited & uncompleted
+    state = experienceReducer(state, { type: 'GO_TO_SCENE', payload: 'SC06' });
+    expect(state.sceneId).toBe('SC06');
+    expect(state.visitedScenes).toEqual(['SC01', 'SC02', 'SC06']);
+    expect(state.completedScenes).toEqual(['SC01']);
+    expect(state.visitedScenes).not.toContain('SC04');
+    expect(state.visitedScenes).not.toContain('SC05');
+    expect(state.completedScenes).not.toContain('SC04');
+    expect(state.completedScenes).not.toContain('SC05');
+
+    // Advance SC06 -> SC07 marks SC06 completed; navigating BACK preserves SC01 & SC06 completed
+    state = experienceReducer(state, { type: 'NEXT' });
+    expect(state.sceneId).toBe('SC07');
+    expect(state.completedScenes).toEqual(['SC01', 'SC06']);
+
+    state = experienceReducer(state, { type: 'BACK' });
+    expect(state.sceneId).toBe('SC06');
+    expect(state.completedScenes).toEqual(['SC01', 'SC06']);
+
+    // Replay resets visitedScenes and completedScenes cleanly
+    state = experienceReducer(state, { type: 'REPLAY' });
+    expect(state.sceneId).toBe('SC01');
+    expect(state.visitedScenes).toEqual(['SC01']);
+    expect(state.completedScenes).toEqual([]);
+  });
+
   it('remaps stale sessionStorage sceneId SC03 to SC02 while preserving locale and audio', () => {
     window.sessionStorage.setItem(
       EXPERIENCE_STORAGE_KEY,

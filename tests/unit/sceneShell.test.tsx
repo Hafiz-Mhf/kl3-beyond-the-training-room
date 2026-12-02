@@ -37,23 +37,34 @@ describe('SceneShell', () => {
 
     const listEl = nav.querySelector('ol') as HTMLElement;
     expect(listEl.style.gridTemplateColumns).toBe('repeat(6, minmax(0, 1fr))');
-    const railTrackEl = listEl.previousElementSibling as HTMLElement;
+    const railTrackEl = screen.getByTestId('metro-railway-track');
+    expect(railTrackEl).toHaveAttribute('aria-hidden', 'true');
     expect(railTrackEl.style.left).toBe('8.3333%');
     expect(railTrackEl.style.right).toBe('8.3333%');
+    expect(railTrackEl.querySelectorAll('line')).toHaveLength(4); // 2 upcoming rails + 2 traversed rails
 
     const trainTrackEl = screen.getByTestId('metro-express-train').firstElementChild as HTMLElement;
     expect(trainTrackEl.style.left).toBe('8.3333%');
     expect(trainTrackEl.style.right).toBe('8.3333%');
 
-    // Clickable Metro Rail station jumps directly to SC06 (Step 5)
+    // Clickable Metro Rail station jumps directly from Step 1 -> Step 5 (SC06); Steps 2-4 stay upcoming (no auto-checkmarks)
     await user.click(within(nav).getByRole('button', { name: /5 Supervisor Evaluation/i }));
     expect(screen.getByTestId('current-scene')).toHaveTextContent('SC06');
     expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '5');
+    expect(stations[0]).toHaveAttribute('data-station-state', 'visited');
+    expect(stations[1]).toHaveAttribute('data-station-state', 'upcoming');
+    expect(stations[2]).toHaveAttribute('data-station-state', 'upcoming');
+    expect(stations[3]).toHaveAttribute('data-station-state', 'upcoming');
+    expect(stations[4]).toHaveAttribute('data-station-state', 'current');
+    expect(stations[5]).toHaveAttribute('data-station-state', 'upcoming');
 
-    // Clicking MRANTI logo -> returns to SC01
+    // Clicking MRANTI logo -> returns to SC01, then NEXT completes SC01 -> completed checkmark retained on Back
     await user.click(screen.getByRole('button', { name: /MRANTI 30 Years/i }));
     expect(screen.getByTestId('current-scene')).toHaveTextContent('SC01');
     expect(screen.getByTestId('metro-express-train')).toHaveAttribute('data-station', '1');
+    await user.click(screen.getByRole('button', { name: /Go SC02/i }));
+    expect(stations[0]).toHaveAttribute('data-station-state', 'completed');
+    expect(stations[1]).toHaveAttribute('data-station-state', 'current');
 
     // Language switch to BM
     const bmBtn = screen.getByRole('button', { name: /Tukar ke Bahasa Melayu/i });
