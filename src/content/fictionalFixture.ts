@@ -9,6 +9,7 @@ export const FICTIONAL_EMPLOYEE = {
 
 export const COMMUNICATION_SAMPLE = {
   courseName: 'Communication Training',
+  externalOtherProgramme: 'External Workplace Communication & Presentation Workshop',
   monthYear: 'August 2026',
   trainingDateDisplay: '18 August 2026',
   trainingDateInput: '08-18-2026',

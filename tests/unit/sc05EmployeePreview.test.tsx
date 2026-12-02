@@ -84,7 +84,7 @@ describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
     expect(screen.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeInTheDocument();
     expect(screen.getByText(/Sample Employee/i)).toBeInTheDocument();
     expect(screen.getByText(/Sample Department/i)).toBeInTheDocument();
-    expect(screen.getByText(/Communication Training/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Communication Training$/i)).toBeInTheDocument();
     expect(screen.getByText(/Every change matters, whether big or small\./i)).toBeInTheDocument();
     expect(
       screen.getByText(/1\. What are the knowledge\/skills\/competencies/i),
@@ -108,47 +108,46 @@ describe('SC05 Employee Self-Assessment (two-tab read-only preview)', () => {
     ).toBeInTheDocument();
   });
 
-  it('supports optional independent Q1/Q2/Q3 sample exploration without saving to sessionStorage or gating Continue', async () => {
+  it('supports optional Internal/External branch switching and direct Q1/Q2/Q3 sample exploration without saving to sessionStorage', async () => {
     const user = userEvent.setup();
     renderSC05();
 
     await user.click(screen.getByRole('button', { name: /Preview Jotform Assessment/i }));
 
-    // Samples are hidden by default (never pre-filled automatically)
-    expect(screen.queryByText(/structured listening/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/concise bullet-point summaries/i)).not.toBeInTheDocument();
-
     const storageBefore = window.sessionStorage.getItem('mranti-kl3-experience-v3');
 
-    // Q1 optional sample toggle
-    await user.click(screen.getByRole('button', { name: /Show sample response/i }));
+    // Internal Training is default -> "if not listed above" hidden until External Training is selected
+    expect(screen.getByRole('button', { name: /Internal Training/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.queryByText(/if not listed above/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /External Training/i }));
+    expect(screen.getByRole('button', { name: /External Training/i })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByText(/if not listed above/i)).toBeInTheDocument();
+
+    // Q1 shows its illustrative sample directly (no extra Show/Hide button)
     expect(screen.getByText(/Illustrative example · Communication Training/i)).toBeInTheDocument();
     expect(screen.getByText(/structured listening/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Hide sample response/i }));
-    expect(screen.queryByText(/structured listening/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Show sample response/i })).not.toBeInTheDocument();
 
-    // Q2 & Q3 independent Yes/No selection + optional sample reveal
+    // Q2 & Q3 start neutral (no sample revealed until Yes/No tapped)
+    expect(screen.queryByText(/concise bullet-point summaries/i)).not.toBeInTheDocument();
+
     const yesButtons = screen.getAllByRole('button', { name: /^Yes$/i });
     const noButtons = screen.getAllByRole('button', { name: /^No$/i });
 
-    // Select Yes on Q2 and No on Q3 independently
+    // Select Yes on Q2 and No on Q3 independently -> matching illustrative responses show immediately
     await user.click(yesButtons[0]!);
     expect(yesButtons[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(yesButtons[1]).toHaveAttribute('aria-pressed', 'false');
-    expect(noButtons[1]).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText(/concise bullet-point summaries/i)).toBeInTheDocument();
 
     await user.click(noButtons[1]!);
     expect(noButtons[1]).toHaveAttribute('aria-pressed', 'true');
-    expect(yesButtons[0]).toHaveAttribute('aria-pressed', 'true');
-
-    // Reveal both Q2 (Yes) and Q3 (No) illustrative examples independently
-    const showBtns = screen.getAllByRole('button', { name: /Show sample response/i });
-    expect(showBtns).toHaveLength(3); // Q1 + Q2 + Q3
-    await user.click(showBtns[1]!);
-    expect(screen.getByText(/concise bullet-point summaries/i)).toBeInTheDocument();
-
-    const remainingShowBtns = screen.getAllByRole('button', { name: /Show sample response/i });
-    await user.click(remainingShowBtns[1]!);
     expect(screen.getByText(/independent desk analysis/i)).toBeInTheDocument();
 
     // Switching Q2 from Yes -> No updates its illustrative example in place

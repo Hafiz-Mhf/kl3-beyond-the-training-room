@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Eye, EyeOff, Info, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Info, ShieldCheck } from 'lucide-react';
 import mrantiLogo from '../../assets/brand/mranti-logo.png';
 import {
   COMMUNICATION_SAMPLE,
@@ -9,7 +9,7 @@ import {
 import { getCopy } from '../../content/i18n';
 import { useExperience } from '../../state/ExperienceContext';
 import { playSfx } from '../../audio/audioEngine';
-import type { Locale } from '../../state/experienceTypes';
+import type { Locale, TrainingType } from '../../state/experienceTypes';
 
 interface JotformPreviewProps {
   locale: Locale;
@@ -23,17 +23,20 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
   const copy = getCopy(locale).sc05;
 
   // Ephemeral local-only exploration state (never saved to sessionStorage or submitted)
-  const [q1ShowSample, setQ1ShowSample] = useState(false);
+  const [trainingBranch, setTrainingBranch] = useState<TrainingType>('internal');
   const [q2Choice, setQ2Choice] = useState<OptionalChoice>(null);
-  const [q2ShowSample, setQ2ShowSample] = useState(false);
   const [q3Choice, setQ3Choice] = useState<OptionalChoice>(null);
-  const [q3ShowSample, setQ3ShowSample] = useState(false);
+
+  const selectBranch = (branch: TrainingType) => {
+    if (trainingBranch === branch) return;
+    playSfx('select', sfxEnabled);
+    setTrainingBranch(branch);
+  };
 
   const toggleQ2 = (val: 'yes' | 'no') => {
     if (q2Choice === val) {
       playSfx('click', sfxEnabled);
       setQ2Choice(null);
-      setQ2ShowSample(false);
       return;
     }
     playSfx('select', sfxEnabled);
@@ -44,7 +47,6 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
     if (q3Choice === val) {
       playSfx('click', sfxEnabled);
       setQ3Choice(null);
-      setQ3ShowSample(false);
       return;
     }
     playSfx('select', sfxEnabled);
@@ -123,7 +125,7 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
             </div>
           </section>
 
-          {/* 2. Training Information (Read-Only) */}
+          {/* 2. Training Information (Optional Internal / External Switch Showing Real Field Difference) */}
           <section aria-labelledby="jf-sec-training" className="space-y-3">
             <h3
               id="jf-sec-training"
@@ -132,19 +134,50 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
               {copy.secTraining}
             </h3>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1 sm:col-span-2">
-                <p className="text-xs font-semibold text-[#334155]">
-                  {JOTFORM_COPY.trainingTypeLabel} <span className="text-red-600">*</span>
-                </p>
-                <div className="rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] px-3 py-2 text-sm text-[#334155]">
-                  {copy.trainingTypeValue}
-                </div>
+            <fieldset className="space-y-1.5">
+              <legend className="text-xs font-semibold text-[#334155]">
+                {JOTFORM_COPY.trainingTypeLabel} <span className="text-red-600">*</span>
+              </legend>
+              <div className="grid grid-cols-2 max-w-md overflow-hidden rounded-lg border border-[#B9DCEB] bg-white">
+                {(['internal', 'external'] as const).map((branch, idx) => {
+                  const selected = trainingBranch === branch;
+                  return (
+                    <button
+                      key={branch}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => selectBranch(branch)}
+                      className={`inline-flex min-h-[44px] items-center justify-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold transition-colors duration-150 ${
+                        idx === 0 ? 'border-r border-[#B9DCEB]' : ''
+                      } ${
+                        selected
+                          ? 'bg-[#007D87] text-white'
+                          : 'bg-white text-[#092354] hover:bg-[#EDF9FB]'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border-2 ${
+                          selected ? 'border-white bg-white/25' : 'border-[#52667E]/60'
+                        }`}
+                      >
+                        {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                      </span>
+                      <span>{branch === 'internal' ? copy.internalBtn : copy.externalBtn}</span>
+                    </button>
+                  );
+                })}
               </div>
+              <p className="text-[11px] text-[#52667E]">{copy.branchSwitchNote}</p>
+            </fieldset>
 
+            <div aria-live="polite" className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-[#334155]">
-                  {JOTFORM_COPY.trainingDateCombinedLabel} <span className="text-red-600">*</span>
+                  {trainingBranch === 'internal'
+                    ? JOTFORM_COPY.internalDateLabel
+                    : JOTFORM_COPY.externalDateLabel}{' '}
+                  <span className="text-red-600">*</span>
                 </p>
                 <div className="tabular-nums-ui rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] px-3 py-2 text-sm text-[#334155]">
                   {COMMUNICATION_SAMPLE.trainingDateInput} ({COMMUNICATION_SAMPLE.trainingDateDisplay})
@@ -153,19 +186,28 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
 
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-[#334155]">
-                  {JOTFORM_COPY.trainingProgrammeCombinedLabel}{' '}
+                  {trainingBranch === 'internal'
+                    ? JOTFORM_COPY.internalProgrammeLabel
+                    : JOTFORM_COPY.externalProgrammeLabel}{' '}
                   <span className="text-red-600">*</span>
                 </p>
                 <div className="rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] px-3 py-2 text-sm text-[#334155]">
                   {COMMUNICATION_SAMPLE.courseName}
                 </div>
               </div>
-            </div>
 
-            <p className="rounded-xl border border-[#D3E3ED] bg-[#F4F9FC] px-3.5 py-2.5 text-xs leading-relaxed text-[#475569]">
-              <strong className="text-[#092354]">{copy.externalDiffLead}</strong>{' '}
-              {copy.externalDiffBody}
-            </p>
+              {trainingBranch === 'external' && (
+                <div className="space-y-1 sm:col-span-2">
+                  <p className="text-xs font-semibold text-[#334155]">
+                    {JOTFORM_COPY.externalIfNotListedLabel}{' '}
+                    <span className="font-normal text-[#52667E]">{copy.optionalTag}</span>
+                  </p>
+                  <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3 py-2 text-sm text-[#334155]">
+                    {COMMUNICATION_SAMPLE.externalOtherProgramme}
+                  </div>
+                </div>
+              )}
+            </div>
           </section>
 
           {/* 3. Learning Objectives (Read-Only) */}
@@ -186,7 +228,7 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
             </div>
           </section>
 
-          {/* 4. Self-Assessment Questions (Optionally Interactive — Temporary Local Preview) */}
+          {/* 4. Self-Assessment Questions (Direct Illustrative Sample on Q1 + Optional Yes/No on Q2 & Q3) */}
           <section aria-labelledby="jf-sec-questions" className="space-y-5">
             <h3
               id="jf-sec-questions"
@@ -205,48 +247,20 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
               </p>
             </div>
 
-            {/* Question 1 — Optional Show/Hide Sample Response */}
+            {/* Question 1 — Direct Illustrative Sample Response */}
             <div className="space-y-2">
               <p className="text-sm font-semibold text-[#092354] leading-snug">
                 {JOTFORM_COPY.q1Label} <span className="text-red-600">*</span>
               </p>
-
-              <div aria-live="polite" className="space-y-2">
-                {q1ShowSample ? (
-                  <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1 transition-colors duration-150">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
-                      {copy.illustrativeBadge}
-                    </p>
-                    <p className="text-sm text-[#092354] leading-relaxed">{copy.commSamples.q1}</p>
-                  </div>
-                ) : (
-                  <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm italic text-[#52667E] leading-relaxed">
-                    {copy.q1Placeholder}
-                  </div>
-                )}
-
-                <div>
-                  <button
-                    type="button"
-                    aria-expanded={q1ShowSample}
-                    onClick={() => {
-                      playSfx('click', sfxEnabled);
-                      setQ1ShowSample((prev) => !prev);
-                    }}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#C1D7E6] bg-white px-3.5 py-2 text-xs font-semibold text-[#006B74] transition-colors duration-150 hover:border-[#007D87] hover:bg-[#EDF9FB]"
-                  >
-                    {q1ShowSample ? (
-                      <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    )}
-                    <span>{q1ShowSample ? copy.hideSampleBtn : copy.showSampleBtn}</span>
-                  </button>
-                </div>
+              <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
+                  {copy.illustrativeBadge}
+                </p>
+                <p className="text-sm text-[#092354] leading-relaxed">{copy.commSamples.q1}</p>
               </div>
             </div>
 
-            {/* Question 2 — Optional Yes/No + In-Place Elaboration + Optional Sample Toggle */}
+            {/* Question 2 — Optional Yes/No Revealing Matching Illustrative Response Immediately */}
             <fieldset className="space-y-2.5 border-t border-[#E2E8F0] pt-4">
               <legend className="text-sm font-semibold text-[#092354] leading-snug">
                 {JOTFORM_COPY.q2Label} <span className="text-red-600">*</span>
@@ -286,12 +300,12 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                 <p className="text-[11px] text-[#52667E]">{copy.selectPromptNote}</p>
               </div>
 
-              <div aria-live="polite" className="space-y-2">
+              <div aria-live="polite" className="space-y-1.5">
                 <p className="text-xs font-semibold text-[#334155]">
                   {JOTFORM_COPY.elaborateLabel} <span className="text-red-600">*</span>
                 </p>
 
-                {q2Choice && q2ShowSample ? (
+                {q2Choice ? (
                   <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1 transition-colors duration-150">
                     <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
                       {copy.illustrativeBadgeChoice(q2Choice)}
@@ -305,31 +319,10 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                     {copy.q2Placeholder}
                   </div>
                 )}
-
-                {q2Choice && (
-                  <div>
-                    <button
-                      type="button"
-                      aria-expanded={q2ShowSample}
-                      onClick={() => {
-                        playSfx('click', sfxEnabled);
-                        setQ2ShowSample((prev) => !prev);
-                      }}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#C1D7E6] bg-white px-3.5 py-2 text-xs font-semibold text-[#006B74] transition-colors duration-150 hover:border-[#007D87] hover:bg-[#EDF9FB]"
-                    >
-                      {q2ShowSample ? (
-                        <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      )}
-                      <span>{q2ShowSample ? copy.hideSampleBtn : copy.showSampleBtn}</span>
-                    </button>
-                  </div>
-                )}
               </div>
             </fieldset>
 
-            {/* Question 3 — Optional Yes/No + In-Place Elaboration + Optional Sample Toggle */}
+            {/* Question 3 — Optional Yes/No Revealing Matching Illustrative Response Immediately */}
             <fieldset className="space-y-2.5 border-t border-[#E2E8F0] pt-4">
               <legend className="text-sm font-semibold text-[#092354] leading-snug">
                 {JOTFORM_COPY.q3Label} <span className="text-red-600">*</span>
@@ -369,12 +362,12 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                 <p className="text-[11px] text-[#52667E]">{copy.selectPromptNote}</p>
               </div>
 
-              <div aria-live="polite" className="space-y-2">
+              <div aria-live="polite" className="space-y-1.5">
                 <p className="text-xs font-semibold text-[#334155]">
                   {JOTFORM_COPY.elaborateLabel} <span className="text-red-600">*</span>
                 </p>
 
-                {q3Choice && q3ShowSample ? (
+                {q3Choice ? (
                   <div className="rounded-lg border border-[#B9DCEB] bg-[#F4FBFD] px-3.5 py-2.5 space-y-1 transition-colors duration-150">
                     <p className="text-[11px] font-bold uppercase tracking-wide text-[#006B74]">
                       {copy.illustrativeBadgeChoice(q3Choice)}
@@ -386,27 +379,6 @@ export function JotformPreview({ locale }: JotformPreviewProps) {
                 ) : (
                   <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm italic text-[#52667E] leading-relaxed">
                     {copy.q3Placeholder}
-                  </div>
-                )}
-
-                {q3Choice && (
-                  <div>
-                    <button
-                      type="button"
-                      aria-expanded={q3ShowSample}
-                      onClick={() => {
-                        playSfx('click', sfxEnabled);
-                        setQ3ShowSample((prev) => !prev);
-                      }}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#C1D7E6] bg-white px-3.5 py-2 text-xs font-semibold text-[#006B74] transition-colors duration-150 hover:border-[#007D87] hover:bg-[#EDF9FB]"
-                    >
-                      {q3ShowSample ? (
-                        <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      )}
-                      <span>{q3ShowSample ? copy.hideSampleBtn : copy.showSampleBtn}</span>
-                    </button>
                   </div>
                 )}
               </div>

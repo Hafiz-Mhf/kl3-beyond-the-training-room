@@ -97,18 +97,16 @@ export interface LocalizedCopy {
     secTraining: string;
     secObjectives: string;
     secQuestions: string;
-    trainingTypeValue: string;
-    externalDiffLead: string;
-    externalDiffBody: string;
+    internalBtn: string;
+    externalBtn: string;
+    branchSwitchNote: string;
+    optionalTag: string;
     objectivesPlaceholder: string;
     applicationBannerLead: string;
     applicationBannerBody: string;
-    q1Placeholder: string;
     q2Placeholder: string;
     q3Placeholder: string;
     selectPromptNote: string;
-    showSampleBtn: string;
-    hideSampleBtn: string;
     illustrativeBadge: string;
     illustrativeBadgeChoice: (val: 'yes' | 'no') => string;
     commSamples: {
@@ -336,24 +334,18 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       secTraining: '2. Training Information',
       secObjectives: '3. Learning Objectives',
       secQuestions: '4. Self-Assessment Questions',
-      trainingTypeValue: 'Internal Training / External Training',
-      externalDiffLead: 'Internal vs. External Training:',
-      externalDiffBody:
-        'Both paths ask for training date, programme name, and learning objectives. External Training also includes an optional "if not listed above" field when your course is not in the dropdown.',
+      internalBtn: 'Internal Training',
+      externalBtn: 'External Training',
+      branchSwitchNote: 'Optional: switch to see how External Training adds an extra field',
+      optionalTag: '(optional)',
       objectivesPlaceholder:
         'Copied from your KL3 invitation email, where applicable for your registered programme.',
       applicationBannerLead: 'Every change matters, whether big or small.',
       applicationBannerBody:
         'Share the changes you have applied in your behaviour or work practices as a result of the training. Even small improvements count.',
-      q1Placeholder:
-        'Briefly list the main knowledge, skills, or competencies you gained from the training.',
-      q2Placeholder:
-        'Select Yes or No above to explore an illustrative sample response for this question.',
-      q3Placeholder:
-        'Select Yes or No above to explore an illustrative sample response for this question.',
-      selectPromptNote: 'Optional: tap Yes or No to preview how this question works',
-      showSampleBtn: 'Show sample response',
-      hideSampleBtn: 'Hide sample response',
+      q2Placeholder: 'Tap Yes or No above to see an illustrative sample response.',
+      q3Placeholder: 'Tap Yes or No above to see an illustrative sample response.',
+      selectPromptNote: 'Optional: tap Yes or No to preview an illustrative response',
       illustrativeBadge: 'Illustrative example · Communication Training',
       illustrativeBadgeChoice: (val) =>
         `Illustrative example (${val === 'yes' ? 'Yes' : 'No'}) · Communication Training`,
@@ -617,24 +609,18 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       secTraining: '2. Maklumat Latihan',
       secObjectives: '3. Objektif Pembelajaran',
       secQuestions: '4. Soalan Penilaian Kendiri',
-      trainingTypeValue: 'Latihan Dalaman / Latihan Luaran',
-      externalDiffLead: 'Latihan Dalaman vs. Luaran:',
-      externalDiffBody:
-        'Kedua-duanya memerlukan tarikh latihan, nama program, dan objektif pembelajaran. Latihan Luaran turut menyediakan medan pilihan "if not listed above" jika kursus tiada dalam senarai.',
+      internalBtn: 'Latihan Dalaman',
+      externalBtn: 'Latihan Luaran',
+      branchSwitchNote: 'Pilihan: tukar untuk lihat medan tambahan bagi Latihan Luaran',
+      optionalTag: '(pilihan)',
       objectivesPlaceholder:
         'Disalin daripada e-mel jemputan KL3 anda, jika berkenaan bagi program berdaftar.',
       applicationBannerLead: 'Setiap perubahan bermakna, sama ada besar atau kecil.',
       applicationBannerBody:
         'Kongsikan perubahan yang telah anda laksanakan dalam tingkah laku atau amalan kerja hasil daripada latihan yang diikuti. Penambahbaikan kecil juga diambil kira.',
-      q1Placeholder:
-        'Nyatakan secara ringkas ilmu, kemahiran, atau kompetensi utama yang diperoleh daripada latihan.',
-      q2Placeholder:
-        'Pilih Yes atau No di atas untuk melihat contoh jawapan ilustrasi bagi soalan ini.',
-      q3Placeholder:
-        'Pilih Yes atau No di atas untuk melihat contoh jawapan ilustrasi bagi soalan ini.',
-      selectPromptNote: 'Pilihan: klik Yes atau No untuk lihat cara soalan ini berfungsi',
-      showSampleBtn: 'Lihat contoh jawapan',
-      hideSampleBtn: 'Sembunyikan contoh jawapan',
+      q2Placeholder: 'Klik Yes atau No di atas untuk lihat contoh jawapan ilustrasi.',
+      q3Placeholder: 'Klik Yes atau No di atas untuk lihat contoh jawapan ilustrasi.',
+      selectPromptNote: 'Pilihan: klik Yes atau No untuk lihat contoh jawapan ilustrasi',
       illustrativeBadge: 'Contoh ilustrasi · Communication Training',
       illustrativeBadgeChoice: (val) =>
         `Contoh ilustrasi (${val === 'yes' ? 'Yes / Ya' : 'No / Tidak'}) · Communication Training`,
