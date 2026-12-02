@@ -428,28 +428,29 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc07: {
       leadText: 'Make Learning',
       accentText: 'Count.',
-      subtitle: 'Every training is a chance to make daily work a little smoother and smarter.',
+      subtitle: 'Turn what you learn into meaningful improvements at work.',
       pillars: ['Learn', 'Apply', 'Impact'],
       takeaways: [
         {
-          title: 'Apply right away.',
-          detail: 'Start applying what you learned immediately across the 3-month window.',
+          title: 'Apply immediately',
+          detail: 'Start putting new skills into practice right after training.',
         },
         {
-          title: 'Every change matters.',
+          title: 'Every change matters',
           detail: 'Even small improvements in your behaviour or work practices count.',
         },
         {
-          title: 'After 3 months.',
+          title: 'Look out for your KL3 email',
           detail:
-            'Open your KL3 email (up to 6 months for complex courses) to complete your self-assessment.',
+            'Sent 3 months after Talent Development-registered training (up to 6 months for more complex programmes).',
         },
         {
-          title: '3-day supervisor review.',
-          detail: 'Immediate supervisors review and validate within 3 days of receipt.',
+          title: 'Supervisor evaluation',
+          detail:
+            'Your immediate supervisor reviews and completes the evaluation within 3 days of receipt.',
         },
       ],
-      nextStepHeading: 'Ready for your official assessment?',
+      nextStepHeading: 'Your next step',
       nextStepBody:
         'Open your original Talent Development KL3 email to access your official Jotform link and deadline. Your supervisor evaluation follows after you submit.',
       disclaimer:
@@ -718,29 +719,31 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc07: {
       leadText: 'Jadikan Ilmu',
       accentText: 'Bermakna.',
-      subtitle: 'Setiap latihan adalah peluang untuk mudahkan dan mantapkan cara kita bekerja.',
+      subtitle:
+        'Terjemahkan apa yang anda pelajari kepada penambahbaikan bermakna di tempat kerja.',
       pillars: ['Belajar', 'Amalkan', 'Impak'],
       takeaways: [
         {
-          title: 'Amalkan segera.',
-          detail: 'Mula amalkan ilmu sejurus selepas latihan sepanjang tempoh aplikasi 3 bulan.',
+          title: 'Amalkan segera',
+          detail: 'Mula praktikkan kemahiran baharu sejurus selepas tamat latihan.',
         },
         {
-          title: 'Setiap perubahan bermakna.',
+          title: 'Setiap perubahan bermakna',
           detail:
             'Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
         },
         {
-          title: 'Selepas 3 bulan.',
+          title: 'Nantikan e-mel KL3 anda',
           detail:
-            'Buka e-mel KL3 anda (sehingga 6 bulan bagi kursus kompleks) untuk melengkapkan penilaian kendiri.',
+            'Dihantar 3 bulan selepas program latihan berdaftar di bawah Talent Development (sehingga 6 bulan bagi program lebih kompleks).',
         },
         {
-          title: 'Semakan 3 hari.',
-          detail: 'Pengurus anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
+          title: 'Penilaian pengurus',
+          detail:
+            'Pengurus terdekat anda menyemak dan melengkapkan penilaian dalam tempoh 3 hari selepas diterima.',
         },
       ],
-      nextStepHeading: 'Sedia untuk penilaian rasmi anda?',
+      nextStepHeading: 'Langkah seterusnya',
       nextStepBody:
         'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Penilaian oleh pengurus menyusul selepas anda menghantar borang.',
       disclaimer: 'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',

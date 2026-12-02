@@ -114,8 +114,9 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
 
     // SC07 Closing + Keyboard Replay
     await expect(page.getByRole('heading', { name: /Make Learning Count/i })).toBeVisible();
+    await expect(page.getByText(/^Every change matters$/i)).toBeVisible();
     await expect(
-      page.getByText(/Every change matters\. Even small improvements in your behaviour/i),
+      page.getByText(/Even small improvements in your behaviour or work practices count/i),
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-desktop.png'), fullPage: true });
     await assertAxeClean();

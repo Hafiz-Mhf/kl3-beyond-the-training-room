@@ -36,14 +36,45 @@ export function SC07Close() {
     () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) return;
-      gsap.from('.close-pillar', {
-        y: 8,
-        opacity: 0.8,
-        duration: 0.45,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out', clearProps: 'transform,opacity' },
       });
+
+      tl.from('.close-arrival', {
+        y: 8,
+        opacity: 0,
+        duration: 0.4,
+      })
+        .from(
+          '.close-pillar',
+          {
+            y: 8,
+            opacity: 0,
+            duration: 0.36,
+            stagger: 0.055,
+          },
+          '-=0.26',
+        )
+        .from(
+          '.close-takeaway',
+          {
+            y: 10,
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.05,
+          },
+          '-=0.22',
+        )
+        .from(
+          '.close-next-step',
+          {
+            y: 10,
+            opacity: 0,
+            duration: 0.4,
+          },
+          '-=0.24',
+        );
     },
     { scope: containerRef },
   );
@@ -61,7 +92,7 @@ export function SC07Close() {
         <svg
           viewBox="0 0 680 72"
           aria-hidden="true"
-          className="pointer-events-none mx-auto -mb-2 sm:-mb-4 h-9 sm:h-auto w-full max-w-xl opacity-85"
+          className="close-arrival pointer-events-none mx-auto -mb-2 sm:-mb-4 h-9 sm:h-auto w-full max-w-xl opacity-85"
         >
           <defs>
             <linearGradient id="horizonArc" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -92,7 +123,7 @@ export function SC07Close() {
             accentText={copy.accentText}
             className="text-[1.875rem] leading-tight sm:text-5xl lg:text-[3.15rem]"
           />
-          <p className="mx-auto max-w-[54ch] text-balance text-sm leading-relaxed text-[#52667E] sm:text-base">
+          <p className="close-arrival mx-auto max-w-[54ch] text-balance text-sm leading-relaxed text-[#52667E] sm:text-base">
             {copy.subtitle}
           </p>
         </div>
@@ -103,38 +134,43 @@ export function SC07Close() {
             <BookOpen className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
             <span className="whitespace-nowrap">{copy.pillars[0]}</span>
           </div>
-          <ArrowRight className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+          <ArrowRight className="close-pillar h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
           <div className="close-pillar inline-flex shrink-0 items-center justify-center gap-1 min-[375px]:gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#D3E3ED] bg-white px-2 min-[375px]:px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] min-[375px]:text-xs sm:text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
             <Briefcase className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
             <span className="whitespace-nowrap">{copy.pillars[1]}</span>
           </div>
-          <ArrowRight className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+          <ArrowRight className="close-pillar h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
           <div className="close-pillar inline-flex shrink-0 items-center justify-center gap-1 min-[375px]:gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#D3E3ED] bg-white px-2 min-[375px]:px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] min-[375px]:text-xs sm:text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
             <BarChart3 className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
             <span className="whitespace-nowrap">{copy.pillars[2]}</span>
           </div>
         </div>
 
-        {/* Scannable 2x2 Key Takeaways with Bold Lead Phrases */}
-        <ul className="grid gap-2 sm:gap-2.5 text-left sm:grid-cols-2">
+        {/* Scannable 2x2 Key Takeaways with Stacked Bold Headings & Concise Descriptions */}
+        <ul className="grid gap-2.5 sm:gap-3 text-left sm:grid-cols-2">
           {copy.takeaways.map((item) => (
             <li
               key={item.title}
-              className="flex items-start gap-2.5 rounded-xl border border-[#D3E3ED] bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-sm leading-relaxed text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]"
+              className="close-takeaway flex items-start gap-2.5 rounded-xl border border-[#D3E3ED] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5 shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]"
             >
               <CheckCircle2
                 className="mt-0.5 h-4 w-4 shrink-0 text-[#007D87]"
                 aria-hidden="true"
               />
-              <span>
-                <strong className="font-semibold text-[#092354]">{item.title}</strong> {item.detail}
-              </span>
+              <div className="min-w-0 space-y-1">
+                <p className="text-[13px] sm:text-sm font-bold leading-snug text-[#092354]">
+                  {item.title}
+                </p>
+                <p className="text-[13px] sm:text-sm leading-relaxed text-[#3B506B]">
+                  <LocalizedText text={item.detail} locale={state.locale} />
+                </p>
+              </div>
             </li>
           ))}
         </ul>
 
         {/* Official Assessment Next-Step Callout (Consistent with SC05 & SC06 Callout Language) */}
-        <div className="surface-depth rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA]/95 p-3.5 sm:p-4 text-left space-y-2.5">
+        <div className="close-next-step surface-depth rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA]/95 p-3.5 sm:p-4 text-left space-y-2.5">
           <div className="flex items-start gap-3">
             <div className="rounded-xl border border-[#D3E3ED] bg-white p-2 text-[#007D87] shrink-0">
               <MailCheck className="h-5 w-5" aria-hidden="true" />
