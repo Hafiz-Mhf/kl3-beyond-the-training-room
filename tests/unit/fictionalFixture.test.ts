@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   BOMBA_SAMPLE,
+  COMMUNICATION_SAMPLE,
   FICTIONAL_EMPLOYEE,
   JOTFORM_COPY,
   SUPERVISOR_COPY,
@@ -36,6 +37,7 @@ describe('fictionalFixture & 6-scene active registry privacy invariants', () => 
   it('uses strictly fictional identities with no personal MRANTI emails or live Jotform URLs', () => {
     const serialized = JSON.stringify({
       FICTIONAL_EMPLOYEE,
+      COMMUNICATION_SAMPLE,
       BOMBA_SAMPLE,
       JOTFORM_COPY,
       SUPERVISOR_COPY,

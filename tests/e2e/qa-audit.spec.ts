@@ -84,40 +84,32 @@ test.describe('Deep Browser Automation QA Audit', () => {
     ).toBeVisible();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC05: Email -> Details (Internal + External) -> Questions (No + No)
+    // SC05: Two-tab read-only preview (KL3 Email <-> Jotform Self-Assessment), unlocked Continue
     await expect(page.locator('#sc05-heading')).toBeFocused();
-    await page.getByRole('button', { name: /Open Simulated Form/i }).click();
-    await expect(page.getByLabel(/if not listed above/i)).toHaveCount(0);
-    await page.getByRole('button', { name: /External Training/i }).click();
-    await expect(page.getByLabel(/if not listed above/i)).toBeVisible();
-    await page.getByRole('button', { name: /Internal Training/i }).click();
-    await expect(page.getByLabel(/if not listed above/i)).toHaveCount(0);
-    await page.getByRole('button', { name: /^Next$/i }).click();
+    await expect(page.getByRole('tab', { name: /KL3 Email/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
+    await page.getByRole('button', { name: /Preview Jotform Assessment/i }).click();
+    await expect(page.getByRole('tab', { name: /Jotform Self-Assessment/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeVisible();
+    await expect(page.getByText(/if not listed above/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Submit Simulation/i })).toHaveCount(0);
 
-    const submitBtn = page.getByRole('button', { name: /Submit Simulation/i });
-    await expect(submitBtn).toBeDisabled();
-    const noButtons = page.getByRole('button', { name: /^No$/i });
-    const yesButtons = page.getByRole('button', { name: /^Yes$/i });
+    // Switch back to Email tab freely and continue straight to SC06 without completing any inputs
+    await page.getByRole('tab', { name: /KL3 Email/i }).click();
+    await expect(page.getByText(/Dear Employee,/i)).toBeVisible();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    await yesButtons.nth(0).click();
-    await expect(page.getByText(/quick briefing/i)).toBeVisible();
-    await noButtons.nth(0).click();
-    await expect(page.getByText(/have not had a safety drill/i)).toBeVisible();
-    await expect(submitBtn).toBeDisabled();
-
-    await noButtons.nth(1).click();
-    await expect(page.getByText(/have not seen a change/i)).toBeVisible();
-    await expect(submitBtn).toBeEnabled();
-    await submitBtn.click();
-
-    await expect(page.getByText(/Simulation Complete — No data was sent/i)).toBeVisible();
-    await page.getByRole('button', { name: /Continue to Supervisor Evaluation/i }).click();
-
-    // SC06: verify No/No carried over, Go to Inbox disabled, no invented controls
+    // SC06: verify Go to Inbox disabled, default review visible, no invented controls
     await expect(page.getByRole('button', { name: /Go to Inbox/i })).toBeDisabled();
     await page.getByRole('button', { name: /^View Task$/i }).click();
-    await expect(page.getByText(/have not had a safety drill/i)).toBeVisible();
-    await expect(page.getByText(/have not seen a change/i)).toBeVisible();
+    await expect(page.getByText(/floor evacuation plan/i)).toBeVisible();
+    await expect(page.getByText(/more confident spotting potential fire hazards/i)).toBeVisible();
     await page.getByRole('button', { name: /Review Responsibilities/i }).click();
     await expect(page.getByRole('button', { name: /Approve/i })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Reject/i })).toHaveCount(0);

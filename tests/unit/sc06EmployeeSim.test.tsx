@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from '../../src/App';
 
 describe('Full 6-scene user journey in ENG and BM', () => {
-  it('navigates SC01 -> SC02 -> SC04 -> SC05 -> SC06 -> SC07 in ENG with SC05->SC06 carry-over and Replay', async () => {
+  it('navigates SC01 -> SC02 -> SC04 -> SC05 (two-tab preview) -> SC06 -> SC07 -> Replay in ENG', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -33,35 +33,33 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
-    // SC05 Employee Email -> Details (External) -> Questions (No, Yes) -> Submission
+    // SC05 Employee Self-Assessment: default KL3 Email -> Preview Jotform Assessment -> Continue unlocked
     expect(
       await screen.findByRole(
         'heading',
-        { name: /Self-Assessment by Employee/i },
+        { name: /Employee Self-Assessment/i },
         { timeout: 4000 },
       ),
     ).toBeInTheDocument();
     expect(screen.getByText(/registered by Talent Development/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Open Simulated Form/i }));
-    await user.click(screen.getByRole('button', { name: /External Training/i }));
-    expect(screen.getByLabelText(/if not listed above/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /^Next$/i }));
+    expect(screen.getByText(/Sample Email · For Reference Only/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
 
-    const noButtons = screen.getAllByRole('button', { name: /^No$/i });
-    const yesButtons = screen.getAllByRole('button', { name: /^Yes$/i });
-    await user.click(noButtons[0]!);
-    await user.click(yesButtons[1]!);
-    await user.click(screen.getByRole('button', { name: /Submit Simulation/i }));
-    expect(screen.getByText(/Simulation Complete — No data was sent/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Preview Jotform Assessment/i }));
+    expect(screen.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeInTheDocument();
+    expect(screen.getByText(/Every change matters, whether big or small\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/forwarded to your immediate supervisor for evaluation/i),
+    ).toBeInTheDocument();
 
     // SC05 -> SC06 Supervisor Evaluation
-    await user.click(screen.getByRole('button', { name: /Continue to Supervisor Evaluation/i }));
+    await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(
       await screen.findByText(/A task is assigned to you\./i, undefined, { timeout: 4000 }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^View Task$/i }));
 
-    expect(screen.getByText(/have not had a safety drill/i)).toBeInTheDocument();
+    expect(screen.getByText(/floor evacuation plan/i)).toBeInTheDocument();
     expect(screen.getByText(/more confident spotting potential fire hazards/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Review Responsibilities/i }));

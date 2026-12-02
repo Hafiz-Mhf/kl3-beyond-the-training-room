@@ -1,6 +1,5 @@
 import { ACTIVE_SCENE_IDS } from '../content/scenes';
 import type {
-  EmployeeSimStep,
   ExperienceAction,
   ExperienceState,
   SceneId,
@@ -8,7 +7,6 @@ import type {
 } from './experienceTypes';
 
 const SCENE_ORDER: readonly SceneId[] = ACTIVE_SCENE_IDS;
-const EMPLOYEE_ORDER: readonly EmployeeSimStep[] = ['email', 'details', 'questions', 'handoff'];
 const SUPERVISOR_ORDER: readonly SupervisorSimStep[] = [
   'notification',
   'review',
@@ -61,6 +59,9 @@ export function experienceReducer(
     case 'SELECT_AREA':
       return { ...state, sc04SelectedArea: action.payload };
 
+    case 'SET_EMPLOYEE_TAB':
+      return { ...state, employeeStep: action.payload };
+
     case 'SET_TRAINING_TYPE':
       return { ...state, trainingType: action.payload };
 
@@ -86,15 +87,16 @@ export function experienceReducer(
         return state;
       }
 
+      if (state.sceneId === 'SC04') {
+        return {
+          ...state,
+          sceneId: 'SC05',
+          employeeStep: 'email',
+          navigationCount: state.navigationCount + 1,
+        };
+      }
+
       if (state.sceneId === 'SC05') {
-        if (state.employeeStep === 'questions' && (!state.q2Answer || !state.q3Answer)) {
-          return state;
-        }
-        const idx = EMPLOYEE_ORDER.indexOf(state.employeeStep);
-        const nextSub = EMPLOYEE_ORDER[idx + 1];
-        if (nextSub) {
-          return { ...state, employeeStep: nextSub, navigationCount: state.navigationCount + 1 };
-        }
         return {
           ...state,
           sceneId: 'SC06',
@@ -122,11 +124,6 @@ export function experienceReducer(
       if (state.isTransitioning) return state;
 
       if (state.sceneId === 'SC05') {
-        const idx = EMPLOYEE_ORDER.indexOf(state.employeeStep);
-        const prevSub = EMPLOYEE_ORDER[idx - 1];
-        if (prevSub) {
-          return { ...state, employeeStep: prevSub, navigationCount: state.navigationCount + 1 };
-        }
         return { ...state, sceneId: 'SC04', navigationCount: state.navigationCount + 1 };
       }
 
@@ -139,7 +136,7 @@ export function experienceReducer(
         return {
           ...state,
           sceneId: 'SC05',
-          employeeStep: 'handoff',
+          employeeStep: 'email',
           navigationCount: state.navigationCount + 1,
         };
       }

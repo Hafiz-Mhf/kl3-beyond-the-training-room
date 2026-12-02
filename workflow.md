@@ -7,7 +7,7 @@ Supervisor: receive email “A task is assigned to you.” from Jotform (noreply
 | email-01/02.png | SC05 | Historical email, deadline not reusable |
 | employee-details.png, internal-training.png, external-training.png, self-assessment.png | SC05 | Inspect exact labels and conditional logic |
 | supervisor-email-full/detail.png, supervisor-notification.png | SC06 | Notification and visible summary |
-| Missing employee confirmation | SC05 | Conceptual handoff only |
+| Missing employee confirmation | SC05 | Replaced separate submission simulation with concise Supervisor Handoff explanation below read-only Jotform preview |
 | Missing View Task destination, manager questions and final confirmation | SC06 | Conceptual review only; no invented controls |
 All source files under references/source/.
 

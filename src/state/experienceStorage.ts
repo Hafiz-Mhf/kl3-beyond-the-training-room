@@ -22,12 +22,8 @@ const VALID_AREAS: readonly ApplicationAreaId[] = [
   'problem-solving',
   'collaboration-innovation',
 ];
-const VALID_EMPLOYEE_STEPS: readonly EmployeeSimStep[] = [
-  'email',
-  'details',
-  'questions',
-  'handoff',
-];
+const VALID_EMPLOYEE_STEPS: readonly EmployeeSimStep[] = ['email', 'jotform'];
+const LEGACY_JOTFORM_STEPS = new Set(['details', 'questions', 'handoff']);
 const VALID_SUPERVISOR_STEPS: readonly SupervisorSimStep[] = [
   'notification',
   'review',
@@ -60,9 +56,13 @@ export function loadExperienceState(): ExperienceState {
     const sc04SelectedArea = VALID_AREAS.includes(parsed.sc04SelectedArea as ApplicationAreaId)
       ? (parsed.sc04SelectedArea as ApplicationAreaId)
       : initialExperienceState.sc04SelectedArea;
-    const employeeStep = VALID_EMPLOYEE_STEPS.includes(parsed.employeeStep as EmployeeSimStep)
+    const employeeStep: EmployeeSimStep = VALID_EMPLOYEE_STEPS.includes(
+      parsed.employeeStep as EmployeeSimStep,
+    )
       ? (parsed.employeeStep as EmployeeSimStep)
-      : initialExperienceState.employeeStep;
+      : LEGACY_JOTFORM_STEPS.has(String(parsed.employeeStep))
+        ? 'jotform'
+        : initialExperienceState.employeeStep;
     const supervisorStep = VALID_SUPERVISOR_STEPS.includes(
       parsed.supervisorStep as SupervisorSimStep,
     )

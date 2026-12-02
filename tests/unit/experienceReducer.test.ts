@@ -10,19 +10,16 @@ import {
 } from '../../src/state/experienceStorage';
 import type { ExperienceState } from '../../src/state/experienceTypes';
 
-describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)', () => {
-  it('progresses SC01 -> SC02 -> SC04 -> SC05 (Employee) with interaction guards and SC04 -> SC02 Back preservation', () => {
+describe('experienceReducer (6 active scenes + two-tab unlocked SC05)', () => {
+  it('progresses SC01 -> SC02 -> SC04 -> SC05 (defaults to email tab) and preserves Back navigation', () => {
     let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC02');
 
-    // Direct transition from SC02 to SC04 when SC03 is excluded
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC04');
 
-    // SC04 allows selecting any area and advancing immediately without a quiz gate
     state = experienceReducer(state, { type: 'SELECT_AREA', payload: 'work-improvement' });
 
-    // Back from SC04 returns directly to SC02 while preserving selected area
     const backToSc02 = experienceReducer(state, { type: 'BACK' });
     expect(backToSc02.sceneId).toBe('SC02');
     expect(backToSc02.sc04SelectedArea).toBe('work-improvement');
@@ -31,8 +28,18 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
     expect(state.sceneId).toBe('SC05');
     expect(state.employeeStep).toBe('email');
 
-    // Back from SC05 email returns directly to SC04
-    expect(experienceReducer(state, { type: 'BACK' }).sceneId).toBe('SC04');
+    // Switch freely between email and jotform tabs
+    state = experienceReducer(state, { type: 'SET_EMPLOYEE_TAB', payload: 'jotform' });
+    expect(state.employeeStep).toBe('jotform');
+
+    // Back from SC05 returns directly to SC04 regardless of active tab
+    const backToSc04 = experienceReducer(state, { type: 'BACK' });
+    expect(backToSc04.sceneId).toBe('SC04');
+
+    // Re-entering SC05 from SC04 always resets to default email tab
+    const reEnterSc05 = experienceReducer(backToSc04, { type: 'NEXT' });
+    expect(reEnterSc05.sceneId).toBe('SC05');
+    expect(reEnterSc05.employeeStep).toBe('email');
   });
 
   it('prevents double navigation while transitioning', () => {
@@ -43,12 +50,11 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
     expect(experienceReducer(transitioning, { type: 'NEXT' }).sceneId).toBe('SC01');
   });
 
-  it('carries SC05 employee choices into SC06 supervisor POV, supports SC07 + Back preservation, and resets on Replay', () => {
+  it('advances directly from SC05 to SC06 without requiring form completion and resets cleanly on Replay', () => {
     let state: ExperienceState = {
       ...initialExperienceState,
       sceneId: 'SC05',
-      sc03BridgeConnected: true,
-      sc04SelectedArea: 'knowledge-sharing',
+      employeeStep: 'email',
       audio: {
         sfxEnabled: true,
         musicEnabled: false,
@@ -58,26 +64,17 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
       },
     };
 
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.employeeStep).toBe('details');
-    state = experienceReducer(state, { type: 'SET_TRAINING_TYPE', payload: 'external' });
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.employeeStep).toBe('questions');
-
-    state = experienceReducer(state, {
-      type: 'SET_ANSWER',
-      payload: { question: 'q2', value: 'no' },
-    });
-    state = experienceReducer(state, {
-      type: 'SET_ANSWER',
-      payload: { question: 'q3', value: 'yes' },
-    });
-    state = experienceReducer(state, { type: 'NEXT' });
-    expect(state.employeeStep).toBe('handoff');
-
+    // Continue from SC05 email tab directly to SC06 (no mandatory tab switch or answers)
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC06');
     expect(state.supervisorStep).toBe('notification');
+
+    // Back from SC06 notification returns cleanly to SC05 email tab
+    const backToSc05 = experienceReducer(state, { type: 'BACK' });
+    expect(backToSc05.sceneId).toBe('SC05');
+    expect(backToSc05.employeeStep).toBe('email');
+
+    // Continue through SC06 -> SC07 -> Replay
     state = experienceReducer(state, { type: 'NEXT' });
     expect(state.supervisorStep).toBe('review');
     state = experienceReducer(state, { type: 'NEXT' });
@@ -88,51 +85,49 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
     state = experienceReducer(state, { type: 'BACK' });
     expect(state.sceneId).toBe('SC06');
     expect(state.supervisorStep).toBe('responsibilities');
-    expect(state.q2Answer).toBe('no');
-    expect(state.q3Answer).toBe('yes');
-    expect(state.trainingType).toBe('external');
 
     state = experienceReducer(state, { type: 'REPLAY' });
     expect(state.sceneId).toBe('SC01');
+    expect(state.employeeStep).toBe('email');
     expect(state.sc03BridgeConnected).toBe(false);
-    expect(state.q2Answer).toBeNull();
-    expect(state.q3Answer).toBeNull();
     expect(state.audio.sfxEnabled).toBe(true);
   });
 
-  it('persists and restores state across reload while resetting isTransitioning', () => {
+  it('persists and restores valid two-tab SC05 state and migrates legacy 4-step values safely', () => {
     const saved: ExperienceState = {
       ...initialExperienceState,
       locale: 'ms',
       sceneId: 'SC05',
-      employeeStep: 'questions',
-      trainingType: 'external',
-      q2Answer: 'no',
-      q3Answer: 'yes',
+      employeeStep: 'jotform',
       isTransitioning: true,
     };
     saveExperienceState(saved);
     const restored = loadExperienceState();
     expect(restored.locale).toBe('ms');
     expect(restored.sceneId).toBe('SC05');
-    expect(restored.employeeStep).toBe('questions');
-    expect(restored.trainingType).toBe('external');
-    expect(restored.q2Answer).toBe('no');
-    expect(restored.q3Answer).toBe('yes');
+    expect(restored.employeeStep).toBe('jotform');
     expect(restored.isTransitioning).toBe(false);
+
+    // Legacy 4-step values ('details' | 'questions' | 'handoff') migrate safely to 'jotform'
+    for (const legacyStep of ['details', 'questions', 'handoff']) {
+      window.sessionStorage.setItem(
+        EXPERIENCE_STORAGE_KEY,
+        JSON.stringify({ ...initialExperienceState, sceneId: 'SC05', employeeStep: legacyStep }),
+      );
+      expect(loadExperienceState().employeeStep).toBe('jotform');
+    }
 
     window.sessionStorage.setItem(EXPERIENCE_STORAGE_KEY, '{invalid-json');
     expect(loadExperienceState()).toEqual(initialExperienceState);
   });
 
-  it('remaps stale sessionStorage sceneId SC03 to SC02 while preserving locale, audio, and answers', () => {
+  it('remaps stale sessionStorage sceneId SC03 to SC02 while preserving locale and audio', () => {
     window.sessionStorage.setItem(
       EXPERIENCE_STORAGE_KEY,
       JSON.stringify({
         ...initialExperienceState,
         sceneId: 'SC03',
         locale: 'ms',
-        q2Answer: 'yes',
         audio: {
           ...initialExperienceState.audio,
           sfxEnabled: false,
@@ -144,7 +139,6 @@ describe('experienceReducer (6 active scenes: SC02 <-> SC04 direct transition)',
     const restored = loadExperienceState();
     expect(restored.sceneId).toBe('SC02');
     expect(restored.locale).toBe('ms');
-    expect(restored.q2Answer).toBe('yes');
     expect(restored.audio.sfxEnabled).toBe(false);
     expect(restored.audio.musicVolume).toBe(0.45);
   });

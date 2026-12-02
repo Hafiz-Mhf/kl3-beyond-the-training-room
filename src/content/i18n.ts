@@ -84,49 +84,42 @@ export interface LocalizedCopy {
   sc05: {
     leadText: string;
     accentText: string;
-    subtitleLead: string;
-    subtitleAction: string;
-    steps: readonly { id: 'email' | 'details' | 'questions' | 'handoff'; label: string }[];
-    simBadge: string;
-    noNetworkNote: string;
-    emailFromLine: string;
-    windowBannerLead: string;
-    windowBannerBody: string;
-    emailIntroPrefix: string;
-    emailIntroSuffix: string;
-    emailLoginNote: string;
-    branchHint: string;
-    internalBtn: string;
-    externalBtn: string;
-    optionalTag: string;
+    subtitle: string;
+    tablistAria: string;
+    tabs: readonly { id: 'email' | 'jotform'; label: string }[];
+    emailRefBadge: string;
+    emailLanguageNote: string;
+    previewJotformCta: string;
+    previewJotformHint: string;
+    jotformRefBadge: string;
+    jotformReadOnlyNote: string;
+    secEmployee: string;
+    secTraining: string;
+    secObjectives: string;
+    secQuestions: string;
+    trainingTypeValue: string;
+    externalDiffLead: string;
+    externalDiffBody: string;
+    objectivesPlaceholder: string;
     applicationBannerLead: string;
     applicationBannerBody: string;
-    q1Guide: string;
-    q2Guide: string;
-    q3Guide: string;
-    selectOneBadge: string;
-    answeredBadge: string;
-    lockedHint: string;
+    q1Placeholder: string;
+    q2Placeholder: string;
+    q3Placeholder: string;
+    readOnlyOptionsNote: string;
     yesBtn: string;
     noBtn: string;
-    elaboratePlaceholder: string;
+    handoffHeading: string;
+    handoffBody: string;
+    handoffNote: string;
+    /* Preserved display helpers consumed by untouched SC06SupervisorSim */
     q1Sample: string;
     elaborations: {
       q2: { yes: string; no: string };
       q3: { yes: string; no: string };
     };
-    handoffTitle: string;
-    handoffBody: (supervisorName: string) => string;
-    summaryBranch: string;
-    summaryQ2: string;
-    summaryQ3: string;
     branchLabel: (type: 'internal' | 'external') => string;
     yesNoWord: (val: 'yes' | 'no' | null) => string;
-    handoffDisclaimer: string;
-    ctaEmail: string;
-    ctaDetails: string;
-    ctaQuestions: string;
-    ctaHandoff: string;
   };
   sc06: {
     leadText: string;
@@ -201,7 +194,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       SC03: { title: 'Why KL3 Matters', shortLabel: 'Why KL3', actLabel: 'Discover' },
       SC04: { title: 'Learning in Action', shortLabel: 'In Action', actLabel: 'Explore' },
       SC05: {
-        title: 'Self-Assessment by Employee',
+        title: 'Employee Self-Assessment',
         shortLabel: 'Employee Self-Assessment',
         actLabel: 'Experience',
       },
@@ -315,49 +308,47 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
     },
     sc05: {
-      leadText: 'Self-Assessment',
-      accentText: 'by Employee',
-      subtitleLead:
-        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development.',
-      subtitleAction:
-        'To better understand what the email looks like and how to complete your assessment, explore the interactive sample below.',
-      steps: [
-        { id: 'email', label: '1. Email' },
-        { id: 'details', label: '2. Employee & Training Details' },
-        { id: 'questions', label: '3. Assessment Questions' },
-        { id: 'handoff', label: '4. Submission to Supervisor' },
+      leadText: 'Employee',
+      accentText: 'Self-Assessment',
+      subtitle:
+        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Explore the sample email and Jotform assessment below to understand what to expect.',
+      tablistAria: 'Employee Self-Assessment preview sections',
+      tabs: [
+        { id: 'email', label: 'KL3 Email' },
+        { id: 'jotform', label: 'Jotform Self-Assessment' },
       ],
-      simBadge: 'Interactive Simulation · Sample Data',
-      noNetworkNote: 'Nothing is saved or sent',
-      emailFromLine:
-        'From: Talent Development (Simulated) · Sent 3 months after completing registered training (up to 6 months for complex programmes)',
-      windowBannerLead: 'Application timing:',
-      windowBannerBody:
-        'You can begin applying your learning immediately after training across the 3-month window (up to 6 months for more complex programmes).',
-      emailIntroPrefix: 'Sample course:',
-      emailIntroSuffix:
-        'Review your learning objectives below as a quick refresher, then open the sample form.',
-      emailLoginNote:
-        'In your real email, click the official Jotform link and log in or sign up to access your assigned form.',
-      branchHint: '(try switching branch)',
-      internalBtn: 'Internal Training',
-      externalBtn: 'External Training',
-      optionalTag: '(optional)',
+      emailRefBadge: 'Sample Email · For Reference Only',
+      emailLanguageNote: 'Historical sample dates · Original English email format',
+      previewJotformCta: 'Preview Jotform Assessment',
+      previewJotformHint: 'Opens the read-only Jotform preview right here — no live form or sign-in required.',
+      jotformRefBadge: 'Read-Only Form Preview · Sample Reference',
+      jotformReadOnlyNote: 'No input or submission required',
+      secEmployee: '1. Employee Information',
+      secTraining: '2. Training Information',
+      secObjectives: '3. Learning Objectives',
+      secQuestions: '4. Self-Assessment Questions',
+      trainingTypeValue: 'Internal Training / External Training',
+      externalDiffLead: 'Internal vs. External Training:',
+      externalDiffBody:
+        'Both paths ask for training date, programme name, and learning objectives. External Training also includes an optional "if not listed above" field when your course is not in the dropdown.',
+      objectivesPlaceholder:
+        'Copied from your KL3 invitation email, where applicable for your registered programme.',
       applicationBannerLead: 'Every change matters, whether big or small.',
       applicationBannerBody:
         'Share the changes you have applied in your behaviour or work practices as a result of the training. Even small improvements count.',
-      q1Guide:
-        'Tip (Learn): Jot down the main skills or knowledge you gained during training — check the learning objectives in your KL3 email if you need a refresher.',
-      q2Guide:
-        'Tip (Apply): Select Yes to share any workplace behaviour or practice you applied since training — even small steps count — or select No if the opportunity has not come up yet.',
-      q3Guide:
-        'Tip (Impact): Select Yes to note any improvement in quality, workflow, or readiness, or select No if you have not observed a change yet.',
-      selectOneBadge: 'Required · Pick one',
-      answeredBadge: 'Selected',
-      lockedHint: 'Answer Q2 & Q3 above to submit',
+      q1Placeholder:
+        'Example prompt: Briefly list the main knowledge, skills, or competencies you gained from the training.',
+      q2Placeholder:
+        'Example prompt: Describe how you applied the learning at work, or explain if an opportunity has not come up yet.',
+      q3Placeholder:
+        'Example prompt: Note any improvement in work quality, workflow, or readiness, or state if not observed yet.',
+      readOnlyOptionsNote: 'Read-only preview — select Yes or No in the actual Jotform',
       yesBtn: 'Yes',
       noBtn: 'No',
-      elaboratePlaceholder: 'Tap Yes or No above to preview a sample answer.',
+      handoffHeading: 'What happens after you submit?',
+      handoffBody:
+        'Once you submit your self-assessment through the actual Jotform, it will be forwarded to your immediate supervisor for evaluation.',
+      handoffNote: 'This preview does not collect or submit any information.',
       q1Sample:
         'I learned key fire safety basics, evacuation steps, and how to spot everyday fire hazards around the office.',
       elaborations: {
@@ -370,20 +361,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           no: 'I have not seen a change in daily work yet since my recent tasks have not involved emergency response duties.',
         },
       },
-      handoffTitle: 'Simulation Complete — No data was sent',
-      handoffBody: (supervisorName) =>
-        `In the real workflow, submitting the official Jotform automatically alerts your immediate supervisor (${supervisorName}) to review within 3 days.`,
-      summaryBranch: 'Training Branch',
-      summaryQ2: 'Q2 Applied at Work',
-      summaryQ3: 'Q3 Helped Job Performance',
       branchLabel: (type) => (type === 'internal' ? 'Internal Training' : 'External Training'),
       yesNoWord: (val) => (val === 'yes' ? 'Yes' : val === 'no' ? 'No' : '—'),
-      handoffDisclaimer:
-        'Finishing this guide does not submit your official KL3 form. Head back to your Talent Development email to complete the real one.',
-      ctaEmail: 'Open Simulated Form',
-      ctaDetails: 'Next',
-      ctaQuestions: 'Submit Simulation',
-      ctaHandoff: 'Continue to Supervisor Evaluation',
     },
     sc06: {
       leadText: 'Supervisor',
@@ -480,7 +459,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       SC03: { title: 'Kenapa KL3 Penting', shortLabel: 'Kenapa KL3', actLabel: 'Kenali' },
       SC04: { title: 'Ilmu Dalam Tindakan', shortLabel: 'Tindakan', actLabel: 'Teroka' },
       SC05: {
-        title: 'Penilaian Kendiri oleh Staf',
+        title: 'Penilaian Kendiri Staf',
         shortLabel: 'Penilaian Kendiri Staf',
         actLabel: 'Simulasi',
       },
@@ -595,48 +574,46 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     },
     sc05: {
       leadText: 'Penilaian Kendiri',
-      accentText: 'oleh Staf',
-      subtitleLead:
-        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development.',
-      subtitleAction:
-        'Untuk lebih memahami rupa e-mel tersebut dan cara melengkapkan penilaian anda, terokai simulasi interaktif di bawah.',
-      steps: [
-        { id: 'email', label: '1. E-mel' },
-        { id: 'details', label: '2. Maklumat Staf & Latihan' },
-        { id: 'questions', label: '3. Soalan Penilaian' },
-        { id: 'handoff', label: '4. Penghantaran ke Penyelia' },
+      accentText: 'Staf',
+      subtitle:
+        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Terokai contoh e-mel dan penilaian Jotform di bawah untuk memahami proses penilaian tersebut.',
+      tablistAria: 'Bahagian pratonton Penilaian Kendiri Staf',
+      tabs: [
+        { id: 'email', label: 'E-mel KL3' },
+        { id: 'jotform', label: 'Penilaian Kendiri Jotform' },
       ],
-      simBadge: 'Simulasi Interaktif · Data Contoh',
-      noNetworkNote: 'Tiada data disimpan atau dihantar',
-      emailFromLine:
-        'Daripada: Talent Development (Simulasi) · Dihantar 3 bulan selepas tamat latihan berdaftar (sehingga 6 bulan bagi kursus kompleks)',
-      windowBannerLead: 'Tempoh aplikasi:',
-      windowBannerBody:
-        'Anda boleh mula guna ilmu latihan serta-merta selepas tamat kursus sepanjang tempoh 3 bulan (sehingga 6 bulan bagi program lebih kompleks).',
-      emailIntroPrefix: 'Contoh kursus:',
-      emailIntroSuffix:
-        'Semak objektif pembelajaran di bawah sebagai rujukan ringkas, kemudian buka borang simulasi.',
-      emailLoginNote:
-        'Dalam e-mel sebenar, klik pautan Jotform rasmi dan log masuk atau daftar untuk akses borang anda.',
-      branchHint: '(cuba tukar jenis kursus)',
-      internalBtn: 'Latihan Dalaman',
-      externalBtn: 'Latihan Luaran',
-      optionalTag: '(pilihan)',
+      emailRefBadge: 'Contoh E-mel · Untuk Rujukan Sahaja',
+      emailLanguageNote: 'Tarikh contoh · E-mel rasmi dihantar dalam Bahasa Inggeris',
+      previewJotformCta: 'Lihat Contoh Penilaian Jotform',
+      previewJotformHint: 'Membuka pratonton borang Jotform baca sahaja di sini — tiada pautan rasmi atau log masuk diperlukan.',
+      jotformRefBadge: 'Pratonton Borang Baca Sahaja · Rujukan Contoh',
+      jotformReadOnlyNote: 'Tiada input atau penghantaran diperlukan',
+      secEmployee: '1. Maklumat Staf',
+      secTraining: '2. Maklumat Latihan',
+      secObjectives: '3. Objektif Pembelajaran',
+      secQuestions: '4. Soalan Penilaian Kendiri',
+      trainingTypeValue: 'Latihan Dalaman / Latihan Luaran',
+      externalDiffLead: 'Latihan Dalaman vs. Luaran:',
+      externalDiffBody:
+        'Kedua-duanya memerlukan tarikh latihan, nama program, dan objektif pembelajaran. Latihan Luaran turut menyediakan medan pilihan "if not listed above" jika kursus tiada dalam senarai.',
+      objectivesPlaceholder:
+        'Disalin daripada e-mel jemputan KL3 anda, jika berkenaan bagi program berdaftar.',
       applicationBannerLead: 'Setiap perubahan bermakna, sama ada besar atau kecil.',
       applicationBannerBody:
         'Kongsikan perubahan yang telah anda laksanakan dalam tingkah laku atau amalan kerja hasil daripada latihan yang diikuti. Penambahbaikan kecil juga diambil kira.',
-      q1Guide:
-        'Tips (Belajar): Ringkaskan ilmu atau kemahiran utama yang dipelajari semasa kursus — rujuk objektif pembelajaran dalam e-mel KL3 jika perlu.',
-      q2Guide:
-        'Tips (Amalkan): Pilih Ya untuk kongsikan sebarang tingkah laku atau amalan kerja yang diterapkan selepas latihan — langkah kecil pun bermakna — atau pilih Tidak jika belum berpeluang.',
-      q3Guide:
-        'Tips (Impak): Pilih Ya untuk catatkan sebarang peningkatan kualiti, aliran kerja, atau kesiapsiagaan, atau pilih Tidak jika belum nampak perubahan.',
-      selectOneBadge: 'Wajib · Pilih satu',
-      answeredBadge: 'Dipilih',
-      lockedHint: 'Jawab S2 & S3 di atas untuk hantar',
-      yesBtn: 'Yes / Ya',
-      noBtn: 'No / Tidak',
-      elaboratePlaceholder: 'Pilih Yes / Ya atau No / Tidak di atas untuk lihat contoh huraian.',
+      q1Placeholder:
+        'Panduan contoh: Nyatakan secara ringkas ilmu, kemahiran, atau kompetensi utama yang diperoleh daripada latihan.',
+      q2Placeholder:
+        'Panduan contoh: Kongsikan cara anda mengaplikasikan pembelajaran di tempat kerja, atau nyatakan jika belum berpeluang.',
+      q3Placeholder:
+        'Panduan contoh: Catatkan sebarang peningkatan kualiti, aliran kerja, atau kesiapsiagaan, atau nyatakan jika belum kelihatan.',
+      readOnlyOptionsNote: 'Pratonton baca sahaja — pilih Yes atau No dalam Jotform sebenar',
+      yesBtn: 'Yes',
+      noBtn: 'No',
+      handoffHeading: 'Apa berlaku selepas penghantaran?',
+      handoffBody:
+        'Selepas anda menghantar penilaian kendiri melalui Jotform sebenar, penilaian tersebut akan dihantar kepada penyelia terdekat anda untuk dinilai.',
+      handoffNote: 'Pratonton ini tidak mengumpul atau menghantar sebarang maklumat.',
       q1Sample:
         'Saya pelajari asas keselamatan kebakaran, langkah evakuasi kecemasan, dan cara kenal pasti risiko kebakaran di pejabat.',
       elaborations: {
@@ -649,20 +626,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           no: 'Belum nampak perubahan ketara pada kerja harian buat masa ini sebab tugasan terkini belum melibatkan prosedur kecemasan.',
         },
       },
-      handoffTitle: 'Simulasi Selesai — Tiada data dihantar',
-      handoffBody: (supervisorName) =>
-        `Dalam aliran sebenar, selepas anda hantar Jotform rasmi, penyelia anda (${supervisorName}) akan terima notifikasi automatik untuk semak dalam tempoh 3 hari.`,
-      summaryBranch: 'Jenis Latihan',
-      summaryQ2: 'S2 Diamalkan di Tempat Kerja',
-      summaryQ3: 'S3 Bantu Prestasi Kerja',
       branchLabel: (type) => (type === 'internal' ? 'Latihan Dalaman' : 'Latihan Luaran'),
       yesNoWord: (val) => (val === 'yes' ? 'Ya' : val === 'no' ? 'Tidak' : '—'),
-      handoffDisclaimer:
-        'Menamatkan panduan ini bukan penghantaran KL3 rasmi. Sila kembali ke e-mel Talent Development asal anda untuk isi borang sebenar.',
-      ctaEmail: 'Buka Borang Simulasi',
-      ctaDetails: 'Seterusnya',
-      ctaQuestions: 'Hantar Simulasi',
-      ctaHandoff: 'Teruskan ke Penilaian oleh Penyelia',
     },
     sc06: {
       leadText: 'Penilaian',

@@ -71,27 +71,38 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC05 Self-Assessment by Employee -> Details (External) -> Assessment Questions -> Submission
-    await expect(page.getByRole('heading', { name: /Self-Assessment by Employee/i })).toBeVisible();
+    // SC05 Employee Self-Assessment -> Two-tab read-only preview (KL3 Email & Jotform Self-Assessment)
+    await expect(page.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeVisible();
     await expect(
-      page.getByText(/Three months after completing a training programme registered by Talent Development/i),
+      page.getByText(
+        /Three months after completing a training programme registered by Talent Development/i,
+      ),
     ).toBeVisible();
+    await expect(page.getByText(/Sample Email · For Reference Only/i)).toBeVisible();
+    await expect(page.getByRole('tab', { name: /KL3 Email/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-email-desktop.png'), fullPage: true });
-    await page.getByRole('button', { name: /Open Simulated Form/i }).click();
-    await page.getByRole('button', { name: /External Training/i }).click();
-    await page.getByRole('button', { name: /^Next$/i }).click();
+    await assertAxeClean();
+
+    await page.getByRole('button', { name: /Preview Jotform Assessment/i }).click();
+    await expect(page.getByRole('tab', { name: /Jotform Self-Assessment/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeVisible();
     await expect(page.getByText(/Every change matters, whether big or small\./i)).toBeVisible();
-    await expect(page.getByText(/Tip \(Learn\):/i)).toBeVisible();
+    await expect(
+      page.getByText(/forwarded to your immediate supervisor for evaluation/i),
+    ).toBeVisible();
     await page.screenshot({
-      path: path.join(ARTIFACT_DIR, 'sc05-questions-desktop.png'),
+      path: path.join(ARTIFACT_DIR, 'sc05-jotform-desktop.png'),
       fullPage: true,
     });
-    const noButtons = page.getByRole('button', { name: /^No$/i });
-    const yesButtons = page.getByRole('button', { name: /^Yes$/i });
-    await noButtons.nth(0).click();
-    await yesButtons.nth(1).click();
-    await page.getByRole('button', { name: /Submit Simulation/i }).click();
-    await page.getByRole('button', { name: /Continue to Supervisor Evaluation/i }).click();
+    await assertAxeClean();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
 
     // SC06 Supervisor Evaluation
     await expect(page.getByRole('heading', { name: /Supervisor Evaluation/i })).toBeVisible();
@@ -102,7 +113,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     });
     await assertAxeClean();
     await page.getByRole('button', { name: /^View Task$/i }).click();
-    await expect(page.getByText(/have not had a safety drill/i)).toBeVisible();
+    await expect(page.getByText(/floor evacuation plan/i)).toBeVisible();
     await assertAxeClean();
     await page.getByRole('button', { name: /Review Responsibilities/i }).click();
     await expect(page.getByText(/Supervisor Evaluation Responsibilities/i)).toBeVisible();
@@ -163,13 +174,14 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-bm-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
-    await expect(page.getByRole('heading', { name: /Penilaian Kendiri oleh Staf/i })).toBeVisible();
-    await page.getByRole('button', { name: /Buka Borang Simulasi/i }).click();
-    await page.getByRole('button', { name: /^Seterusnya$/i }).click();
-    await page.getByRole('button', { name: /Yes \/ Ya/i }).nth(0).click();
-    await page.getByRole('button', { name: /No \/ Tidak/i }).nth(1).click();
-    await page.getByRole('button', { name: /Hantar Simulasi/i }).click();
-    await page.getByRole('button', { name: /Teruskan ke Penilaian oleh Penyelia/i }).click();
+    await expect(page.getByRole('heading', { name: /Penilaian Kendiri Staf/i })).toBeVisible();
+    await expect(page.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeVisible();
+    await expect(page.getByText(/Dear Employee,/i)).toBeVisible();
+    await page.getByRole('button', { name: /Lihat Contoh Penilaian Jotform/i }).click();
+    await expect(
+      page.getByText(/dihantar kepada penyelia terdekat anda untuk dinilai/i),
+    ).toBeVisible();
+    await page.getByRole('button', { name: /^Teruskan$/i }).click();
     await expect(page.getByRole('heading', { name: /Penilaian oleh Penyelia/i })).toBeVisible();
     await page.getByRole('button', { name: /^View Task$/i }).click();
     await page.getByRole('button', { name: /Lihat Peranan Penyelia/i }).click();
@@ -279,16 +291,13 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
 
     // Advance directly to SC05 -> SC06 -> SC07 and capture all remaining mobile screenshots
     await page.getByRole('button', { name: /^Continue$/i }).click();
-    await expect(page.getByRole('heading', { name: /Self-Assessment by Employee/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-email-mobile-390.png') });
 
-    await page.getByRole('button', { name: /Open Simulated Form/i }).click();
-    await page.getByRole('button', { name: /^Next$/i }).click();
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-questions-mobile-390.png') });
-    await page.getByRole('button', { name: /^Yes$/i }).nth(0).click();
-    await page.getByRole('button', { name: /^Yes$/i }).nth(1).click();
-    await page.getByRole('button', { name: /Submit Simulation/i }).click();
-    await page.getByRole('button', { name: /Continue to Supervisor Evaluation/i }).click();
+    await page.getByRole('button', { name: /Preview Jotform Assessment/i }).click();
+    await expect(page.getByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-jotform-mobile-390.png') });
+    await page.getByRole('button', { name: /^Continue$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Supervisor Evaluation/i })).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc06-mobile-390.png') });

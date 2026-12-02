@@ -7,6 +7,23 @@ export const FICTIONAL_EMPLOYEE = {
   supervisorEmail: 'supervisor@example.com',
 } as const;
 
+export const COMMUNICATION_SAMPLE = {
+  courseName: 'Communication Training',
+  monthYear: 'August 2026',
+  trainingDateDisplay: '18 August 2026',
+  trainingDateInput: '08-18-2026',
+  emailDate: '30 November 2026',
+  deadlineDate: '2 December 2026',
+  department: 'Sample Department',
+  supervisorLabel: 'Immediate Supervisor',
+  senderName: 'Talent Development',
+  senderAvatar: 'TD',
+  senderDivision: 'Human Resource Division',
+  recipientLabel: 'Employee',
+  emailSubject: 'Kirkpatrick Level 3 Application - Self Assessment for Communication Training',
+  safeJotformLinkLabel: 'Official KL3 Self-Assessment Jotform Link (provided in your email)',
+} as const;
+
 export const BOMBA_SAMPLE = {
   courseName: 'BOMBA Training',
   internalDate: '08-11-2026',
@@ -33,6 +50,8 @@ export const JOTFORM_COPY = {
   supervisorNameLabel: "Direct Supervisor's Name / Nama Penyelia Anda",
   supervisorEmailLabel: "Direct Supervisor's Email Address / Alamat Emel Penyelia Anda",
   trainingTypeLabel: 'Training Type / Jenis Kursus',
+  trainingDateCombinedLabel: 'Date of internal / external training / Tarikh Pembelajaran',
+  trainingProgrammeCombinedLabel: 'Internal / External Learning Programme / Program Pembelajaran',
   internalDateLabel: 'Date of internal training / Tarikh Pembelajaran',
   internalProgrammeLabel: 'Internal Learning Programme / Program Pembelajaran',
   externalDateLabel: 'Date of external training / Tarikh Pembelajaran',

@@ -2,7 +2,7 @@ export type Locale = 'en' | 'ms';
 
 export type SceneId = 'SC01' | 'SC02' | 'SC03' | 'SC04' | 'SC05' | 'SC06' | 'SC07';
 
-export type EmployeeSimStep = 'email' | 'details' | 'questions' | 'handoff';
+export type EmployeeSimStep = 'email' | 'jotform';
 export type SupervisorSimStep = 'notification' | 'review' | 'responsibilities';
 export type TrainingType = 'internal' | 'external';
 export type BinaryChoice = 'yes' | 'no' | null;
@@ -42,6 +42,7 @@ export type ExperienceAction =
   | { type: 'BACK' }
   | { type: 'INTERACT_BRIDGE' }
   | { type: 'SELECT_AREA'; payload: ApplicationAreaId }
+  | { type: 'SET_EMPLOYEE_TAB'; payload: EmployeeSimStep }
   | { type: 'SET_TRAINING_TYPE'; payload: TrainingType }
   | { type: 'SET_ANSWER'; payload: { question: 'q2' | 'q3'; value: 'yes' | 'no' } }
   | { type: 'REPLAY' }
