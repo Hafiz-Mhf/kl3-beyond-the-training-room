@@ -1,7 +1,15 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, BarChart3, BookOpen, Briefcase, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  CheckCircle2,
+  Info,
+  MailCheck,
+} from 'lucide-react';
 import { getCopy } from '../content/i18n';
 import { useExperience } from '../state/ExperienceContext';
 import { playSfx } from '../audio/audioEngine';
@@ -29,9 +37,9 @@ export function SC07Close() {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) return;
       gsap.from('.close-pillar', {
-        y: 10,
+        y: 8,
         opacity: 0.8,
-        duration: 0.5,
+        duration: 0.45,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -44,15 +52,16 @@ export function SC07Close() {
     <section
       ref={containerRef}
       aria-labelledby="sc07-heading"
-      className="relative space-y-4 sm:space-y-5 text-center"
+      className="relative space-y-3.5 sm:space-y-5 text-center"
     >
-      <ParticleBurst trigger={1} count={26} originY={0.15} ringRadius={220} />
+      <ParticleBurst trigger={1} count={20} originY={0.14} ringRadius={210} archOnly />
 
-      <div className="relative z-10 space-y-4 sm:space-y-5">
+      <div className="relative z-10 mx-auto max-w-3xl space-y-3.5 sm:space-y-5">
+        {/* Horizon Arc Crest */}
         <svg
-          viewBox="0 0 680 86"
+          viewBox="0 0 680 72"
           aria-hidden="true"
-          className="pointer-events-none mx-auto -mb-3 sm:-mb-5 w-full max-w-xl h-auto opacity-85"
+          className="pointer-events-none mx-auto -mb-2 sm:-mb-4 h-9 sm:h-auto w-full max-w-xl opacity-85"
         >
           <defs>
             <linearGradient id="horizonArc" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -66,79 +75,97 @@ export function SC07Close() {
               <stop offset="100%" stopColor="#F8FCFF" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <rect x="0" y="0" width="680" height="86" fill="url(#horizonBloom)" />
+          <rect x="0" y="0" width="680" height="72" fill="url(#horizonBloom)" />
           <path
-            d="M20 78 Q340 8 660 78"
+            d="M20 66 Q340 6 660 66"
             fill="none"
             stroke="url(#horizonArc)"
             strokeWidth="3"
           />
         </svg>
 
-        <div className="space-y-2">
+        {/* Closing Headline & Subtitle */}
+        <div className="space-y-1.5 sm:space-y-2">
           <KineticHeading
             id="sc07-heading"
             leadText={copy.leadText}
             accentText={copy.accentText}
-            className="text-[2rem] leading-tight sm:text-5xl lg:text-[3.25rem]"
+            className="text-[1.875rem] leading-tight sm:text-5xl lg:text-[3.15rem]"
           />
-          <p className="mx-auto max-w-[52ch] text-sm leading-relaxed text-[#52667E] sm:text-base">
+          <p className="mx-auto max-w-[54ch] text-balance text-sm leading-relaxed text-[#52667E] sm:text-base">
             {copy.subtitle}
           </p>
         </div>
 
-        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-2.5">
-          <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#D3E3ED] bg-white px-4 py-2.5 text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
-            <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 text-[#007D87]" aria-hidden="true" />
-            {copy.pillars[0]}
+        {/* Single-Row Learn -> Apply -> Impact Progression Strip (Never Orphans Arrow or Clips Labels on 320px Mobile) */}
+        <div className="mx-auto flex w-full max-w-lg flex-nowrap items-center justify-center gap-1 min-[375px]:gap-1.5 sm:gap-2.5">
+          <div className="close-pillar inline-flex shrink-0 items-center justify-center gap-1 min-[375px]:gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#D3E3ED] bg-white px-2 min-[375px]:px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] min-[375px]:text-xs sm:text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
+            <BookOpen className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+            <span className="whitespace-nowrap">{copy.pillars[0]}</span>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
-          <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#D3E3ED] bg-white px-4 py-2.5 text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
-            <Briefcase className="h-4 w-4 sm:h-5 sm:w-5 text-[#007D87]" aria-hidden="true" />
-            {copy.pillars[1]}
+          <ArrowRight className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+          <div className="close-pillar inline-flex shrink-0 items-center justify-center gap-1 min-[375px]:gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#D3E3ED] bg-white px-2 min-[375px]:px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] min-[375px]:text-xs sm:text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
+            <Briefcase className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+            <span className="whitespace-nowrap">{copy.pillars[1]}</span>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#007D87]" aria-hidden="true" />
-          <div className="close-pillar inline-flex items-center gap-2 rounded-2xl border border-[#D3E3ED] bg-white px-4 py-2.5 text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
-            <BarChart3 className="h-4 w-4 sm:h-5 sm:w-5 text-[#007D87]" aria-hidden="true" />
-            {copy.pillars[2]}
+          <ArrowRight className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+          <div className="close-pillar inline-flex shrink-0 items-center justify-center gap-1 min-[375px]:gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-[#D3E3ED] bg-white px-2 min-[375px]:px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] min-[375px]:text-xs sm:text-sm font-semibold text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.14)]">
+            <BarChart3 className="h-3 w-3 min-[375px]:h-3.5 min-[375px]:w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#007D87]" aria-hidden="true" />
+            <span className="whitespace-nowrap">{copy.pillars[2]}</span>
           </div>
         </div>
 
-        <ul className="mx-auto grid max-w-2xl gap-2 text-left sm:grid-cols-2">
+        {/* Scannable 2x2 Key Takeaways with Bold Lead Phrases */}
+        <ul className="grid gap-2 sm:gap-2.5 text-left sm:grid-cols-2">
           {copy.takeaways.map((item) => (
             <li
-              key={item}
-              className="flex items-start gap-2 rounded-xl border border-[#D3E3ED] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]"
+              key={item.title}
+              className="flex items-start gap-2.5 rounded-xl border border-[#D3E3ED] bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-sm leading-relaxed text-[#092354] shadow-[0_6px_16px_-10px_rgba(9,35,84,0.1)]"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#007D87] mt-0.5" aria-hidden="true" />
-              <span>{item}</span>
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#007D87]"
+                aria-hidden="true"
+              />
+              <span>
+                <strong className="font-semibold text-[#092354]">{item.title}</strong> {item.detail}
+              </span>
             </li>
           ))}
         </ul>
 
-        <div className="surface-depth mx-auto max-w-2xl rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA] p-4 text-left space-y-1.5">
-          <p className="text-sm font-semibold text-[#00646C]">{copy.nextStepHeading}</p>
-          <p className="text-sm leading-relaxed text-[#092354]">
-            <LocalizedText text={copy.nextStepBody} locale={state.locale} />
+        {/* Official Assessment Next-Step Callout (Consistent with SC05 & SC06 Callout Language) */}
+        <div className="surface-depth rounded-2xl border border-[#B9DCEB] bg-[#E8F4FA]/95 p-3.5 sm:p-4 text-left space-y-2.5">
+          <div className="flex items-start gap-3">
+            <div className="rounded-xl border border-[#D3E3ED] bg-white p-2 text-[#007D87] shrink-0">
+              <MailCheck className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="min-w-0 space-y-1">
+              <p className="text-sm font-bold text-[#005B63]">{copy.nextStepHeading}</p>
+              <p className="text-[13px] sm:text-sm leading-relaxed text-[#092354]">
+                <LocalizedText text={copy.nextStepBody} locale={state.locale} />
+              </p>
+            </div>
+          </div>
+
+          <p className="flex items-start gap-1.5 border-t border-[#C1D7E6] pt-2 text-xs leading-snug text-[#52667E]">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007D87]" aria-hidden="true" />
+            <span>{copy.disclaimer}</span>
           </p>
-          <p className="border-t border-[#C1D7E6] pt-2 text-xs text-[#52667E]">{copy.disclaimer}</p>
         </div>
 
-        <div className="mx-auto w-full max-w-2xl">
-          <NavigationBar
-            showBack
-            onBack={() => {
-              playSfx('click', state.audio.sfxEnabled);
-              dispatch({ type: 'BACK' });
-            }}
-            primaryLabel={copy.replayCta}
-            isReplay
-            onPrimary={() => {
-              playSfx('click', state.audio.sfxEnabled);
-              dispatch({ type: 'REPLAY' });
-            }}
-          />
-        </div>
+        <NavigationBar
+          showBack
+          onBack={() => {
+            playSfx('click', state.audio.sfxEnabled);
+            dispatch({ type: 'BACK' });
+          }}
+          primaryLabel={copy.replayCta}
+          isReplay
+          onPrimary={() => {
+            playSfx('click', state.audio.sfxEnabled);
+            dispatch({ type: 'REPLAY' });
+          }}
+        />
       </div>
     </section>
   );

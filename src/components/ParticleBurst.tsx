@@ -5,6 +5,7 @@ interface ParticleBurstProps {
   count?: number;
   originY?: number;
   ringRadius?: number;
+  archOnly?: boolean;
 }
 
 interface Spark {
@@ -25,6 +26,7 @@ export function ParticleBurst({
   count = 34,
   originY = 0.42,
   ringRadius = 0,
+  archOnly = false,
 }: ParticleBurstProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -56,17 +58,19 @@ export function ParticleBurst({
     const rx = Math.min(ringRadius, width * 0.34);
     const ry = Math.min(ringRadius * 0.45, height * 0.14);
     const sparks: Spark[] = Array.from({ length: count }, (_, i) => {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-      const speed = 2.4 + Math.random() * 4.6;
+      const angle = archOnly
+        ? -Math.PI + (Math.PI * (i + 0.5)) / count + (Math.random() - 0.5) * 0.14
+        : (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const speed = archOnly ? 1.4 + Math.random() * 2.2 : 2.4 + Math.random() * 4.6;
       return {
         x: cx + Math.cos(angle) * rx,
         y: cy + Math.sin(angle) * ry,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.3,
-        size: 2 + Math.random() * 2.8,
+        vy: archOnly ? Math.sin(angle) * speed - 0.9 : Math.sin(angle) * speed - 1.3,
+        size: archOnly ? 1.8 + Math.random() * 2.0 : 2 + Math.random() * 2.8,
         color: PALETTE[i % PALETTE.length]!,
         life: 0,
-        maxLife: 40 + Math.floor(Math.random() * 22),
+        maxLife: archOnly ? 32 + Math.floor(Math.random() * 14) : 40 + Math.floor(Math.random() * 22),
       };
     });
 
@@ -105,7 +109,7 @@ export function ParticleBurst({
       window.cancelAnimationFrame(rafId);
       ctx?.clearRect(0, 0, width, height);
     };
-  }, [trigger, count, originY, ringRadius]);
+  }, [trigger, count, originY, ringRadius, archOnly]);
 
   return (
     <canvas

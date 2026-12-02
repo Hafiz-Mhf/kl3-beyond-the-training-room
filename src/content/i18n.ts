@@ -158,7 +158,7 @@ export interface LocalizedCopy {
     accentText: string;
     subtitle: string;
     pillars: readonly [string, string, string];
-    takeaways: readonly string[];
+    takeaways: readonly { title: string; detail: string }[];
     nextStepHeading: string;
     nextStepBody: string;
     disclaimer: string;
@@ -431,10 +431,23 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       subtitle: 'Every training is a chance to make daily work a little smoother and smarter.',
       pillars: ['Learn', 'Apply', 'Impact'],
       takeaways: [
-        'Start applying what you learned immediately after training across the 3-month window.',
-        'Every change matters. Even small improvements in your behaviour or work practices count.',
-        'After 3 months (up to 6 months for complex courses), open your KL3 email with learning objectives to reflect.',
-        'Immediate supervisors review and validate within 3 days of receipt.',
+        {
+          title: 'Apply right away.',
+          detail: 'Start applying what you learned immediately across the 3-month window.',
+        },
+        {
+          title: 'Every change matters.',
+          detail: 'Even small improvements in your behaviour or work practices count.',
+        },
+        {
+          title: 'After 3 months.',
+          detail:
+            'Open your KL3 email (up to 6 months for complex courses) to complete your self-assessment.',
+        },
+        {
+          title: '3-day supervisor review.',
+          detail: 'Immediate supervisors review and validate within 3 days of receipt.',
+        },
       ],
       nextStepHeading: 'Ready for your official assessment?',
       nextStepBody:
@@ -708,10 +721,24 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       subtitle: 'Setiap latihan adalah peluang untuk mudahkan dan mantapkan cara kita bekerja.',
       pillars: ['Belajar', 'Amalkan', 'Impak'],
       takeaways: [
-        'Mula amalkan ilmu sejurus selepas latihan sepanjang tempoh aplikasi 3 bulan.',
-        'Setiap perubahan bermakna. Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
-        'Selepas 3 bulan (sehingga 6 bulan bagi kursus kompleks), buka e-mel KL3 bersama objektif pembelajaran untuk refleksi.',
-        'Pengurus anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
+        {
+          title: 'Amalkan segera.',
+          detail: 'Mula amalkan ilmu sejurus selepas latihan sepanjang tempoh aplikasi 3 bulan.',
+        },
+        {
+          title: 'Setiap perubahan bermakna.',
+          detail:
+            'Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
+        },
+        {
+          title: 'Selepas 3 bulan.',
+          detail:
+            'Buka e-mel KL3 anda (sehingga 6 bulan bagi kursus kompleks) untuk melengkapkan penilaian kendiri.',
+        },
+        {
+          title: 'Semakan 3 hari.',
+          detail: 'Pengurus anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
+        },
       ],
       nextStepHeading: 'Sedia untuk penilaian rasmi anda?',
       nextStepBody:
