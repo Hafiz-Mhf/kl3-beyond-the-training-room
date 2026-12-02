@@ -326,7 +326,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         },
         {
           label: 'Every change counts',
-          text: 'Share real changes in your work or behaviour — small improvements count, and honest Yes or No responses are both valid.',
+          text: 'Share the changes you have applied in your behaviour or work practices — even small improvements count.',
         },
         {
           label: 'Official Jotform link',
@@ -599,7 +599,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         },
         {
           label: 'Setiap perubahan bermakna',
-          text: 'Kongsikan perubahan sebenar dalam kerja atau tingkah laku — penambahbaikan kecil juga diambil kira, dan jawapan Yes atau No yang jujur kedua-duanya sah.',
+          text: 'Kongsikan perubahan dalam tingkah laku atau amalan kerja anda — penambahbaikan kecil juga diambil kira.',
         },
         {
           label: 'Pautan rasmi Jotform',
