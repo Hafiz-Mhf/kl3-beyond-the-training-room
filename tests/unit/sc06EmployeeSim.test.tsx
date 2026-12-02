@@ -28,7 +28,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+      screen.getByText(/share practical message-structuring tips with your teammates/i),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));

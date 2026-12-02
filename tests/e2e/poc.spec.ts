@@ -61,12 +61,12 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
       page.getByText(/Learning can be demonstrated in various ways such as the following:/i),
     ).toBeVisible();
     await expect(
-      page.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+      page.getByText(/share practical message-structuring tips with your teammates/i),
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /Work Improvement/i }).click();
     await expect(
-      page.getByText(/improve your department's emergency evacuation checklist/i),
+      page.getByText(/streamline your department's project update template/i),
     ).toBeVisible();
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
@@ -157,7 +157,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /Ilmu Dalam Tindakan/i })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await expect(
-      page.getByText(/berkongsi prosedur evakuasi kecemasan yang betul/i),
+      page.getByText(/berkongsi teknik penyampaian mesej yang jelas/i),
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-bm-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
@@ -260,19 +260,19 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
 
     // Switch across areas in compact mobile accordion
     await expect(
-      page.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+      page.getByText(/share practical message-structuring tips with your teammates/i),
     ).toBeVisible();
     await page.getByRole('button', { name: /Work Improvement/i }).click();
     await expect(page.locator('button[aria-expanded="true"]')).toHaveCount(1);
     await expect(
-      page.getByText(/improve your department's emergency evacuation checklist/i),
+      page.getByText(/streamline your department's project update template/i),
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-mobile-work-expanded.png') });
 
     // Switch back to Knowledge Sharing
     await page.getByRole('button', { name: /Knowledge Sharing/i }).click();
     await expect(
-      page.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+      page.getByText(/share practical message-structuring tips with your teammates/i),
     ).toBeVisible();
 
     // Advance directly to SC05 -> SC06 -> SC07 and capture all remaining mobile screenshots

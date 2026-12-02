@@ -67,20 +67,20 @@ test.describe('Deep Browser Automation QA Audit', () => {
       page.getByText(/Learning can be demonstrated in various ways such as the following:/i),
     ).toBeVisible();
     await expect(
-      page.getByText(/share the correct emergency evacuation procedures with your teammates/i),
+      page.getByText(/share practical message-structuring tips with your teammates/i),
     ).toBeVisible();
 
     await page.getByRole('button', { name: /Work Improvement/i }).click();
     await expect(
-      page.getByText(/improve your department's emergency evacuation checklist/i),
+      page.getByText(/streamline your department's project update template/i),
     ).toBeVisible();
     await page.getByRole('button', { name: /Problem Solving/i }).click();
     await expect(
-      page.getByText(/identify an obstruction along an emergency evacuation route/i),
+      page.getByText(/resolve a recurring misunderstanding between teams on task priorities/i),
     ).toBeVisible();
     await page.getByRole('button', { name: /Collaboration and Innovation/i }).click();
     await expect(
-      page.getByText(/collaborate with colleagues to improve workplace emergency preparedness/i),
+      page.getByText(/introduce a clearer cross-team check-in format/i),
     ).toBeVisible();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 

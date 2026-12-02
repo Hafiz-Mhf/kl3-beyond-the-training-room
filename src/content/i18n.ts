@@ -281,28 +281,28 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Knowledge Sharing',
           tagline: 'Share useful takeaways with teammates.',
           example:
-            'After attending BOMBA Training, you share the correct emergency evacuation procedures with your teammates during a team briefing.',
+            'After attending Communication Training, you share practical message-structuring tips with your teammates during a weekly team briefing.',
         },
         {
           id: 'work-improvement',
           title: 'Work Improvement',
-          tagline: 'Make everyday workflows clearer and safer.',
+          tagline: 'Make everyday workflows clearer and smoother.',
           example:
-            "You apply what you learned during BOMBA Training to improve your department's emergency evacuation checklist.",
+            "You apply what you learned during Communication Training to streamline your department's project update template for clearer handoffs.",
         },
         {
           id: 'problem-solving',
           title: 'Problem Solving',
           tagline: 'Use new skills to address workplace issues.',
           example:
-            'Using knowledge gained from BOMBA Training, you identify an obstruction along an emergency evacuation route and take appropriate action to address the issue.',
+            'Using active listening and clear framing from Communication Training, you resolve a recurring misunderstanding between teams on task priorities.',
         },
         {
           id: 'collaboration-innovation',
           title: 'Collaboration and Innovation',
           tagline: 'Work with colleagues to build better practices.',
           example:
-            'You collaborate with colleagues to improve workplace emergency preparedness by developing better evacuation procedures using knowledge gained from the training.',
+            'You collaborate with colleagues to introduce a clearer cross-team check-in format using communication techniques gained from the training.',
         },
       ],
     },
@@ -536,28 +536,28 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Perkongsian Ilmu',
           tagline: 'Kongsi ilmu berguna dengan rakan sepasukan.',
           example:
-            'Selepas menghadiri Latihan BOMBA, anda berkongsi prosedur evakuasi kecemasan yang betul bersama rakan sepasukan semasa taklimat pasukan.',
+            'Selepas menghadiri Communication Training, anda berkongsi teknik penyampaian mesej yang jelas bersama rakan sepasukan semasa taklimat mingguan.',
         },
         {
           id: 'work-improvement',
           title: 'Penambahbaikan Kerja',
-          tagline: 'Jadikan tugasan harian lebih teratur dan selamat.',
+          tagline: 'Jadikan tugasan harian lebih jelas dan lancar.',
           example:
-            'Anda mengaplikasikan ilmu daripada Latihan BOMBA untuk menambah baik senarai semak evakuasi kecemasan jabatan anda.',
+            'Anda mengaplikasikan ilmu daripada Communication Training untuk menambah baik templat kemas kini projek jabatan supaya penyerahan kerja lebih jelas.',
         },
         {
           id: 'problem-solving',
           title: 'Penyelesaian Masalah',
           tagline: 'Gunakan kemahiran baharu untuk tangani isu kerja.',
           example:
-            'Menggunakan pengetahuan daripada Latihan BOMBA, anda mengenal pasti halangan di laluan evakuasi kecemasan dan mengambil tindakan sewajarnya untuk mengatasinya.',
+            'Menggunakan teknik mendengar secara aktif daripada Communication Training, anda menyelesaikan salah faham berulang antara pasukan tentang keutamaan tugasan.',
         },
         {
           id: 'collaboration-innovation',
           title: 'Kolaborasi dan Inovasi',
           tagline: 'Bekerjasama untuk menambah baik amalan kerja.',
           example:
-            'Anda bekerjasama dengan rakan sekerja untuk meningkatkan kesiapsiagaan kecemasan di tempat kerja dengan membangunkan prosedur evakuasi yang lebih baik hasil daripada latihan.',
+            'Anda bekerjasama dengan rakan sekerja untuk memperkenalkan format semakan rentas pasukan yang lebih teratur hasil daripada latihan.',
         },
       ],
     },
