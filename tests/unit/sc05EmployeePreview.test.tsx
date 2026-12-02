@@ -91,7 +91,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC06');
   });
 
-  it('keeps the recreated KL3 Email in English while translating email-only surrounding UI into BM with Penyelia', async () => {
+  it('keeps the recreated KL3 Email in English while translating email-only surrounding UI into BM with Pengurus', async () => {
     const user = userEvent.setup();
     renderSC05();
 
@@ -103,7 +103,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     ).toBeInTheDocument();
     expect(screen.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeInTheDocument();
     expect(screen.getByText(/Langkah seterusnya selepas menerima e-mel/i)).toBeInTheDocument();
-    expect(screen.getByText(/penyelia terdekat anda akan menerima e-mel pemberitahuan/i)).toBeInTheDocument();
+    expect(screen.getByText(/pengurus terdekat anda akan menerima e-mel pemberitahuan/i)).toBeInTheDocument();
     // Email content remains authentic English
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();

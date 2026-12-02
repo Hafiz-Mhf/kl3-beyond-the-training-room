@@ -453,8 +453,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         actLabel: 'Simulasi',
       },
       SC06: {
-        title: 'Penilaian oleh Penyelia',
-        shortLabel: 'Penilaian Penyelia',
+        title: 'Penilaian oleh Pengurus',
+        shortLabel: 'Penilaian Pengurus',
         actLabel: 'Simulasi',
       },
       SC07: { title: 'Jadikan Ilmu Bermakna', shortLabel: 'Tamat', actLabel: 'Penutup' },
@@ -500,9 +500,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         {
           id: 'validate',
           title: 'Semakan',
-          summary: 'Penyelia semak dalam tempoh 3 hari.',
+          summary: 'Pengurus semak dalam tempoh 3 hari.',
           detail:
-            'Selepas anda hantar, penyelia anda menerima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja dalam tempoh 3 hari.',
+            'Selepas anda hantar, pengurus anda menerima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja dalam tempoh 3 hari.',
         },
       ],
     },
@@ -570,7 +570,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Berikut merupakan contoh e-mel yang akan anda terima.',
       emailOnlyTransitionHeading: 'Langkah seterusnya selepas menerima e-mel',
       emailOnlyTransition:
-        'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, penyelia terdekat anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
+        'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, pengurus terdekat anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
       tablistAria: 'Bahagian pratonton Penilaian Kendiri Staf',
       tabs: [
         { id: 'email', label: 'E-mel KL3' },
@@ -616,7 +616,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       noBtn: 'No',
       handoffHeading: 'Apa berlaku selepas penghantaran?',
       handoffBody:
-        'Selepas anda menghantar penilaian kendiri melalui Jotform sebenar, penilaian tersebut akan dihantar kepada penyelia terdekat anda untuk dinilai.',
+        'Selepas anda menghantar penilaian kendiri melalui Jotform sebenar, penilaian tersebut akan dihantar kepada pengurus terdekat anda untuk dinilai.',
       handoffNote: 'Pratonton ini tidak mengumpul atau menghantar sebarang maklumat.',
       q1Sample:
         'Saya pelajari asas keselamatan kebakaran, langkah evakuasi kecemasan, dan cara kenal pasti risiko kebakaran di pejabat.',
@@ -635,19 +635,19 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     },
     sc06: {
       leadText: 'Penilaian',
-      accentText: 'oleh Penyelia',
+      accentText: 'oleh Pengurus',
       subtitle:
-        'Selepas pekerja menghantar penilaian kendiri, penyelia terdekat akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
+        'Selepas pekerja menghantar penilaian kendiri, pengurus terdekat akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
       refBadge: 'Contoh E-mel Pemberitahuan · Untuk Rujukan Sahaja',
       enlargeBtn: 'Lihat saiz penuh',
       closeEnlargeAria: 'Tutup paparan penuh e-mel pemberitahuan',
-      dialogAria: 'Paparan penuh e-mel pemberitahuan penyelia',
+      dialogAria: 'Paparan penuh e-mel pemberitahuan pengurus',
       screenshotAlt:
-        "Tangkapan skrin tanpa nama bagi e-mel pemberitahuan Jotform kepada penyelia terdekat bertajuk 'A task is assigned to you.', dengan arahan: Manager's Evaluation is assigned to you. Please complete this task within 3 days from receipt date, bersama butang statik View Task dan Go to Inbox di atas ringkasan Level 3 Kirkpatrick Self Evaluation Form.",
+        "Tangkapan skrin tanpa nama bagi e-mel pemberitahuan Jotform kepada pengurus terdekat bertajuk 'A task is assigned to you.', dengan arahan: Manager's Evaluation is assigned to you. Please complete this task within 3 days from receipt date, bersama butang statik View Task dan Go to Inbox di atas ringkasan Level 3 Kirkpatrick Self Evaluation Form.",
       accessibleSummaryLabel: 'Ringkasan e-mel pemberitahuan',
       reminderTitle: 'Dalam tempoh 3 hari',
       reminderBody:
-        'Penyelia terdekat perlu menyemak penilaian kendiri pekerja dan melengkapkan penilaian dalam tempoh tiga hari selepas menerima e-mel pemberitahuan.',
+        'Pengurus terdekat perlu menyemak penilaian kendiri pekerja dan melengkapkan penilaian dalam tempoh tiga hari selepas menerima e-mel pemberitahuan.',
     },
     sc07: {
       leadText: 'Jadikan Ilmu',
@@ -658,11 +658,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Mula amalkan ilmu sejurus selepas latihan sepanjang tempoh aplikasi 3 bulan.',
         'Setiap perubahan bermakna. Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
         'Selepas 3 bulan (sehingga 6 bulan bagi kursus kompleks), buka e-mel KL3 bersama objektif pembelajaran untuk refleksi.',
-        'Penyelia anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
+        'Pengurus anda menyemak dan mengesahkan dalam tempoh 3 hari selepas diterima.',
       ],
       nextStepHeading: 'Sedia untuk penilaian rasmi anda?',
       nextStepBody:
-        'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Penilaian oleh penyelia menyusul selepas anda menghantar borang.',
+        'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Penilaian oleh pengurus menyusul selepas anda menghantar borang.',
       disclaimer: 'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',
       replayCta: 'Ulang Semula Panduan',
     },

@@ -88,7 +88,7 @@ describe('SC06 Supervisor Evaluation (single-page anonymised notification screen
     renderSC06();
 
     await user.click(screen.getByRole('button', { name: /Switch BM/i }));
-    expect(screen.getByRole('heading', { name: /Penilaian oleh Penyelia/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Penilaian oleh Pengurus/i })).toBeInTheDocument();
     expect(screen.getByText(/Dalam tempoh 3 hari/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Lihat saiz penuh/i })).toBeInTheDocument();
 
