@@ -112,7 +112,7 @@ test.describe('Deep Browser Automation QA Audit', () => {
 
     // SC07: Replay resets state but keeps SFX enabled
     await expect(page.locator('#sc07-heading')).toBeFocused();
-    await page.getByRole('button', { name: /Replay Experience/i }).click();
+    await page.getByRole('button', { name: /Restart Journey/i }).click();
     await expect(page.locator('#sc01-heading')).toBeFocused();
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
 

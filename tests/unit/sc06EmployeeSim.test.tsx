@@ -65,7 +65,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     expect(
       await screen.findByRole('heading', { name: /Make Learning Count/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Replay Experience/i }));
+    await user.click(screen.getByRole('button', { name: /Restart Journey/i }));
     expect(screen.getByRole('button', { name: /Begin Your Journey/i })).toBeInTheDocument();
   }, 15000);
 

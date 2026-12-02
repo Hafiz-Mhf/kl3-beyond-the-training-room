@@ -119,7 +119,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-desktop.png'), fullPage: true });
     await assertAxeClean();
-    await page.getByRole('button', { name: /Replay Experience/i }).focus();
+    await page.getByRole('button', { name: /Restart Journey/i }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: /Begin Your Journey/i })).toBeVisible();
 
@@ -182,7 +182,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-bm-desktop.png'), fullPage: true });
 
     // Replay preserves BM
-    await page.getByRole('button', { name: /Ulang Semula Panduan/i }).click();
+    await page.getByRole('button', { name: /Mulakan Semula/i }).click();
     await expect(page.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeVisible();
 
     // 320px mobile overflow check in BM (SC01 and SC02 with KL3 definition)

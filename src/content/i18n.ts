@@ -441,7 +441,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         'Open your original Talent Development KL3 email to access your official Jotform link and deadline. Your supervisor evaluation follows after you submit.',
       disclaimer:
         'Completing this guide does not count as official KL3 assessment completion.',
-      replayCta: 'Replay Experience',
+      replayCta: 'Restart Journey',
     },
   },
   ms: {
@@ -717,7 +717,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       nextStepBody:
         'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Penilaian oleh pengurus menyusul selepas anda menghantar borang.',
       disclaimer: 'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',
-      replayCta: 'Ulang Semula Panduan',
+      replayCta: 'Mulakan Semula',
     },
   },
 };
