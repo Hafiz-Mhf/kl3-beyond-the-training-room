@@ -126,6 +126,17 @@ export function SCModelKirkpatrick() {
                   </p>
                 </div>
               </div>
+
+              <p
+                className={`mt-3 border-t pt-2.5 text-xs leading-relaxed ${
+                  isFocus
+                    ? 'border-[#B9DCEB] text-[#3B506B]'
+                    : 'border-[#E6EFF5] text-[#52667E]'
+                }`}
+              >
+                <span className="font-semibold text-[#006B74]">{copy.examplePrefix}:</span>{' '}
+                {level.example}
+              </p>
             </li>
           );
         })}

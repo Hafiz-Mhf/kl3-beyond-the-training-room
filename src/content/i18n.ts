@@ -47,12 +47,14 @@ export interface LocalizedCopy {
     accentText: string;
     subtitle: string;
     focusBadge: string;
+    examplePrefix: string;
     levels: readonly {
       number: number;
       levelLabel: string;
       title: string;
       question: string;
       description: string;
+      example: string;
       isFocus?: boolean;
     }[];
     mrantiHeading: string;
@@ -254,44 +256,51 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       subtitle:
         'A four-level framework for evaluating training effectiveness, from the learning experience to workplace application and organisational results.',
       focusBadge: 'Our focus',
+      examplePrefix: 'Example',
       levels: [
         {
           number: 1,
           levelLabel: 'Level 1',
           title: 'Reaction',
-          question: 'How did you respond to the training?',
-          description: 'Measures satisfaction, engagement and the relevance of the training.',
+          question: 'How satisfied were you with the training?',
+          description:
+            'Measures your satisfaction, engagement and the relevance of the training.',
+          example: 'You found the Communication Training relevant to your work.',
         },
         {
           number: 2,
           levelLabel: 'Level 2',
           title: 'Learning',
           question: 'What did you learn?',
-          description: 'Measures the knowledge, skills and competencies acquired during training.',
+          description: 'Measures the knowledge, skills and competencies gained during training.',
+          example: 'You learned active listening and effective communication techniques.',
         },
         {
           number: 3,
           levelLabel: 'Level 3',
           title: 'Behaviour',
-          question: 'How do you apply your learning at work?',
+          question: 'How have you applied your learning at work?',
           description:
-            'Measures the application of learning and behavioural changes in the workplace after training.',
+            'Measures the application of learning and observable behavioural changes after training.',
+          example: 'You apply active listening techniques to improve team discussions.',
           isFocus: true,
         },
         {
           number: 4,
           levelLabel: 'Level 4',
           title: 'Results',
-          question: 'What impact did the training create?',
+          question: 'What impact did the training have?',
           description:
-            'Measures the contribution of training to organisational performance and targeted outcomes.',
+            'Measures the contribution of training to business or organisational outcomes.',
+          example:
+            'Improved communication contributes to fewer coordination errors across teams.',
         },
       ],
       mrantiHeading: 'Level 3 at MRANTI',
       mrantiBody1:
-        'At MRANTI, Level 3 measures staff learning achievement by assessing how acquired knowledge, skills and competencies are applied at work and the resulting behavioural changes.',
+        'At MRANTI, Level 3 measures staff learning achievement through the application of acquired knowledge, skills and competencies, and observable behavioural changes in the workplace.',
       mrantiBody2:
-        'The KL3 self-assessment helps us understand how learning translates into meaningful workplace improvements.',
+        'Through employee self-assessment and immediate supervisor validation, KL3 helps us understand how learning translates into improved work performance and meaningful organisational impact.',
     },
     sc02: {
       leadText: 'The Learning',
@@ -597,13 +606,15 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       subtitle:
         'Model Kirkpatrick ialah rangka kerja empat tahap untuk menilai keberkesanan latihan, daripada pengalaman pembelajaran hingga aplikasi di tempat kerja dan hasil organisasi.',
       focusBadge: 'Fokus kita',
+      examplePrefix: 'Contoh',
       levels: [
         {
           number: 1,
           levelLabel: 'Tahap 1',
           title: 'Reaksi',
-          question: 'Bagaimanakah respons anda terhadap latihan?',
-          description: 'Mengukur kepuasan, penglibatan dan kerelevanan latihan.',
+          question: 'Sejauh manakah anda berpuas hati dengan latihan tersebut?',
+          description: 'Mengukur kepuasan, penglibatan dan kerelevanan latihan bagi anda.',
+          example: 'Anda mendapati Latihan Komunikasi relevan dengan tugasan anda.',
         },
         {
           number: 2,
@@ -611,6 +622,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Pembelajaran',
           question: 'Apakah yang anda pelajari?',
           description: 'Mengukur pengetahuan, kemahiran dan kompetensi yang diperoleh semasa latihan.',
+          example: 'Anda mempelajari teknik mendengar secara aktif dan komunikasi yang berkesan.',
         },
         {
           number: 3,
@@ -618,7 +630,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Tingkah Laku',
           question: 'Bagaimanakah anda mengaplikasikan pembelajaran di tempat kerja?',
           description:
-            'Mengukur aplikasi pembelajaran dan perubahan tingkah laku di tempat kerja selepas latihan.',
+            'Mengukur aplikasi pembelajaran dan perubahan tingkah laku yang dapat diperhatikan selepas latihan.',
+          example:
+            'Anda mengamalkan teknik mendengar secara aktif untuk menambah baik perbincangan pasukan.',
           isFocus: true,
         },
         {
@@ -626,15 +640,16 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           levelLabel: 'Tahap 4',
           title: 'Hasil',
           question: 'Apakah impak latihan tersebut?',
-          description:
-            'Mengukur sumbangan latihan kepada prestasi organisasi dan hasil yang disasarkan.',
+          description: 'Mengukur sumbangan latihan kepada hasil perniagaan atau organisasi.',
+          example:
+            'Komunikasi yang lebih baik menyumbang kepada pengurangan kesilapan penyelarasan antara pasukan.',
         },
       ],
       mrantiHeading: 'Tahap 3 di MRANTI',
       mrantiBody1:
-        'Di MRANTI, Tahap 3 mengukur pencapaian pembelajaran warga kerja dengan menilai aplikasi pengetahuan, kemahiran dan kompetensi yang diperoleh di tempat kerja serta perubahan tingkah laku yang terhasil.',
+        'Di MRANTI, Tahap 3 mengukur pencapaian pembelajaran warga kerja melalui aplikasi pengetahuan, kemahiran dan kompetensi yang diperoleh serta perubahan tingkah laku yang dapat diperhatikan di tempat kerja.',
       mrantiBody2:
-        'Penilaian kendiri KL3 membantu kita memahami bagaimana pembelajaran diterjemahkan kepada penambahbaikan yang bermakna di tempat kerja.',
+        'Melalui penilaian kendiri staf dan pengesahan oleh pengurus, KL3 membantu kita memahami bagaimana pembelajaran diterjemahkan kepada peningkatan prestasi kerja dan impak organisasi yang bermakna.',
     },
     sc02: {
       leadText: 'Perjalanan',

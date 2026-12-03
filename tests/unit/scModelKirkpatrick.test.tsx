@@ -40,9 +40,26 @@ describe('SCModelKirkpatrick (Station 2 — The Kirkpatrick Model)', () => {
     expect(screen.getByRole('heading', { name: /^Results$/i })).toBeInTheDocument();
 
     expect(screen.getByText(/^Our focus$/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/You found the Communication Training relevant to your work\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/You learned active listening and effective communication techniques\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/You apply active listening techniques to improve team discussions\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Improved communication contributes to fewer coordination errors across teams\./i),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^Level 3 at MRANTI$/i })).toBeInTheDocument();
     expect(
-      screen.getByText(/measures staff learning achievement by assessing how acquired knowledge/i),
+      screen.getByText(
+        /measures staff learning achievement through the application of acquired knowledge/i,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Through employee self-assessment and immediate supervisor validation/i),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /^Back$/i })).toBeEnabled();
@@ -59,6 +76,12 @@ describe('SCModelKirkpatrick (Station 2 — The Kirkpatrick Model)', () => {
     expect(screen.getByRole('heading', { name: /^Tingkah Laku$/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^Hasil$/i })).toBeInTheDocument();
     expect(screen.getByText(/^Fokus kita$/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Anda mendapati Latihan Komunikasi relevan dengan tugasan anda\./i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Melalui penilaian kendiri staf dan pengesahan oleh pengurus/i),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^Tahap 3 di MRANTI$/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^Kembali$/i }));
