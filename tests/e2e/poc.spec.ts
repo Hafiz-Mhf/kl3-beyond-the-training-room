@@ -5,8 +5,8 @@ import path from 'node:path';
 
 const ARTIFACT_DIR = path.resolve(process.cwd(), 'test-results', 'v2-light-screenshots');
 
-test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
-  test('full 6-scene click + keyboard journey in ENG, carry-over SC05->SC06, zero outbound requests, axe-core AA clean', async ({
+test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
+  test('full 7-scene click + keyboard journey in ENG, zero outbound requests, axe-core AA clean', async ({
     page,
   }) => {
     test.setTimeout(60_000);
@@ -44,9 +44,19 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await page.waitForTimeout(320);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-gate-opening.png'), fullPage: true });
 
-    // SC02 (carries plain-language KL3 definition) -> direct transition to SC04
+    // MODEL (The Kirkpatrick Model) -> SC02 (The Learning Journey) -> SC04
+    await expect(page.getByRole('heading', { name: /The Kirkpatrick Model/i })).toBeVisible();
+    await expect(page.getByText(/^Our focus$/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Level 3 at MRANTI$/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'model-desktop.png'), fullPage: true });
+    await assertAxeClean();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
+
+    // SC02 (The Learning Journey — strict text-only update) -> direct transition to SC04
     await expect(page.getByRole('heading', { name: /The Learning Journey/i })).toBeVisible();
-    await expect(page.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeVisible();
+    await expect(
+      page.getByText(/KL3 measures your on-the-job learning application over a 3-month period/i),
+    ).toBeVisible();
     await page.getByRole('button', { name: /Apply/i }).click();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-desktop.png'), fullPage: true });
     await assertAxeClean();
@@ -74,7 +84,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     // SC05 Employee Self-Assessment -> Email-only view (Jotform simulation hidden behind feature flag)
     await expect(page.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeVisible();
     await expect(
-      page.getByText(/Below is a sample of the email you will receive\./i),
+      page.getByText(/Look out for the KL3 notification email from the Talent Development Team/i),
     ).toBeVisible();
     await expect(page.getByText(/Sample Email · For Reference Only/i)).toBeVisible();
     await expect(page.getByRole('tablist')).toHaveCount(0);
@@ -116,7 +126,9 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /Make Learning Count/i })).toBeVisible();
     await expect(page.getByText(/^Every change matters$/i)).toBeVisible();
     await expect(
-      page.getByText(/Even small improvements in your behaviour or work practices count/i),
+      page.getByText(
+        /Even small improvements in your behaviour or work practices resulting from the training you attended count/i,
+      ),
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-desktop.png'), fullPage: true });
     await assertAxeClean();
@@ -142,16 +154,20 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-bm-desktop.png'), fullPage: true });
 
     await page.getByRole('button', { name: /Mula Sekarang/i }).click();
-    await expect(page.getByRole('heading', { name: /Perjalanan Pembelajaran/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Model Kirkpatrick/i })).toBeVisible();
+    await expect(page.getByText(/^Fokus kita$/i)).toBeVisible();
 
-    // Clicking MRANTI logo from SC02 returns to home (SC01) and preserves BM
+    // Clicking MRANTI logo from MODEL returns to home (SC01) and preserves BM
     await page.getByRole('button', { name: /Kembali ke halaman utama/i }).click();
     await expect(page.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await page.getByRole('button', { name: /Mula Sekarang/i }).click();
-    await expect(page.getByRole('heading', { name: /Perjalanan Pembelajaran/i })).toBeVisible();
-    await expect(page.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Model Kirkpatrick/i })).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'model-bm-desktop.png'), fullPage: true });
+    await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
+    await expect(page.getByRole('heading', { name: /Perjalanan Pembelajaran/i })).toBeVisible();
+    await expect(page.getByText(/Separuh hari – 5 hari/i)).toBeVisible();
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Ilmu Dalam Tindakan/i })).toBeVisible();
@@ -163,7 +179,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /Ilmu Dalam Tindakan/i })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
     await expect(
-      page.getByText(/berkongsi teknik penyampaian mesej yang jelas/i),
+      page.getByText(/berkongsi panduan praktikal untuk menyusun mesej/i),
     ).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc04-bm-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
@@ -176,17 +192,17 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Penilaian oleh Pengurus/i })).toBeVisible();
-    await expect(page.getByText(/Dalam tempoh 3 hari/i)).toBeVisible();
+    await expect(page.getByText(/^Dalam tempoh 3 hari$/i)).toBeVisible();
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 
-    await expect(page.getByRole('heading', { name: /Jadikan Ilmu Bermakna/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Jadikan Pembelajaran Bermakna/i })).toBeVisible();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc07-bm-desktop.png'), fullPage: true });
 
     // Replay preserves BM
     await page.getByRole('button', { name: /Mulakan Semula/i }).click();
     await expect(page.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeVisible();
 
-    // 320px mobile overflow check in BM (SC01 and SC02 with KL3 definition)
+    // 320px mobile overflow check in BM (SC01, MODEL, and SC02)
     await page.setViewportSize({ width: 320, height: 568 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -194,7 +210,13 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     expect(overflow).toBe(false);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-bm-mobile.png'), fullPage: true });
     await page.getByRole('button', { name: /Mula Sekarang/i }).click();
-    await expect(page.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Model Kirkpatrick/i })).toBeVisible();
+    const modelBmOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(modelBmOverflow).toBe(false);
+    await page.getByRole('button', { name: /^Teruskan$/i }).click();
+    await expect(page.getByText(/Separuh hari – 5 hari/i)).toBeVisible();
     const sc02BmOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
@@ -242,23 +264,30 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     expect(landOverflow).toBe(false);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc01-mobile-landscape.png') });
 
-    // Return to 390x844 portrait for SC02 & SC04 checks
+    // Return to 390x844 portrait for MODEL, SC02 & SC04 checks
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
+    const modelHeading = page.locator('#model-heading');
+    await expect(modelHeading).toBeVisible();
+    await expect(page.getByText(/Step 2 of 7/i)).toBeVisible();
+    await expect(page.getByText(/^Our focus$/i)).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'model-mobile-390.png') });
+    await page.getByRole('button', { name: /^Continue$/i }).click();
+
     const sc02Heading = page.locator('#sc02-heading');
     await expect(sc02Heading).toBeVisible();
-    await expect(page.getByText(/Step 2 of 6/i)).toBeVisible();
-    await expect(page.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeVisible();
+    await expect(page.getByText(/Step 3 of 7/i)).toBeVisible();
+    await expect(page.getByText(/Half day – 5 days/i)).toBeVisible();
     const sc02Box = await sc02Heading.boundingBox();
     expect(sc02Box!.y).toBeGreaterThanOrEqual((headerBox?.height ?? 0) - 2);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-mobile-390.png') });
 
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
-    // SC04 mobile inline accordion checks (Step 3 of 6)
+    // SC04 mobile inline accordion checks (Step 4 of 7)
     const sc04Heading = page.locator('#sc04-heading');
     await expect(sc04Heading).toBeVisible();
-    await expect(page.getByText(/Step 3 of 6/i)).toBeVisible();
+    await expect(page.getByText(/Step 4 of 7/i)).toBeVisible();
     const sc04Box = await sc04Heading.boundingBox();
     expect(sc04Box!.y).toBeGreaterThanOrEqual((headerBox?.height ?? 0) - 2);
     await expect(page.locator('button[aria-expanded="true"]')).toHaveCount(1);

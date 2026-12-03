@@ -10,9 +10,12 @@ import {
 } from '../../src/state/experienceStorage';
 import type { ExperienceState } from '../../src/state/experienceTypes';
 
-describe('experienceReducer (6 active scenes + email-only SC05 + single-page SC06)', () => {
-  it('progresses SC01 -> SC02 -> SC04 -> SC05 (defaults to email) and preserves Back navigation', () => {
+describe('experienceReducer (7 active scenes + email-only SC05 + single-page SC06)', () => {
+  it('progresses SC01 -> MODEL -> SC02 -> SC04 -> SC05 (defaults to email) and preserves Back navigation', () => {
     let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
+    expect(state.sceneId).toBe('MODEL');
+
+    state = experienceReducer(state, { type: 'NEXT' });
     expect(state.sceneId).toBe('SC02');
 
     state = experienceReducer(state, { type: 'NEXT' });
@@ -119,19 +122,21 @@ describe('experienceReducer (6 active scenes + email-only SC05 + single-page SC0
   });
 
   it('keeps skipped stations unvisited and uncompleted on direct jump while preserving completed stations on Back', () => {
-    // Advance Step 1 -> Step 2 (SC01 completed, SC02 current + visited)
+    // Advance Step 1 -> Step 2 (SC01 completed, MODEL current + visited)
     let state: ExperienceState = experienceReducer(initialExperienceState, { type: 'NEXT' });
-    expect(state.sceneId).toBe('SC02');
+    expect(state.sceneId).toBe('MODEL');
     expect(state.completedScenes).toEqual(['SC01']);
-    expect(state.visitedScenes).toEqual(['SC01', 'SC02']);
+    expect(state.visitedScenes).toEqual(['SC01', 'MODEL']);
 
-    // Direct jump from Step 2 (SC02) to Step 5 (SC06): SC04 and SC05 stay unvisited & uncompleted
+    // Direct jump from Step 2 (MODEL) to Step 6 (SC06): SC02, SC04, and SC05 stay unvisited & uncompleted
     state = experienceReducer(state, { type: 'GO_TO_SCENE', payload: 'SC06' });
     expect(state.sceneId).toBe('SC06');
-    expect(state.visitedScenes).toEqual(['SC01', 'SC02', 'SC06']);
+    expect(state.visitedScenes).toEqual(['SC01', 'MODEL', 'SC06']);
     expect(state.completedScenes).toEqual(['SC01']);
+    expect(state.visitedScenes).not.toContain('SC02');
     expect(state.visitedScenes).not.toContain('SC04');
     expect(state.visitedScenes).not.toContain('SC05');
+    expect(state.completedScenes).not.toContain('SC02');
     expect(state.completedScenes).not.toContain('SC04');
     expect(state.completedScenes).not.toContain('SC05');
 

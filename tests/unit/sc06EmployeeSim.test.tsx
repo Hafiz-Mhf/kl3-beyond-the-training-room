@@ -3,20 +3,26 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../../src/App';
 
-describe('Full 6-scene user journey in ENG and BM', () => {
-  it('navigates SC01 -> SC02 -> SC04 -> SC05 (email-only) -> SC06 (static screenshot) -> SC07 -> Replay in ENG', async () => {
+describe('Full 7-scene user journey in ENG and BM', () => {
+  it('navigates SC01 -> MODEL -> SC02 -> SC04 -> SC05 (email-only) -> SC06 (static screenshot) -> SC07 -> Replay in ENG', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     // Initial SC01 mount must NOT steal focus away from Skip to content (A11Y-01)
     expect(document.activeElement?.id).not.toBe('sc01-heading');
 
-    // SC01 -> SC02 (with KL3 definition) -> direct to SC04
+    // SC01 -> MODEL (The Kirkpatrick Model) -> SC02 (The Learning Journey) -> SC04
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
+    expect(
+      await screen.findByRole('heading', { name: /The Kirkpatrick Model/i }, { timeout: 4000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Our focus$/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Continue$/i }));
+
     expect(
       await screen.findByRole('heading', { name: /The Learning Journey/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Half day – 5 days/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
 
     // SC04 Direct Workplace Application Examples -> SC05 Employee Self-Assessment (no quiz gate)
@@ -41,7 +47,7 @@ describe('Full 6-scene user journey in ENG and BM', () => {
         { timeout: 4000 },
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/registered by Talent Development/i)).toBeInTheDocument();
+    expect(screen.getByText(/Talent Development-registered training programme/i)).toBeInTheDocument();
     expect(screen.getByText(/Sample Email · For Reference Only/i)).toBeInTheDocument();
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
     expect(screen.getByText(/Next step after receiving your email/i)).toBeInTheDocument();
@@ -77,8 +83,13 @@ describe('Full 6-scene user journey in ENG and BM', () => {
     expect(screen.getByRole('heading', { name: /Dari Teori ke Praktik/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Mula Sekarang/i }));
     expect(
+      await screen.findByRole('heading', { name: /Model Kirkpatrick/i }, { timeout: 4000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Fokus kita$/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Teruskan$/i }));
+    expect(
       await screen.findByRole('heading', { name: /Perjalanan Pembelajaran/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Kirkpatrick Tahap 3 \(KL3\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Separuh hari – 5 hari/i)).toBeInTheDocument();
   });
 });

@@ -14,20 +14,23 @@ import {
   getRailInsetPercent,
 } from '../../src/content/scenes';
 
-describe('fictionalFixture & 6-scene active registry privacy invariants', () => {
-  it('defines 6 active scenes excluding dormant SC03 with sequential step numbers and dynamic rail inset', () => {
+describe('fictionalFixture & 7-scene active registry privacy invariants', () => {
+  it('defines 7 active scenes including MODEL and excluding dormant SC03 with sequential step numbers and dynamic rail inset', () => {
     expect(INCLUDE_WHY_KL3_SCENE).toBe(false);
     expect(ACTIVE_SCENES.map((s) => s.id)).toEqual([
       'SC01',
+      'MODEL',
       'SC02',
       'SC04',
       'SC05',
       'SC06',
       'SC07',
     ]);
-    expect(ACTIVE_SCENES.map((s) => s.stepNumber)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(ACTIVE_SCENES.map((s) => s.stepNumber)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(ALL_SCENES.map((s) => s.id)).toContain('SC03');
-    expect(getRailInsetPercent(6)).toBe('8.3333%');
+    expect(getRailInsetPercent(7)).toBe('7.1429%');
+    expect(COPY.en.model.levels).toHaveLength(4);
+    expect(COPY.ms.model.levels).toHaveLength(4);
     expect(COPY.en.sc02.stages).toHaveLength(4);
     expect(COPY.ms.sc02.stages).toHaveLength(4);
     expect(COPY.en.sc04.areas).toHaveLength(4);

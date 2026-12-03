@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'ms';
 
-export type SceneId = 'SC01' | 'SC02' | 'SC03' | 'SC04' | 'SC05' | 'SC06' | 'SC07';
+export type SceneId = 'SC01' | 'MODEL' | 'SC02' | 'SC03' | 'SC04' | 'SC05' | 'SC06' | 'SC07';
 
 export type EmployeeSimStep = 'email' | 'jotform';
 export type SupervisorSimStep = 'notification' | 'review' | 'responsibilities';

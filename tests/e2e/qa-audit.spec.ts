@@ -42,8 +42,11 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await sfxBtn.click();
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
 
-    // SC01 -> SC02 + focus check
+    // SC01 -> MODEL -> SC02 + focus check
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
+    await expect(page.locator('#model-heading')).toBeFocused();
+    await expect(page.getByText(/^Our focus$/i)).toBeVisible();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
     await expect(page.locator('#sc02-heading')).toBeFocused();
 
     for (const [btnLabel, stage] of [
@@ -77,11 +80,11 @@ test.describe('Deep Browser Automation QA Audit', () => {
     ).toBeVisible();
     await page.getByRole('button', { name: /Problem Solving/i }).click();
     await expect(
-      page.getByText(/resolve a recurring misunderstanding between teams on task priorities/i),
+      page.getByText(/resolve a recurring misunderstanding between teams regarding task priorities/i),
     ).toBeVisible();
-    await page.getByRole('button', { name: /Collaboration and Innovation/i }).click();
+    await page.getByRole('button', { name: /Collaboration & Innovation/i }).click();
     await expect(
-      page.getByText(/introduce a clearer cross-team check-in format/i),
+      page.getByText(/introduce a new cross-team check-in format/i),
     ).toBeVisible();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 
@@ -117,6 +120,8 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'true');
 
     await page.getByRole('button', { name: /Begin Your Journey/i }).click();
+    await expect(page.locator('#model-heading')).toBeFocused();
+    await page.getByRole('button', { name: /^Continue$/i }).click();
     await expect(page.locator('#sc02-heading')).toBeFocused();
     await page.getByRole('button', { name: /^Continue$/i }).click();
     await expect(page.locator('#sc04-heading')).toBeFocused();

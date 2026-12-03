@@ -40,11 +40,11 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     expect(screen.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from the Talent Development Team\./i,
+        /Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme\./i,
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Below is a sample of the email you will receive\./i),
+      screen.getByText(/Look out for the KL3 notification email from the Talent Development Team/i),
     ).toBeInTheDocument();
 
     // No internal tabs, no Preview Jotform Assessment button, no Jotform simulation in DOM
@@ -56,7 +56,9 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     expect(screen.queryByText(/Level 3 Kirkpatrick Self Evaluation Form/i)).not.toBeInTheDocument();
 
     // Scannable 3-point reassurance summary above sample email
-    expect(screen.getByText(/What to look out for in your KL3 email/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/What to look out for in your KL3 email notification/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Every change counts:/i)).toBeInTheDocument();
 
     // Complete authentic anonymized KL3 email content
@@ -117,9 +119,9 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     await user.click(screen.getByRole('button', { name: /Switch BM/i }));
 
     expect(screen.getByRole('heading', { name: /Penilaian Kendiri Staf/i })).toBeInTheDocument();
-    expect(screen.getByText(/e-mel penilaian kendiri KL3 daripada pasukan/i)).toBeInTheDocument();
+    expect(screen.getByText(/e-mel notifikasi KL3 daripada pasukan/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Berikut merupakan contoh e-mel yang akan anda terima\./i),
+      screen.getByText(/Perkara yang perlu diberi perhatian dalam e-mel notifikasi KL3 anda/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeInTheDocument();
     expect(screen.getByText(/Langkah seterusnya selepas menerima e-mel/i)).toBeInTheDocument();

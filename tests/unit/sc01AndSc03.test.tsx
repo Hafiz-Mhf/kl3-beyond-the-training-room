@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ExperienceProvider, useExperience } from '../../src/state/ExperienceContext';
 import { SC01Portal } from '../../src/scenes/SC01Portal';
+import { SCModelKirkpatrick } from '../../src/scenes/SCModelKirkpatrick';
 import { SC02Journey } from '../../src/scenes/SC02Journey';
 import { SC03Bridge } from '../../src/scenes/SC03Bridge';
 import { SC04Action } from '../../src/scenes/SC04Action';
@@ -13,14 +14,15 @@ function ActiveFlowHarness() {
     <>
       <div data-testid="scene-id">{state.sceneId}</div>
       {state.sceneId === 'SC01' && <SC01Portal />}
+      {state.sceneId === 'MODEL' && <SCModelKirkpatrick />}
       {state.sceneId === 'SC02' && <SC02Journey />}
       {state.sceneId === 'SC04' && <SC04Action />}
     </>
   );
 }
 
-describe('SC01, SC02, SC04 direct progression, Back retention, and dormant SC03Bridge', () => {
-  it('advances SC01 -> SC02 (with KL3 definition) -> SC04 direct examples without quiz gate and preserves selected area on Back', async () => {
+describe('SC01, MODEL, SC02, SC04 direct progression, Back retention, and dormant SC03Bridge', () => {
+  it('advances SC01 -> MODEL -> SC02 -> SC04 direct examples without quiz gate and preserves selected area on Back', async () => {
     const user = userEvent.setup();
     render(
       <ExperienceProvider>
@@ -29,8 +31,16 @@ describe('SC01, SC02, SC04 direct progression, Back retention, and dormant SC03B
     );
 
     await user.click(screen.getByRole('button', { name: /Begin Your Journey/i }));
-    await waitFor(() => expect(screen.getByTestId('scene-id')).toHaveTextContent('SC02'));
-    expect(screen.getByText(/Kirkpatrick Level 3 \(KL3\)/i)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('scene-id')).toHaveTextContent('MODEL'));
+    expect(screen.getByRole('heading', { name: /The Kirkpatrick Model/i })).toBeInTheDocument();
+    expect(screen.getByText(/^Our focus$/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Continue$/i }));
+    expect(screen.getByTestId('scene-id')).toHaveTextContent('SC02');
+    expect(
+      screen.getByText(/KL3 measures your on-the-job learning application over a 3-month period/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Half day – 5 days/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC04');

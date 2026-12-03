@@ -42,6 +42,23 @@ export interface LocalizedCopy {
     portalAria: string;
     gateOpenAria: string;
   };
+  model: {
+    leadText: string;
+    accentText: string;
+    subtitle: string;
+    focusBadge: string;
+    levels: readonly {
+      number: number;
+      levelLabel: string;
+      title: string;
+      question: string;
+      description: string;
+      isFocus?: boolean;
+    }[];
+    mrantiHeading: string;
+    mrantiBody1: string;
+    mrantiBody2: string;
+  };
   sc02: {
     leadText: string;
     accentText: string;
@@ -202,6 +219,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     },
     scenesMeta: {
       SC01: { title: 'Beyond the Training Room', shortLabel: 'Start', actLabel: 'Discover' },
+      MODEL: {
+        title: 'The Kirkpatrick Model',
+        shortLabel: 'Kirkpatrick Model',
+        actLabel: 'Discover',
+      },
       SC02: { title: 'The Learning Journey', shortLabel: 'Journey', actLabel: 'Discover' },
       SC03: { title: 'Why KL3 Matters', shortLabel: 'Why KL3', actLabel: 'Discover' },
       SC04: { title: 'Learning in Action', shortLabel: 'In Action', actLabel: 'Explore' },
@@ -221,46 +243,91 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Beyond the',
       accentText: 'Training Room',
       subtitle:
-        "Finished your training? Great — now let's see how what you learned actually helps your day-to-day work.",
+        "Completed your training? Great — now let's see how you can apply your learning to your day-to-day work.",
       cta: 'Begin Your Journey',
       portalAria: 'Luminous interactive portal leading from training into everyday workplace impact',
       gateOpenAria: 'Open interactive KL3 gate',
+    },
+    model: {
+      leadText: 'The Kirkpatrick',
+      accentText: 'Model',
+      subtitle:
+        'A four-level framework for evaluating training effectiveness, from the learning experience to workplace application and organisational results.',
+      focusBadge: 'Our focus',
+      levels: [
+        {
+          number: 1,
+          levelLabel: 'Level 1',
+          title: 'Reaction',
+          question: 'How did you respond to the training?',
+          description: 'Measures satisfaction, engagement and the relevance of the training.',
+        },
+        {
+          number: 2,
+          levelLabel: 'Level 2',
+          title: 'Learning',
+          question: 'What did you learn?',
+          description: 'Measures the knowledge, skills and competencies acquired during training.',
+        },
+        {
+          number: 3,
+          levelLabel: 'Level 3',
+          title: 'Behaviour',
+          question: 'How do you apply your learning at work?',
+          description:
+            'Measures the application of learning and behavioural changes in the workplace after training.',
+          isFocus: true,
+        },
+        {
+          number: 4,
+          levelLabel: 'Level 4',
+          title: 'Results',
+          question: 'What impact did the training create?',
+          description:
+            'Measures the contribution of training to organisational performance and targeted outcomes.',
+        },
+      ],
+      mrantiHeading: 'Level 3 at MRANTI',
+      mrantiBody1:
+        'At MRANTI, Level 3 measures staff learning achievement by assessing how acquired knowledge, skills and competencies are applied at work and the resulting behavioural changes.',
+      mrantiBody2:
+        'The KL3 self-assessment helps us understand how learning translates into meaningful workplace improvements.',
     },
     sc02: {
       leadText: 'The Learning',
       accentText: 'Journey',
       subtitle:
-        'Kirkpatrick Level 3 (KL3) checks how you apply training on the job — start right after your course across the 3-month window before your KL3 email arrives.',
+        'KL3 measures your on-the-job learning application over a 3-month period following training. You will receive a KL3 self-assessment email to reflect on your learning application and the resulting behavioural changes at work.',
       tapCue: 'View',
       activeCue: 'Viewing',
       stages: [
         {
           id: 'train',
           title: 'Train',
-          summary: 'Gain knowledge & skills in training.',
+          summary: 'Half day – 5 days',
           detail:
-            'Attend your internal or external course and pick up the core knowledge, skills, and competencies for your role.',
+            'Attend an internal or external training programme registered through Talent Development, Human Resource Division, and acquire relevant knowledge, skills and competencies in line with your learning objectives.',
         },
         {
           id: 'apply',
           title: 'Apply',
-          summary: 'Start right after training (3-month window).',
+          summary: '1–3 months',
           detail:
-            'Begin applying what you learned immediately after training. The full 3-month post-training window (up to 6 months for more complex programmes) is your time to put new skills into daily work.',
+            'Start applying what you have learned immediately after completing your training. Use this 3-month period to practise and put your new knowledge and skills into your daily work. A longer evaluation window of up to 6 months may apply to more complex training programmes.',
         },
         {
           id: 'reflect',
           title: 'Reflect',
-          summary: 'Receive your KL3 email after 3 months.',
+          summary: '1–3 days',
           detail:
-            'Three months after completing a training programme registered by Talent Development, you receive your KL3 self-assessment email containing your learning objectives — reflect on the changes you applied at work, big or small.',
+            'Three months after completing your training, you will receive a KL3 self-assessment email from the Talent Development Team. Reflect on the changes you have made at work, big or small, and complete your KL3 self-assessment.',
         },
         {
           id: 'validate',
           title: 'Validate',
-          summary: 'Your supervisor reviews within 3 days.',
+          summary: '1–2 days',
           detail:
-            'Once you submit, your immediate supervisor receives a quick task notification to review your reflection and confirm workplace application within 3 days.',
+            'Upon submission of your KL3 self-assessment, your immediate supervisor will receive a Jotform notification to review and validate your learning application and behavioural changes within 3 days.',
         },
       ],
     },
@@ -301,21 +368,21 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Work Improvement',
           tagline: 'Make everyday workflows clearer and smoother.',
           example:
-            "You apply what you learned during Communication Training to streamline your department's project update template for clearer handoffs.",
+            "You apply what you learned during Communication Training to streamline your department's project update template, ensuring clearer handovers.",
         },
         {
           id: 'problem-solving',
           title: 'Problem Solving',
           tagline: 'Use new skills to address workplace issues.',
           example:
-            'Using active listening and clear framing from Communication Training, you resolve a recurring misunderstanding between teams on task priorities.',
+            'Using active listening and clear framing techniques from Communication Training, you resolve a recurring misunderstanding between teams regarding task priorities.',
         },
         {
           id: 'collaboration-innovation',
-          title: 'Collaboration and Innovation',
+          title: 'Collaboration & Innovation',
           tagline: 'Work with colleagues to build better practices.',
           example:
-            'You collaborate with colleagues to introduce a clearer cross-team check-in format using communication techniques gained from the training.',
+            'You collaborate with colleagues to introduce a new cross-team check-in format, applying the communication techniques learned to improve how teams share updates.',
         },
       ],
     },
@@ -323,22 +390,22 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Employee',
       accentText: 'Self-Assessment',
       subtitle:
-        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from the Talent Development Team. Explore the sample email and Jotform assessment below to understand what to expect.',
+        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development Team, and explore the sample email and Jotform assessment below.',
       emailOnlySubtitle:
-        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from the Talent Development Team. Below is a sample of the email you will receive.',
-      emailHighlightsHeading: 'What to look out for in your KL3 email',
+        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development Team, as shown in the sample below.',
+      emailHighlightsHeading: 'What to look out for in your KL3 email notification',
       emailHighlights: [
         {
           label: 'When it arrives',
-          text: 'Sent about 3 months after completing registered training (up to 6 months for complex programmes).',
+          text: 'Check the email for details of the training you attended, the Jotform link and the deadline for your KL3 self-assessment.',
         },
         {
           label: 'Every change counts',
-          text: 'Share the changes you have applied in your behaviour or work practices — even small improvements count.',
+          text: 'Share the changes you have applied in your behaviour or work practices in Jotform — even small improvements count.',
         },
         {
           label: 'Official Jotform link',
-          text: 'Open the link in your actual email and log in or sign up to Jotform to submit.',
+          text: 'Open the Jotform link provided in your email. Log in or sign up to complete and submit your KL3 self-assessment.',
         },
       ],
       sampleLinkNote: 'Sample preview',
@@ -411,7 +478,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Supervisor',
       accentText: 'Evaluation',
       subtitle:
-        'Once the employee submits their self-assessment, the immediate supervisor will receive an email notification from Jotform to complete the evaluation.',
+        'Your on-the-job learning application and behavioural changes will now be validated by your immediate supervisor. A Jotform email notification will be sent to your supervisor to complete the evaluation process, as shown below.',
       refBadge: 'Sample Email Notification · For Reference Only',
       enlargeBtn: 'View full size',
       imageZoomAria: 'View supervisor email notification in full size',
@@ -423,36 +490,38 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       accessibleSummaryLabel: 'Notification summary',
       reminderTitle: 'Within 3 days',
       reminderBody:
-        "The immediate supervisor should review the employee's self-assessment and complete the evaluation within three days of receiving the notification.",
+        'Your immediate supervisor should review and validate your KL3 self-assessment within 3 days of receiving the Jotform notification to complete the KL3 assessment process.',
     },
     sc07: {
       leadText: 'Make Learning',
       accentText: 'Count.',
-      subtitle: 'Turn what you learn into meaningful improvements at work.',
+      subtitle:
+        'Turn what you learn into meaningful improvements at work. Measure your learning application and behavioural changes through the KL3 assessment.',
       pillars: ['Learn', 'Apply', 'Impact'],
       takeaways: [
         {
           title: 'Apply immediately',
-          detail: 'Start putting new skills into practice right after training.',
+          detail: 'Start putting your new knowledge and skills into practice right after training.',
         },
         {
           title: 'Every change matters',
-          detail: 'Even small improvements in your behaviour or work practices count.',
+          detail:
+            'Even small improvements in your behaviour or work practices resulting from the training you attended count.',
         },
         {
-          title: 'Look out for your KL3 email',
+          title: 'Assess your learning application',
           detail:
-            'Sent 3 months after Talent Development-registered training (up to 6 months for more complex programmes).',
+            'Check your inbox for the KL3 self-assessment email from the Talent Development Team after training.',
         },
         {
           title: 'Supervisor evaluation',
           detail:
-            'Your immediate supervisor reviews and completes the evaluation within 3 days of receipt.',
+            'Your immediate supervisor reviews and validates your learning application and behavioural changes to complete the KL3 assessment process.',
         },
       ],
       nextStepHeading: 'Your next step',
       nextStepBody:
-        'Open your original Talent Development KL3 email to access your official Jotform link and deadline. Your supervisor evaluation follows after you submit.',
+        'Open your KL3 notification email from the Talent Development Team to access the official Jotform link and submission deadline. After you submit your self-assessment, your immediate supervisor will complete the evaluation to finalise the KL3 assessment process.',
       disclaimer:
         'Completing this guide does not count as official KL3 assessment completion.',
       replayCta: 'Restart Journey',
@@ -493,6 +562,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     },
     scenesMeta: {
       SC01: { title: 'Dari Teori ke Praktik', shortLabel: 'Mula', actLabel: 'Kenali' },
+      MODEL: {
+        title: 'Model Kirkpatrick',
+        shortLabel: 'Model Kirkpatrick',
+        actLabel: 'Kenali',
+      },
       SC02: { title: 'Perjalanan Pembelajaran', shortLabel: 'Perjalanan', actLabel: 'Kenali' },
       SC03: { title: 'Kenapa KL3 Penting', shortLabel: 'Kenapa KL3', actLabel: 'Kenali' },
       SC04: { title: 'Ilmu Dalam Tindakan', shortLabel: 'Tindakan', actLabel: 'Teroka' },
@@ -506,52 +580,97 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         shortLabel: 'Penilaian Pengurus',
         actLabel: 'Pratonton',
       },
-      SC07: { title: 'Jadikan Ilmu Bermakna', shortLabel: 'Tamat', actLabel: 'Penutup' },
+      SC07: { title: 'Jadikan Pembelajaran Bermakna', shortLabel: 'Tamat', actLabel: 'Penutup' },
     },
     sc01: {
       leadText: 'Dari Teori',
       accentText: 'ke Praktik',
       subtitle:
-        'Dah habis kursus? Bagus — jom tengok macam mana ilmu yang dipelajari bantu kerja harian anda.',
+        'Sudah menamatkan latihan? Bagus — kini mari lihat bagaimana anda boleh mengaplikasikan pembelajaran dalam tugasan harian anda.',
       cta: 'Mula Sekarang',
       portalAria: 'Portal cahaya interaktif menuju impak kerja harian selepas latihan',
       gateOpenAria: 'Buka pintu interaktif KL3',
+    },
+    model: {
+      leadText: 'Model',
+      accentText: 'Kirkpatrick',
+      subtitle:
+        'Model Kirkpatrick ialah rangka kerja empat tahap untuk menilai keberkesanan latihan, daripada pengalaman pembelajaran hingga aplikasi di tempat kerja dan hasil organisasi.',
+      focusBadge: 'Fokus kita',
+      levels: [
+        {
+          number: 1,
+          levelLabel: 'Tahap 1',
+          title: 'Reaksi',
+          question: 'Bagaimanakah respons anda terhadap latihan?',
+          description: 'Mengukur kepuasan, penglibatan dan kerelevanan latihan.',
+        },
+        {
+          number: 2,
+          levelLabel: 'Tahap 2',
+          title: 'Pembelajaran',
+          question: 'Apakah yang anda pelajari?',
+          description: 'Mengukur pengetahuan, kemahiran dan kompetensi yang diperoleh semasa latihan.',
+        },
+        {
+          number: 3,
+          levelLabel: 'Tahap 3',
+          title: 'Tingkah Laku',
+          question: 'Bagaimanakah anda mengaplikasikan pembelajaran di tempat kerja?',
+          description:
+            'Mengukur aplikasi pembelajaran dan perubahan tingkah laku di tempat kerja selepas latihan.',
+          isFocus: true,
+        },
+        {
+          number: 4,
+          levelLabel: 'Tahap 4',
+          title: 'Hasil',
+          question: 'Apakah impak latihan tersebut?',
+          description:
+            'Mengukur sumbangan latihan kepada prestasi organisasi dan hasil yang disasarkan.',
+        },
+      ],
+      mrantiHeading: 'Tahap 3 di MRANTI',
+      mrantiBody1:
+        'Di MRANTI, Tahap 3 mengukur pencapaian pembelajaran warga kerja dengan menilai aplikasi pengetahuan, kemahiran dan kompetensi yang diperoleh di tempat kerja serta perubahan tingkah laku yang terhasil.',
+      mrantiBody2:
+        'Penilaian kendiri KL3 membantu kita memahami bagaimana pembelajaran diterjemahkan kepada penambahbaikan yang bermakna di tempat kerja.',
     },
     sc02: {
       leadText: 'Perjalanan',
       accentText: 'Pembelajaran',
       subtitle:
-        'Kirkpatrick Tahap 3 (KL3) melihat bagaimana anda amalkan ilmu latihan di tempat kerja — mula serta-merta sepanjang tempoh 3 bulan sebelum e-mel KL3 anda tiba.',
+        'KL3 mengukur aplikasi pembelajaran anda di tempat kerja dalam tempoh 3 bulan selepas latihan. Anda akan menerima e-mel penilaian kendiri KL3 untuk membuat refleksi terhadap aplikasi pembelajaran dan perubahan tingkah laku yang terhasil di tempat kerja.',
       tapCue: 'Lihat',
       activeCue: 'Dipilih',
       stages: [
         {
           id: 'train',
-          title: 'Belajar',
-          summary: 'Dapat ilmu & kemahiran semasa kursus.',
+          title: 'Latihan',
+          summary: 'Separuh hari – 5 hari',
           detail:
-            'Hadiri latihan dalaman atau luaran dan pelajari ilmu, kemahiran serta kompetensi teras yang relevan dengan tugas anda.',
+            'Hadiri program latihan dalaman atau luaran yang didaftarkan melalui Talent Development, Bahagian Sumber Manusia, dan peroleh pengetahuan, kemahiran serta kompetensi yang relevan selaras dengan objektif pembelajaran anda.',
         },
         {
           id: 'apply',
-          title: 'Amalkan',
-          summary: 'Mula sejurus selepas kursus (tempoh 3 bulan).',
+          title: 'Aplikasi',
+          summary: '1–3 bulan',
           detail:
-            'Anda boleh mula guna ilmu latihan serta-merta selepas tamat kursus. Sepanjang tempoh 3 bulan (sehingga 6 bulan bagi kursus lebih kompleks) adalah ruang untuk mempraktikkannya di tempat kerja.',
+            'Mula mengaplikasikan pembelajaran sebaik sahaja tamat latihan. Gunakan tempoh 3 bulan ini untuk mempraktikkan pengetahuan dan kemahiran baharu dalam tugasan harian anda. Tempoh penilaian sehingga 6 bulan mungkin terpakai bagi program latihan yang lebih kompleks.',
         },
         {
           id: 'reflect',
           title: 'Refleksi',
-          summary: 'Terima e-mel KL3 selepas 3 bulan.',
+          summary: '1–3 hari',
           detail:
-            'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 beserta objektif pembelajaran — kongsikan perubahan yang telah anda amalkan di tempat kerja, sama ada besar atau kecil.',
+            'Tiga bulan selepas menamatkan latihan, anda akan menerima e-mel penilaian kendiri KL3 daripada pasukan Talent Development. Buat refleksi terhadap perubahan yang telah anda lakukan di tempat kerja, sama ada besar atau kecil, dan lengkapkan penilaian kendiri KL3 anda.',
         },
         {
           id: 'validate',
-          title: 'Semakan',
-          summary: 'Pengurus semak dalam tempoh 3 hari.',
+          title: 'Pengesahan',
+          summary: '1–2 hari',
           detail:
-            'Selepas anda hantar, pengurus anda menerima notifikasi ringkas untuk semak dan sahkan aplikasi ilmu di tempat kerja dalam tempoh 3 hari.',
+            'Selepas anda menghantar penilaian kendiri KL3, pengurus anda akan menerima notifikasi Jotform untuk menyemak dan mengesahkan aplikasi pembelajaran serta perubahan tingkah laku anda dalam tempoh 3 hari.',
         },
       ],
     },
@@ -582,31 +701,31 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       areas: [
         {
           id: 'knowledge-sharing',
-          title: 'Perkongsian Ilmu',
+          title: 'Perkongsian Pengetahuan',
           tagline: 'Kongsi ilmu berguna dengan rakan sepasukan.',
           example:
-            'Selepas menghadiri Communication Training, anda berkongsi teknik penyampaian mesej yang jelas bersama rakan sepasukan semasa taklimat mingguan.',
+            'Selepas menghadiri Latihan Komunikasi, anda berkongsi panduan praktikal untuk menyusun mesej dengan rakan sepasukan semasa taklimat mingguan.',
         },
         {
           id: 'work-improvement',
           title: 'Penambahbaikan Kerja',
           tagline: 'Jadikan tugasan harian lebih jelas dan lancar.',
           example:
-            'Anda mengaplikasikan ilmu daripada Communication Training untuk menambah baik templat kemas kini projek jabatan supaya penyerahan kerja lebih jelas.',
+            'Anda mengaplikasikan pembelajaran daripada Latihan Komunikasi untuk menambah baik templat kemas kini projek jabatan agar penyerahan tugas lebih jelas.',
         },
         {
           id: 'problem-solving',
           title: 'Penyelesaian Masalah',
           tagline: 'Gunakan kemahiran baharu untuk tangani isu kerja.',
           example:
-            'Menggunakan teknik mendengar secara aktif daripada Communication Training, anda menyelesaikan salah faham berulang antara pasukan tentang keutamaan tugasan.',
+            'Dengan menggunakan teknik mendengar secara aktif dan penyampaian mesej yang jelas daripada Latihan Komunikasi, anda menyelesaikan salah faham berulang antara pasukan mengenai keutamaan tugas.',
         },
         {
           id: 'collaboration-innovation',
-          title: 'Kolaborasi dan Inovasi',
+          title: 'Kerjasama & Inovasi',
           tagline: 'Bekerjasama untuk menambah baik amalan kerja.',
           example:
-            'Anda bekerjasama dengan rakan sekerja untuk memperkenalkan format semakan rentas pasukan yang lebih teratur hasil daripada latihan.',
+            'Anda bekerjasama dengan rakan sekerja untuk memperkenalkan format sesi semakan antara pasukan yang baharu, dengan mengaplikasikan teknik komunikasi yang dipelajari bagi menambah baik cara pasukan berkongsi perkembangan kerja.',
         },
       ],
     },
@@ -614,22 +733,22 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Penilaian Kendiri',
       accentText: 'Staf',
       subtitle:
-        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada pasukan Talent Development. Terokai contoh e-mel dan penilaian Jotform di bawah untuk memahami proses penilaian tersebut.',
+        'Tiga bulan selepas latihan, tiba masanya untuk melengkapkan penilaian kendiri KL3 anda bagi program latihan yang didaftarkan melalui Talent Development. Semak peti masuk anda untuk e-mel notifikasi KL3 daripada pasukan Talent Development dan terokai contoh e-mel serta penilaian Jotform di bawah.',
       emailOnlySubtitle:
-        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada pasukan Talent Development. Berikut merupakan contoh e-mel yang akan anda terima.',
-      emailHighlightsHeading: 'Perkara utama dalam e-mel KL3 anda',
+        'Tiga bulan selepas latihan, tiba masanya untuk melengkapkan penilaian kendiri KL3 anda bagi program latihan yang didaftarkan melalui Talent Development. Semak peti masuk anda untuk e-mel notifikasi KL3 daripada pasukan Talent Development, seperti contoh di bawah.',
+      emailHighlightsHeading: 'Perkara yang perlu diberi perhatian dalam e-mel notifikasi KL3 anda',
       emailHighlights: [
         {
-          label: 'Masa diterima',
-          text: 'Dihantar kira-kira 3 bulan selepas tamat latihan berdaftar (sehingga 6 bulan bagi kursus kompleks).',
+          label: 'Apabila e-mel diterima',
+          text: 'Semak butiran latihan yang anda hadiri, pautan Jotform dan tarikh akhir penilaian kendiri KL3 anda.',
         },
         {
           label: 'Setiap perubahan bermakna',
-          text: 'Kongsikan perubahan dalam tingkah laku atau amalan kerja anda — penambahbaikan kecil juga diambil kira.',
+          text: 'Kongsikan perubahan tingkah laku atau amalan kerja yang telah anda lakukan dalam Jotform — penambahbaikan kecil juga diambil kira.',
         },
         {
           label: 'Pautan rasmi Jotform',
-          text: 'Gunakan pautan dalam e-mel sebenar anda dan log masuk atau daftar Jotform untuk menghantar borang.',
+          text: 'Buka pautan Jotform dalam e-mel anda. Log masuk atau daftar akaun untuk melengkapkan dan menghantar penilaian kendiri KL3 anda.',
         },
       ],
       sampleLinkNote: 'Contoh pratonton',
@@ -702,7 +821,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Penilaian',
       accentText: 'oleh Pengurus',
       subtitle:
-        'Selepas pekerja menghantar penilaian kendiri, pengurus akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
+        'Aplikasi pembelajaran dan perubahan tingkah laku anda di tempat kerja kini akan disahkan oleh pengurus anda. E-mel notifikasi Jotform akan dihantar kepada pengurus anda untuk melengkapkan proses penilaian, seperti contoh di bawah.',
       refBadge: 'Contoh E-mel Pemberitahuan · Untuk Rujukan Sahaja',
       enlargeBtn: 'Lihat saiz penuh',
       imageZoomAria: 'Lihat e-mel pemberitahuan pengurus dalam saiz penuh',
@@ -714,39 +833,40 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       accessibleSummaryLabel: 'Ringkasan e-mel pemberitahuan',
       reminderTitle: 'Dalam tempoh 3 hari',
       reminderBody:
-        'Pengurus perlu menyemak penilaian kendiri pekerja dan melengkapkan penilaian dalam tempoh tiga hari selepas menerima e-mel pemberitahuan.',
+        'Pengurus anda perlu menyemak dan mengesahkan penilaian kendiri KL3 anda dalam tempoh 3 hari selepas menerima notifikasi Jotform bagi melengkapkan proses penilaian KL3.',
     },
     sc07: {
-      leadText: 'Jadikan Ilmu',
+      leadText: 'Jadikan Pembelajaran',
       accentText: 'Bermakna.',
       subtitle:
-        'Terjemahkan apa yang anda pelajari kepada penambahbaikan bermakna di tempat kerja.',
+        'Terjemahkan pembelajaran anda kepada penambahbaikan yang bermakna di tempat kerja. Ukur aplikasi pembelajaran dan perubahan tingkah laku anda melalui penilaian KL3.',
       pillars: ['Belajar', 'Amalkan', 'Impak'],
       takeaways: [
         {
-          title: 'Amalkan segera',
-          detail: 'Mula praktikkan kemahiran baharu sejurus selepas tamat latihan.',
+          title: 'Aplikasikan dengan segera',
+          detail: 'Mula mempraktikkan pengetahuan dan kemahiran baharu sebaik sahaja tamat latihan.',
         },
         {
           title: 'Setiap perubahan bermakna',
           detail:
-            'Penambahbaikan kecil dalam tingkah laku atau amalan kerja anda juga diambil kira.',
+            'Penambahbaikan kecil dalam tingkah laku atau amalan kerja hasil latihan yang anda hadiri juga diambil kira.',
         },
         {
-          title: 'Nantikan e-mel KL3 anda',
+          title: 'Nilai aplikasi pembelajaran anda',
           detail:
-            'Dihantar 3 bulan selepas program latihan berdaftar di bawah Talent Development (sehingga 6 bulan bagi program lebih kompleks).',
+            'Semak peti masuk anda untuk e-mel penilaian kendiri KL3 daripada pasukan Talent Development selepas latihan.',
         },
         {
           title: 'Penilaian pengurus',
           detail:
-            'Pengurus anda menyemak dan melengkapkan penilaian dalam tempoh 3 hari selepas diterima.',
+            'Pengurus anda menyemak dan mengesahkan aplikasi pembelajaran serta perubahan tingkah laku anda bagi melengkapkan proses penilaian KL3.',
         },
       ],
       nextStepHeading: 'Langkah seterusnya',
       nextStepBody:
-        'Buka e-mel KL3 asal daripada Talent Development untuk akses pautan Jotform rasmi dan tarikh akhir. Penilaian oleh pengurus menyusul selepas anda menghantar borang.',
-      disclaimer: 'Menamatkan panduan interaktif ini tidak dikira sebagai penghantaran KL3 rasmi.',
+        'Buka e-mel notifikasi KL3 daripada pasukan Talent Development untuk mendapatkan pautan rasmi Jotform dan tarikh akhir penghantaran. Selepas anda menghantar penilaian kendiri, pengurus anda akan melengkapkan penilaian bagi memuktamadkan proses penilaian KL3.',
+      disclaimer:
+        'Melengkapkan panduan ini tidak bermaksud anda telah melengkapkan penilaian rasmi KL3.',
       replayCta: 'Mulakan Semula',
     },
   },

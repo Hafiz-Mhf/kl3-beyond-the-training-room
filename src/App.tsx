@@ -3,6 +3,7 @@ import { ExperienceProvider, useExperience } from './state/ExperienceContext';
 import { SceneShell } from './components/SceneShell';
 import { SC01Portal } from './scenes/SC01Portal';
 
+const loadModel = () => import('./scenes/SCModelKirkpatrick');
 const loadSC02 = () => import('./scenes/SC02Journey');
 const loadSC03 = __INCLUDE_WHY_KL3_SCENE__ ? () => import('./scenes/SC03Bridge') : null;
 const loadSC04 = () => import('./scenes/SC04Action');
@@ -10,6 +11,9 @@ const loadSC05 = () => import('./scenes/SC05EmployeeSim');
 const loadSC06 = () => import('./scenes/SC06SupervisorSim');
 const loadSC07 = () => import('./scenes/SC07Close');
 
+const SCModelKirkpatrick = lazy(() =>
+  loadModel().then((m) => ({ default: m.SCModelKirkpatrick })),
+);
 const SC02Journey = lazy(() => loadSC02().then((m) => ({ default: m.SC02Journey })));
 const SC03Bridge = loadSC03 ? lazy(() => loadSC03().then((m) => ({ default: m.SC03Bridge }))) : null;
 const SC04Action = lazy(() => loadSC04().then((m) => ({ default: m.SC04Action })));
@@ -35,6 +39,7 @@ function ActiveScene() {
 
   useEffect(() => {
     const prefetchAll = () => {
+      void loadModel();
       void loadSC02();
       if (loadSC03) void loadSC03();
       void loadSC04();
@@ -60,6 +65,7 @@ function ActiveScene() {
 
   return (
     <Suspense fallback={<SceneFallback />}>
+      {state.sceneId === 'MODEL' && <SCModelKirkpatrick />}
       {state.sceneId === 'SC02' && <SC02Journey />}
       {SC03Bridge && state.sceneId === 'SC03' && <SC03Bridge />}
       {state.sceneId === 'SC04' && <SC04Action />}
