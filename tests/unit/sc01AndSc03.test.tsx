@@ -38,7 +38,9 @@ describe('SC01, MODEL, SC02, SC04 direct progression, Back retention, and dorman
     await user.click(screen.getByRole('button', { name: /^Continue$/i }));
     expect(screen.getByTestId('scene-id')).toHaveTextContent('SC02');
     expect(
-      screen.getByText(/KL3 measures your on-the-job learning application over a 3-month period/i),
+      screen.getByText(
+        /At MRANTI, Kirkpatrick Level 3 \(KL3\) measures your on-the-job learning application over a 3-month period following formal training\./i,
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText(/Half day – 5 days/i)).toBeInTheDocument();
 

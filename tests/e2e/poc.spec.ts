@@ -48,6 +48,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /The Kirkpatrick Model/i })).toBeVisible();
     await expect(page.getByText(/^Our focus$/i)).toBeVisible();
     await expect(page.getByRole('heading', { name: /^Level 3 at MRANTI$/i })).toBeVisible();
+    await page.waitForTimeout(550);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'model-desktop.png'), fullPage: true });
     await assertAxeClean();
     await page.getByRole('button', { name: /^Continue$/i }).click();
@@ -55,7 +56,9 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     // SC02 (The Learning Journey — strict text-only update) -> direct transition to SC04
     await expect(page.getByRole('heading', { name: /The Learning Journey/i })).toBeVisible();
     await expect(
-      page.getByText(/KL3 measures your on-the-job learning application over a 3-month period/i),
+      page.getByText(
+        /At MRANTI, Kirkpatrick Level 3 \(KL3\) measures your on-the-job learning application over a 3-month period following formal training\./i,
+      ),
     ).toBeVisible();
     await page.getByRole('button', { name: /Apply/i }).click();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc02-desktop.png'), fullPage: true });
@@ -84,7 +87,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     // SC05 Employee Self-Assessment -> Email-only view (Jotform simulation hidden behind feature flag)
     await expect(page.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeVisible();
     await expect(
-      page.getByText(/Look out for the KL3 notification email from the Talent Development Team/i),
+      page.getByText(/Look out for the KL3 notification email from the Talent Development team/),
     ).toBeVisible();
     await expect(page.getByText(/Sample Email · For Reference Only/i)).toBeVisible();
     await expect(page.getByRole('tablist')).toHaveCount(0);

@@ -298,15 +298,15 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
       mrantiHeading: 'Level 3 at MRANTI',
       mrantiBody1:
-        'At MRANTI, Level 3 measures staff learning achievement through the application of acquired knowledge, skills and competencies, and observable behavioural changes in the workplace.',
+        'At MRANTI, we adopt Level 3 to measure staff learning achievement through the application of acquired knowledge, skills and competencies, as well as observable behavioural changes in the workplace.',
       mrantiBody2:
-        'Through employee self-assessment and immediate supervisor validation, KL3 helps us understand how learning translates into improved work performance and meaningful organisational impact.',
+        'Through employee self-assessment and immediate supervisor validation, Kirkpatrick Level 3 (KL3) helps us understand how learning translates into improved work performance and meaningful organisational impact.',
     },
     sc02: {
       leadText: 'The Learning',
       accentText: 'Journey',
       subtitle:
-        'KL3 measures your on-the-job learning application over a 3-month period following training. You will receive a KL3 self-assessment email to reflect on your learning application and the resulting behavioural changes at work.',
+        'At MRANTI, Kirkpatrick Level 3 (KL3) measures your on-the-job learning application over a 3-month period following formal training. You will receive a KL3 self-assessment email to reflect on your learning application and the resulting behavioural changes at work.',
       tapCue: 'View',
       activeCue: 'Viewing',
       stages: [
@@ -329,7 +329,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
           title: 'Reflect',
           summary: '1–3 days',
           detail:
-            'Three months after completing your training, you will receive a KL3 self-assessment email from the Talent Development Team. Reflect on the changes you have made at work, big or small, and complete your KL3 self-assessment.',
+            'Three months after completing your training, you will receive a KL3 self-assessment email from the Talent Development team. Reflect on the changes you have made at work, big or small, and complete your KL3 self-assessment.',
         },
         {
           id: 'validate',
@@ -399,9 +399,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Employee',
       accentText: 'Self-Assessment',
       subtitle:
-        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development Team, and explore the sample email and Jotform assessment below.',
+        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development team, and explore the sample email and Jotform assessment below.',
       emailOnlySubtitle:
-        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development Team, as shown in the sample below.',
+        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development team, as shown in the sample below.',
       emailHighlightsHeading: 'What to look out for in your KL3 email notification',
       emailHighlights: [
         {
@@ -520,7 +520,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         {
           title: 'Assess your learning application',
           detail:
-            'Check your inbox for the KL3 self-assessment email from the Talent Development Team after training.',
+            'Check your inbox for the KL3 self-assessment email from the Talent Development team after training.',
         },
         {
           title: 'Supervisor evaluation',
@@ -530,7 +530,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
       nextStepHeading: 'Your next step',
       nextStepBody:
-        'Open your KL3 notification email from the Talent Development Team to access the official Jotform link and submission deadline. After you submit your self-assessment, your immediate supervisor will complete the evaluation to finalise the KL3 assessment process.',
+        'Open your KL3 notification email from the Talent Development team to access the official Jotform link and submission deadline. After you submit your self-assessment, your immediate supervisor will complete the evaluation to finalise the KL3 assessment process.',
       disclaimer:
         'Completing this guide does not count as official KL3 assessment completion.',
       replayCta: 'Restart Journey',
@@ -647,15 +647,15 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       ],
       mrantiHeading: 'Tahap 3 di MRANTI',
       mrantiBody1:
-        'Di MRANTI, Tahap 3 mengukur pencapaian pembelajaran warga kerja melalui aplikasi pengetahuan, kemahiran dan kompetensi yang diperoleh serta perubahan tingkah laku yang dapat diperhatikan di tempat kerja.',
+        'Di MRANTI, kami mengamalkan Tahap 3 untuk mengukur pencapaian pembelajaran warga kerja melalui aplikasi pengetahuan, kemahiran dan kompetensi yang diperoleh, serta perubahan tingkah laku yang dapat diperhatikan di tempat kerja.',
       mrantiBody2:
-        'Melalui penilaian kendiri staf dan pengesahan oleh pengurus, KL3 membantu kita memahami bagaimana pembelajaran diterjemahkan kepada peningkatan prestasi kerja dan impak organisasi yang bermakna.',
+        'Melalui penilaian kendiri staf dan pengesahan oleh pengurus, Kirkpatrick Tahap 3 (KL3) membantu kita memahami bagaimana pembelajaran diterjemahkan kepada peningkatan prestasi kerja dan impak organisasi yang bermakna.',
     },
     sc02: {
       leadText: 'Perjalanan',
       accentText: 'Pembelajaran',
       subtitle:
-        'KL3 mengukur aplikasi pembelajaran anda di tempat kerja dalam tempoh 3 bulan selepas latihan. Anda akan menerima e-mel penilaian kendiri KL3 untuk membuat refleksi terhadap aplikasi pembelajaran dan perubahan tingkah laku yang terhasil di tempat kerja.',
+        'Di MRANTI, Kirkpatrick Tahap 3 (KL3) mengukur aplikasi pembelajaran anda di tempat kerja dalam tempoh 3 bulan selepas latihan rasmi. Anda akan menerima e-mel penilaian kendiri KL3 untuk membuat refleksi terhadap aplikasi pembelajaran dan perubahan tingkah laku yang terhasil di tempat kerja.',
       tapCue: 'Lihat',
       activeCue: 'Dipilih',
       stages: [

@@ -44,7 +44,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Look out for the KL3 notification email from the Talent Development Team/i),
+      screen.getByText(/Look out for the KL3 notification email from the Talent Development team/),
     ).toBeInTheDocument();
 
     // No internal tabs, no Preview Jotform Assessment button, no Jotform simulation in DOM

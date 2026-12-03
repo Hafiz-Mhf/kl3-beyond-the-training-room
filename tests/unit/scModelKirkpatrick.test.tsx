@@ -55,11 +55,13 @@ describe('SCModelKirkpatrick (Station 2 — The Kirkpatrick Model)', () => {
     expect(screen.getByRole('heading', { name: /^Level 3 at MRANTI$/i })).toBeInTheDocument();
     expect(
       screen.getByText(
-        /measures staff learning achievement through the application of acquired knowledge/i,
+        /At MRANTI, we adopt Level 3 to measure staff learning achievement through the application of acquired knowledge/i,
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Through employee self-assessment and immediate supervisor validation/i),
+      screen.getByText(
+        /Through employee self-assessment and immediate supervisor validation, Kirkpatrick Level 3 \(KL3\) helps us understand/i,
+      ),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /^Back$/i })).toBeEnabled();
