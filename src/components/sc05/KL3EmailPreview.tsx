@@ -40,7 +40,7 @@ export function KL3EmailPreview({ locale, onPreviewJotform }: KL3EmailPreviewPro
             <div className="flex items-center gap-3 min-w-0">
               <div
                 aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3B7A24] text-sm font-bold text-white select-none"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#4E8428] text-lg font-normal text-white select-none"
               >
                 {COMMUNICATION_SAMPLE.senderAvatar}
               </div>
@@ -320,14 +320,22 @@ export function KL3EmailPreview({ locale, onPreviewJotform }: KL3EmailPreviewPro
 
             <p>
               If you have any questions or need assistance, please feel free to reach out to your
-              Talent Development team.
+              Talent Development team {COMMUNICATION_SAMPLE.senderContactName}{' '}
+              <a
+                href={`mailto:${COMMUNICATION_SAMPLE.senderEmail}`}
+                className="text-[#1155CC] underline underline-offset-2 hover:text-[#0B3D91] break-all"
+              >
+                {COMMUNICATION_SAMPLE.senderEmail}
+              </a>
+              .
             </p>
 
             <p>Thank you.</p>
 
             <div className="pt-1 space-y-0.5">
               <p>Best regards,</p>
-              <p className="font-bold">{COMMUNICATION_SAMPLE.senderName}</p>
+              <p className="font-bold">{COMMUNICATION_SAMPLE.senderSignatureName}</p>
+              <p>{COMMUNICATION_SAMPLE.senderTeam}</p>
               <p>{COMMUNICATION_SAMPLE.senderDivision}</p>
             </div>
           </div>

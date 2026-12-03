@@ -34,7 +34,7 @@ describe('fictionalFixture & 6-scene active registry privacy invariants', () => 
     expect(COPY.ms.sc04.areas).toHaveLength(4);
   });
 
-  it('uses strictly fictional identities with no personal MRANTI emails or live Jotform URLs', () => {
+  it('uses fictional employee identities, permits only designated TD PIC contact, and omits live Jotform URLs', () => {
     const serialized = JSON.stringify({
       FICTIONAL_EMPLOYEE,
       COMMUNICATION_SAMPLE,
@@ -45,7 +45,11 @@ describe('fictionalFixture & 6-scene active registry privacy invariants', () => 
       ms: COPY.ms,
     });
     expect(serialized).not.toMatch(/mranti\.jotform\.com/i);
-    expect(serialized).not.toMatch(/\b(?!noreply@)[a-z0-9._%+-]+@mranti\.my\b/i);
+    expect(serialized).not.toMatch(/faruqi|saifuddin/i);
+    expect(serialized).not.toMatch(/\b(?!noreply@|hanisahnabihah@)[a-z0-9._%+-]+@mranti\.my\b/i);
+    expect(COMMUNICATION_SAMPLE.senderName).toBe('Hanisah Nabihah Azlan');
+    expect(COMMUNICATION_SAMPLE.senderEmail).toBe('hanisahnabihah@mranti.my');
+    expect(COMMUNICATION_SAMPLE.recipientLabel).toBe('Employee');
     expect(FICTIONAL_EMPLOYEE.employeeId).toBe('DEMO001');
     expect(SUPERVISOR_COPY.emailSubject).toBe('A task is assigned to you.');
   });

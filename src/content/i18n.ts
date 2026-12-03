@@ -323,9 +323,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Employee',
       accentText: 'Self-Assessment',
       subtitle:
-        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Explore the sample email and Jotform assessment below to understand what to expect.',
+        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from the Talent Development Team. Explore the sample email and Jotform assessment below to understand what to expect.',
       emailOnlySubtitle:
-        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from Talent Development. Below is a sample of the email you will receive.',
+        'Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from the Talent Development Team. Below is a sample of the email you will receive.',
       emailHighlightsHeading: 'What to look out for in your KL3 email',
       emailHighlights: [
         {
@@ -614,9 +614,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Penilaian Kendiri',
       accentText: 'Staf',
       subtitle:
-        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Terokai contoh e-mel dan penilaian Jotform di bawah untuk memahami proses penilaian tersebut.',
+        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada pasukan Talent Development. Terokai contoh e-mel dan penilaian Jotform di bawah untuk memahami proses penilaian tersebut.',
       emailOnlySubtitle:
-        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada Talent Development. Berikut merupakan contoh e-mel yang akan anda terima.',
+        'Tiga bulan selepas menamatkan program latihan yang didaftarkan oleh Talent Development, anda akan menerima e-mel penilaian kendiri KL3 daripada pasukan Talent Development. Berikut merupakan contoh e-mel yang akan anda terima.',
       emailHighlightsHeading: 'Perkara utama dalam e-mel KL3 anda',
       emailHighlights: [
         {

@@ -323,8 +323,8 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
         expect(content).not.toMatch(/\b7-scene\b/i);
       }
       expect(content).not.toMatch(/mranti\.jotform\.com/i);
-      expect(content).not.toMatch(/\b(?!noreply@)[a-z0-9._%+-]+@mranti\.my\b/i);
-      expect(content).not.toMatch(/mmvhhh/i);
+      expect(content).not.toMatch(/\b(?!noreply@|hanisahnabihah@)[a-z0-9._%+-]+@mranti\.my\b/i);
+      expect(content).not.toMatch(/faruqi|saifuddin|mmvhhh/i);
     }
   });
 });

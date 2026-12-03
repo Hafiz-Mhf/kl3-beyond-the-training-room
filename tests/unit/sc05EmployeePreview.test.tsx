@@ -39,6 +39,11 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
 
     expect(screen.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeInTheDocument();
     expect(
+      screen.getByText(
+        /Three months after completing a training programme registered by Talent Development, you will receive a KL3 self-assessment email from the Talent Development Team\./i,
+      ),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(/Below is a sample of the email you will receive\./i),
     ).toBeInTheDocument();
 
@@ -77,11 +82,20 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
       screen.getByText(/your immediate supervisor will receive an email notification/i),
     ).toBeInTheDocument();
 
-    // Hard privacy guarantee: no private Jotform URL and no personal staff names/emails
+    // Designated Talent Development PIC details intentionally retained; employee recipient stays anonymised
+    expect(screen.getByText(/^Hanisah Nabihah Azlan$/i)).toBeInTheDocument();
+    expect(screen.getByText(/^H$/)).toBeInTheDocument();
+    expect(screen.getByText(/reach out to your Talent Development team Hani/i)).toBeInTheDocument();
+    const picMailLink = screen.getByRole('link', { name: 'hanisahnabihah@mranti.my' });
+    expect(picMailLink).toHaveAttribute('href', 'mailto:hanisahnabihah@mranti.my');
+    expect(screen.getByText(/^Hanisah Nabihah \(Hani\)$/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Human Resource Division$/i)).toBeInTheDocument();
+
+    // Hard privacy guarantee: no private Jotform URL, no employee recipient identity, and no other MRANTI emails
     const html = container.innerHTML;
     expect(html).not.toMatch(/mranti\.jotform\.com/i);
-    expect(html).not.toMatch(/hanisah|faruqi/i);
-    expect(html).not.toMatch(/@mranti\.my/i);
+    expect(html).not.toMatch(/faruqi|saifuddin/i);
+    expect(html).not.toMatch(/\b(?!noreply@|hanisahnabihah@)[a-z0-9._%+-]+@mranti\.my\b/i);
     expect(html).not.toMatch(/Original Table 01|Original Table 02|Continue email body|End of email/i);
   });
 
@@ -103,6 +117,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     await user.click(screen.getByRole('button', { name: /Switch BM/i }));
 
     expect(screen.getByRole('heading', { name: /Penilaian Kendiri Staf/i })).toBeInTheDocument();
+    expect(screen.getByText(/e-mel penilaian kendiri KL3 daripada pasukan/i)).toBeInTheDocument();
     expect(
       screen.getByText(/Berikut merupakan contoh e-mel yang akan anda terima\./i),
     ).toBeInTheDocument();
