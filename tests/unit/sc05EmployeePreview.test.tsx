@@ -39,9 +39,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
 
     expect(screen.getByRole('heading', { name: /Employee Self-Assessment/i })).toBeInTheDocument();
     expect(
-      screen.getByText(
-        /Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme\./i,
-      ),
+      screen.getByText(/Three months post-training, you are now due for your KL3 self-assessment\./i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/Look out for the KL3 notification email from the Talent Development team/),
@@ -128,7 +126,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     expect(screen.getByText(/pengurus anda akan menerima e-mel pemberitahuan/i)).toBeInTheDocument();
     // Embedded English terms inside BM prose are italicized
     const italicEn = screen.getAllByText(/^Talent Development$/i, { selector: 'em.italic[lang="en"]' });
-    expect(italicEn.length).toBeGreaterThanOrEqual(2);
+    expect(italicEn.length).toBeGreaterThanOrEqual(1);
     // Email content remains authentic English
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();

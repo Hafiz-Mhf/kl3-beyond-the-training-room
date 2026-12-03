@@ -47,7 +47,9 @@ describe('Full 7-scene user journey in ENG and BM', () => {
         { timeout: 4000 },
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Talent Development-registered training programme/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Three months post-training, you are now due for your KL3 self-assessment\./i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Sample Email · For Reference Only/i)).toBeInTheDocument();
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
     expect(screen.getByText(/Next step after receiving your email/i)).toBeInTheDocument();

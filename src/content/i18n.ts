@@ -399,9 +399,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Employee',
       accentText: 'Self-Assessment',
       subtitle:
-        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development team, and explore the sample email and Jotform assessment below.',
+        'Three months post-training, you are now due for your KL3 self-assessment. Look out for the KL3 notification email from the Talent Development team, and explore the sample email and Jotform assessment below.',
       emailOnlySubtitle:
-        'Three months post-training, you are now due for your KL3 self-assessment for your Talent Development-registered training programme. Look out for the KL3 notification email from the Talent Development team, as shown in the sample below.',
+        'Three months post-training, you are now due for your KL3 self-assessment. Look out for the KL3 notification email from the Talent Development team, as shown in the sample below.',
       emailHighlightsHeading: 'What to look out for in your KL3 email notification',
       emailHighlights: [
         {
@@ -528,9 +528,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
             'Your immediate supervisor reviews and validates your learning application and behavioural changes to complete the KL3 assessment process.',
         },
       ],
-      nextStepHeading: 'Your next step',
+      nextStepHeading: 'Next steps after receiving your email',
       nextStepBody:
-        'Open your KL3 notification email from the Talent Development team to access the official Jotform link and submission deadline. After you submit your self-assessment, your immediate supervisor will complete the evaluation to finalise the KL3 assessment process.',
+        'Complete your self-assessment via the Jotform link in the KL3 Self-Assessment email from the Talent Development team. Once submitted, your immediate supervisor will receive an email notification to complete the evaluation.',
       disclaimer:
         'Completing this guide does not count as official KL3 assessment completion.',
       replayCta: 'Restart Journey',
@@ -748,9 +748,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Penilaian Kendiri',
       accentText: 'Staf',
       subtitle:
-        'Tiga bulan selepas latihan, tiba masanya untuk melengkapkan penilaian kendiri KL3 anda bagi program latihan yang didaftarkan melalui Talent Development. Semak peti masuk anda untuk e-mel notifikasi KL3 daripada pasukan Talent Development dan terokai contoh e-mel serta penilaian Jotform di bawah.',
+        'Tiga bulan selepas latihan, tiba masanya untuk anda melengkapkan penilaian kendiri KL3. Nantikan e-mel notifikasi KL3 daripada pasukan Talent Development dan terokai contoh e-mel serta penilaian Jotform di bawah.',
       emailOnlySubtitle:
-        'Tiga bulan selepas latihan, tiba masanya untuk melengkapkan penilaian kendiri KL3 anda bagi program latihan yang didaftarkan melalui Talent Development. Semak peti masuk anda untuk e-mel notifikasi KL3 daripada pasukan Talent Development, seperti contoh di bawah.',
+        'Tiga bulan selepas latihan, tiba masanya untuk anda melengkapkan penilaian kendiri KL3. Nantikan e-mel notifikasi KL3 daripada pasukan Talent Development, seperti contoh di bawah.',
       emailHighlightsHeading: 'Perkara yang perlu diberi perhatian dalam e-mel notifikasi KL3 anda',
       emailHighlights: [
         {
@@ -877,9 +877,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
             'Pengurus anda menyemak dan mengesahkan aplikasi pembelajaran serta perubahan tingkah laku anda bagi melengkapkan proses penilaian KL3.',
         },
       ],
-      nextStepHeading: 'Langkah seterusnya',
+      nextStepHeading: 'Langkah seterusnya selepas menerima e-mel anda',
       nextStepBody:
-        'Buka e-mel notifikasi KL3 daripada pasukan Talent Development untuk mendapatkan pautan rasmi Jotform dan tarikh akhir penghantaran. Selepas anda menghantar penilaian kendiri, pengurus anda akan melengkapkan penilaian bagi memuktamadkan proses penilaian KL3.',
+        'Lengkapkan penilaian kendiri anda melalui pautan Jotform dalam e-mel Penilaian Kendiri KL3 daripada pasukan Talent Development. Setelah penilaian kendiri dihantar, pengurus anda akan menerima notifikasi e-mel untuk melengkapkan penilaian tersebut.',
       disclaimer:
         'Melengkapkan panduan ini tidak bermaksud anda telah melengkapkan penilaian rasmi KL3.',
       replayCta: 'Mulakan Semula',
