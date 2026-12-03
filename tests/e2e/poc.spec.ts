@@ -171,7 +171,7 @@ test.describe('MRANTI KL3 Full 6-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /Penilaian Kendiri Staf/i })).toBeVisible();
     await expect(page.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeVisible();
     await expect(page.getByText(/Dear Employee,/i)).toBeVisible();
-    await expect(page.getByText(/pengurus terdekat anda akan menerima e-mel pemberitahuan/i)).toBeVisible();
+    await expect(page.getByText(/pengurus anda akan menerima e-mel pemberitahuan/i)).toBeVisible();
     await expect(page.getByRole('tablist')).toHaveCount(0);
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 

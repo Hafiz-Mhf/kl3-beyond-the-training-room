@@ -635,7 +635,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       sampleLinkNote: 'Contoh pratonton',
       emailOnlyTransitionHeading: 'Langkah seterusnya selepas menerima e-mel',
       emailOnlyTransition:
-        'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, pengurus terdekat anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
+        'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, pengurus anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
       tablistAria: 'Bahagian pratonton Penilaian Kendiri Staf',
       tabs: [
         { id: 'email', label: 'E-mel KL3' },
@@ -681,7 +681,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       noBtn: 'No',
       handoffHeading: 'Apa berlaku selepas penghantaran?',
       handoffBody:
-        'Selepas anda menghantar penilaian kendiri melalui Jotform sebenar, penilaian tersebut akan dihantar kepada pengurus terdekat anda untuk dinilai.',
+        'Selepas anda menghantar penilaian kendiri melalui Jotform sebenar, penilaian tersebut akan dihantar kepada pengurus anda untuk dinilai.',
       handoffNote: 'Pratonton ini tidak mengumpul atau menghantar sebarang maklumat.',
       q1Sample:
         'Saya pelajari asas keselamatan kebakaran, langkah evakuasi kecemasan, dan cara kenal pasti risiko kebakaran di pejabat.',
@@ -702,7 +702,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       leadText: 'Penilaian',
       accentText: 'oleh Pengurus',
       subtitle:
-        'Selepas pekerja menghantar penilaian kendiri, pengurus terdekat akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
+        'Selepas pekerja menghantar penilaian kendiri, pengurus akan menerima e-mel pemberitahuan daripada Jotform untuk melengkapkan penilaian.',
       refBadge: 'Contoh E-mel Pemberitahuan · Untuk Rujukan Sahaja',
       enlargeBtn: 'Lihat saiz penuh',
       imageZoomAria: 'Lihat e-mel pemberitahuan pengurus dalam saiz penuh',
@@ -710,11 +710,11 @@ export const COPY: Record<Locale, LocalizedCopy> = {
       closeEnlargeAria: 'Tutup paparan penuh e-mel pemberitahuan',
       dialogAria: 'Paparan penuh e-mel pemberitahuan pengurus',
       screenshotAlt:
-        "Tangkapan skrin tanpa nama bagi e-mel pemberitahuan Jotform kepada pengurus terdekat bertajuk 'A task is assigned to you.', dengan arahan: Manager's Evaluation is assigned to you. Please complete this task within 3 days from receipt date, bersama butang statik View Task dan Go to Inbox di atas ringkasan Level 3 Kirkpatrick Self Evaluation Form.",
+        "Tangkapan skrin tanpa nama bagi e-mel pemberitahuan Jotform kepada pengurus bertajuk 'A task is assigned to you.', dengan arahan: Manager's Evaluation is assigned to you. Please complete this task within 3 days from receipt date, bersama butang statik View Task dan Go to Inbox di atas ringkasan Level 3 Kirkpatrick Self Evaluation Form.",
       accessibleSummaryLabel: 'Ringkasan e-mel pemberitahuan',
       reminderTitle: 'Dalam tempoh 3 hari',
       reminderBody:
-        'Pengurus terdekat perlu menyemak penilaian kendiri pekerja dan melengkapkan penilaian dalam tempoh tiga hari selepas menerima e-mel pemberitahuan.',
+        'Pengurus perlu menyemak penilaian kendiri pekerja dan melengkapkan penilaian dalam tempoh tiga hari selepas menerima e-mel pemberitahuan.',
     },
     sc07: {
       leadText: 'Jadikan Ilmu',
@@ -740,7 +740,7 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         {
           title: 'Penilaian pengurus',
           detail:
-            'Pengurus terdekat anda menyemak dan melengkapkan penilaian dalam tempoh 3 hari selepas diterima.',
+            'Pengurus anda menyemak dan melengkapkan penilaian dalam tempoh 3 hari selepas diterima.',
         },
       ],
       nextStepHeading: 'Langkah seterusnya',
