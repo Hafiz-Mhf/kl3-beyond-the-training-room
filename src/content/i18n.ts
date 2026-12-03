@@ -418,9 +418,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         },
       ],
       sampleLinkNote: 'Sample preview',
-      emailOnlyTransitionHeading: 'Next step after receiving your email',
+      emailOnlyTransitionHeading: 'Next steps after receiving your email',
       emailOnlyTransition:
-        'Complete your self-assessment through the Jotform link provided in your actual KL3 email. Once submitted, your immediate supervisor will receive an email notification to complete the evaluation.',
+        'Complete your self-assessment via the Jotform link in the KL3 Self-Assessment email from the Talent Development team. Once submitted, your immediate supervisor will receive an email notification to complete the evaluation.',
       tablistAria: 'Employee Self-Assessment preview sections',
       tabs: [
         { id: 'email', label: 'KL3 Email' },
@@ -528,9 +528,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
             'Your immediate supervisor reviews and validates your learning application and behavioural changes to complete the KL3 assessment process.',
         },
       ],
-      nextStepHeading: 'Next steps after receiving your email',
+      nextStepHeading: 'Your next step',
       nextStepBody:
-        'Complete your self-assessment via the Jotform link in the KL3 Self-Assessment email from the Talent Development team. Once submitted, your immediate supervisor will receive an email notification to complete the evaluation.',
+        'Open your KL3 notification email from the Talent Development team to access the official Jotform link and submission deadline. After you submit your self-assessment, your immediate supervisor will complete the evaluation to finalise the KL3 assessment process.',
       disclaimer:
         'Completing this guide does not count as official KL3 assessment completion.',
       replayCta: 'Restart Journey',
@@ -767,9 +767,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
         },
       ],
       sampleLinkNote: 'Contoh pratonton',
-      emailOnlyTransitionHeading: 'Langkah seterusnya selepas menerima e-mel',
+      emailOnlyTransitionHeading: 'Langkah seterusnya selepas menerima e-mel anda',
       emailOnlyTransition:
-        'Lengkapkan penilaian kendiri anda melalui pautan Jotform yang disediakan dalam e-mel KL3 sebenar. Selepas dihantar, pengurus anda akan menerima e-mel pemberitahuan untuk melengkapkan penilaian.',
+        'Lengkapkan penilaian kendiri anda melalui pautan Jotform dalam e-mel Penilaian Kendiri KL3 daripada pasukan Talent Development. Setelah penilaian kendiri dihantar, pengurus anda akan menerima notifikasi e-mel untuk melengkapkan penilaian tersebut.',
       tablistAria: 'Bahagian pratonton Penilaian Kendiri Staf',
       tabs: [
         { id: 'email', label: 'E-mel KL3' },
@@ -877,9 +877,9 @@ export const COPY: Record<Locale, LocalizedCopy> = {
             'Pengurus anda menyemak dan mengesahkan aplikasi pembelajaran serta perubahan tingkah laku anda bagi melengkapkan proses penilaian KL3.',
         },
       ],
-      nextStepHeading: 'Langkah seterusnya selepas menerima e-mel anda',
+      nextStepHeading: 'Langkah seterusnya',
       nextStepBody:
-        'Lengkapkan penilaian kendiri anda melalui pautan Jotform dalam e-mel Penilaian Kendiri KL3 daripada pasukan Talent Development. Setelah penilaian kendiri dihantar, pengurus anda akan menerima notifikasi e-mel untuk melengkapkan penilaian tersebut.',
+        'Buka e-mel notifikasi KL3 daripada pasukan Talent Development untuk mendapatkan pautan rasmi Jotform dan tarikh akhir penghantaran. Selepas anda menghantar penilaian kendiri, pengurus anda akan melengkapkan penilaian bagi memuktamadkan proses penilaian KL3.',
       disclaimer:
         'Melengkapkan panduan ini tidak bermaksud anda telah melengkapkan penilaian rasmi KL3.',
       replayCta: 'Mulakan Semula',

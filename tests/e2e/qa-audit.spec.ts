@@ -93,7 +93,7 @@ test.describe('Deep Browser Automation QA Audit', () => {
     await expect(page.getByRole('tablist')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Preview Jotform Assessment/i })).toHaveCount(0);
     await expect(page.getByText(/Dear Employee,/i)).toBeVisible();
-    await expect(page.getByText(/Next step after receiving your email/i)).toBeVisible();
+    await expect(page.getByText(/Next steps after receiving your email/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await page.getByRole('button', { name: /^Continue$/i }).click();
 

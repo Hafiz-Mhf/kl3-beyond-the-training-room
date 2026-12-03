@@ -92,7 +92,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByText(/Sample Email · For Reference Only/i)).toBeVisible();
     await expect(page.getByRole('tablist')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Preview Jotform Assessment/i })).toHaveCount(0);
-    await expect(page.getByText(/Next step after receiving your email/i)).toBeVisible();
+    await expect(page.getByText(/Next steps after receiving your email/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'sc05-email-desktop.png'), fullPage: true });
     await assertAxeClean();
@@ -190,7 +190,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /Penilaian Kendiri Staf/i })).toBeVisible();
     await expect(page.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeVisible();
     await expect(page.getByText(/Dear Employee,/i)).toBeVisible();
-    await expect(page.getByText(/pengurus anda akan menerima e-mel pemberitahuan/i)).toBeVisible();
+    await expect(page.getByText(/pengurus anda akan menerima notifikasi e-mel/i)).toBeVisible();
     await expect(page.getByRole('tablist')).toHaveCount(0);
     await page.getByRole('button', { name: /^Teruskan$/i }).click();
 

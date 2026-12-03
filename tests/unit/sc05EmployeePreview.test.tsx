@@ -77,7 +77,7 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
     expect(screen.getByText(/IMMEDIATE ACTION REQUIRED/i)).toBeInTheDocument();
 
     // Compact transition guidance outside original email
-    expect(screen.getByText(/Next step after receiving your email/i)).toBeInTheDocument();
+    expect(screen.getByText(/Next steps after receiving your email/i)).toBeInTheDocument();
     expect(
       screen.getByText(/your immediate supervisor will receive an email notification/i),
     ).toBeInTheDocument();
@@ -122,8 +122,8 @@ describe('SC05 Employee Self-Assessment (default email-only flag: false + preser
       screen.getByText(/Perkara yang perlu diberi perhatian dalam e-mel notifikasi KL3 anda/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Contoh E-mel · Untuk Rujukan Sahaja/i)).toBeInTheDocument();
-    expect(screen.getByText(/Langkah seterusnya selepas menerima e-mel/i)).toBeInTheDocument();
-    expect(screen.getByText(/pengurus anda akan menerima e-mel pemberitahuan/i)).toBeInTheDocument();
+    expect(screen.getByText(/Langkah seterusnya selepas menerima e-mel anda/i)).toBeInTheDocument();
+    expect(screen.getByText(/pengurus anda akan menerima notifikasi e-mel/i)).toBeInTheDocument();
     // Embedded English terms inside BM prose are italicized
     const italicEn = screen.getAllByText(/^Talent Development$/i, { selector: 'em.italic[lang="en"]' });
     expect(italicEn.length).toBeGreaterThanOrEqual(1);

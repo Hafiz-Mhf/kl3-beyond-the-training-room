@@ -52,7 +52,7 @@ describe('Full 7-scene user journey in ENG and BM', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Sample Email · For Reference Only/i)).toBeInTheDocument();
     expect(screen.getByText(/Dear Employee,/i)).toBeInTheDocument();
-    expect(screen.getByText(/Next step after receiving your email/i)).toBeInTheDocument();
+    expect(screen.getByText(/Next steps after receiving your email/i)).toBeInTheDocument();
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Continue$/i })).toBeEnabled();
 
