@@ -84,3 +84,4 @@ Extend `ExperienceState` (`src/state/experienceTypes.ts`, `experienceReducer.ts`
 - 8-viewport EN/BM responsive & accessibility audit (`320`, `375`, `390`, `430`, `768`, `1366`, `1920`, and short mobile `844×390`), rapid-click interruption test, refresh persistence test, reduced-motion test, and live performance/CLS capture.
 - Full technical checks: `detect.mjs`, `npm run typecheck`, `npm run lint`, `npx vitest run`, `npm run build`, `npm run test:e2e`.
 - Update MasterPlan docs (`storyboard.md`, `design.md`, `current-context.md`, `decision-log.md`) and present locally for review before deployment.
+

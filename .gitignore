@@ -9,3 +9,10 @@ playwright-report/
 test-results/
 /quality-audit/
 /KL3_Assessment_Refinement/
+/08_Stakeholder_Content_Refinement/
+.impeccable/
+/docs/quality-audit/
+/docs/assessment-refinement/
+/docs/stakeholder-content-refinement/
+/docs/project/codex-skill-inventory.csv
+/docs/project/codex-skills-and-mcp-share-list.md

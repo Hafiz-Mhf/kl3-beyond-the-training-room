@@ -75,10 +75,15 @@ npm run dev
 ├── tests/
 │   ├── unit/               # Vitest + React Testing Library specs
 │   └── e2e/                # Playwright acceptance, localization, privacy & a11y QA suites
-├── docs/superpowers/       # Design specs and implementation plans
-├── AGENTS.md               # Canonical engineering & governance instructions
-├── current-context.md      # Latest verified build & test status
-└── decision-log.md         # Chronological architecture and UX decisions
+├── docs/                   # Organized documentation by subject (see docs/README.md)
+│   ├── project/            # Governance, planning, current-context, decision-log, handover
+│   ├── design/             # Design system, UI/UX, storyboard, content, workflow, audio, assets
+│   ├── engineering/        # Architecture, tech stack, testing, deployment
+│   ├── assessment-refinement/ # Employee & supervisor assessment refinement specs
+│   ├── stakeholder-content-refinement/ # Stakeholder copy, Kirkpatrick Model & BM refinement specs
+│   ├── quality-audit/      # QA, accessibility, performance, and release-readiness audits & screenshots
+│   └── superpowers/        # Feature design specs and implementation plans
+└── AGENTS.md               # Canonical engineering & governance instructions
 ```
 
 ---
@@ -91,5 +96,6 @@ Background music is disabled by default until an approved track is supplied. See
 
 ## Governance & Reference Materials
 
-- Read `AGENTS.md`, `current-context.md`, and `decision-log.md` for full project governance, approved scope, and milestone history.
+- Browse [`docs/README.md`](docs/README.md) for the full documentation index.
+- Read [`AGENTS.md`](AGENTS.md), [`docs/project/current-context.md`](docs/project/current-context.md), and [`docs/project/decision-log.md`](docs/project/decision-log.md) for full project governance, approved scope, and milestone history.
 - Raw internal screenshots and legacy planning references remain local-only under `/references/` and `/assets/` (excluded by `.gitignore`) and must never be published.
