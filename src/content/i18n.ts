@@ -64,7 +64,11 @@ export interface LocalizedCopy {
   sc02: {
     leadText: string;
     accentText: string;
-    subtitle: string;
+    introParagraphs: readonly {
+      before: string;
+      emphasis: string;
+      after: string;
+    }[];
     tapCue: string;
     activeCue: string;
     stages: readonly {
@@ -305,8 +309,20 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc02: {
       leadText: 'The Learning',
       accentText: 'Journey',
-      subtitle:
-        'At MRANTI, Kirkpatrick Level 3 (KL3) measures your on-the-job learning application over a 3-month period following formal training. You will receive a KL3 self-assessment email to reflect on your learning application and the resulting behavioural changes at work.',
+      introParagraphs: [
+        {
+          before:
+            'At MRANTI, Kirkpatrick Level 3 (KL3) measures your on-the-job learning application over a ',
+          emphasis: '3-month period',
+          after: ' following formal training.',
+        },
+        {
+          before: 'You will receive a ',
+          emphasis: 'KL3 self-assessment email',
+          after:
+            ' to reflect on your learning application and the resulting behavioural changes at work.',
+        },
+      ],
       tapCue: 'View',
       activeCue: 'Viewing',
       stages: [
@@ -654,8 +670,20 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc02: {
       leadText: 'Perjalanan',
       accentText: 'Pembelajaran',
-      subtitle:
-        'Di MRANTI, Kirkpatrick Tahap 3 (KL3) mengukur aplikasi pembelajaran anda di tempat kerja dalam tempoh 3 bulan selepas latihan rasmi. Anda akan menerima e-mel penilaian kendiri KL3 untuk membuat refleksi terhadap aplikasi pembelajaran dan perubahan tingkah laku yang terhasil di tempat kerja.',
+      introParagraphs: [
+        {
+          before:
+            'Di MRANTI, Kirkpatrick Tahap 3 (KL3) mengukur aplikasi pembelajaran anda di tempat kerja dalam ',
+          emphasis: 'tempoh 3 bulan',
+          after: ' selepas latihan rasmi.',
+        },
+        {
+          before: 'Anda akan menerima ',
+          emphasis: 'e-mel penilaian kendiri KL3',
+          after:
+            ' untuk membuat refleksi terhadap aplikasi pembelajaran dan perubahan tingkah laku yang terhasil di tempat kerja.',
+        },
+      ],
       tapCue: 'Lihat',
       activeCue: 'Dipilih',
       stages: [
