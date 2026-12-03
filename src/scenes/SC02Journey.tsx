@@ -50,24 +50,16 @@ export function SC02Journey() {
 
   return (
     <section ref={containerRef} aria-labelledby="sc02-heading" className="space-y-5 sm:space-y-8">
-      <div className="space-y-3 sm:space-y-4 text-center">
+      <div className="space-y-2 sm:space-y-2.5 text-left sm:text-center">
         <KineticHeading
           id="sc02-heading"
           leadText={copy.leadText}
           accentText={copy.accentText}
           className="text-[1.875rem] leading-tight sm:text-4xl lg:text-5xl"
         />
-        <div className="mx-auto max-w-[60ch] space-y-3.5 text-center text-base leading-relaxed text-[#52667E] sm:text-lg">
-          {copy.introParagraphs.map((para) => (
-            <p key={para.emphasis} className="text-balance">
-              {para.before}
-              <strong className="whitespace-nowrap font-semibold text-[#092354]">
-                {para.emphasis}
-              </strong>
-              {para.after}
-            </p>
-          ))}
-        </div>
+        <p className="sm:mx-auto max-w-[62ch] text-balance text-sm leading-relaxed text-[#52667E] sm:text-base">
+          {copy.subtitle}
+        </p>
       </div>
 
       {isTabletOrDesktop ? (

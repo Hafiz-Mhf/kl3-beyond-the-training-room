@@ -57,7 +57,7 @@ test.describe('MRANTI KL3 Full 7-Scene Acceptance Suite (ENG + BM)', () => {
     await expect(page.getByRole('heading', { name: /The Learning Journey/i })).toBeVisible();
     await expect(
       page.getByText(
-        /At MRANTI, Kirkpatrick Level 3 \(KL3\) measures your on-the-job learning application over a 3-month period following formal training\./i,
+        /At MRANTI, Kirkpatrick Level 3 \(KL3\) evaluates how you apply formal training on the job over a 3-month period\./i,
       ),
     ).toBeVisible();
     await page.getByRole('button', { name: /Apply/i }).click();

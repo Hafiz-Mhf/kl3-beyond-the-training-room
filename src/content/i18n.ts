@@ -64,11 +64,7 @@ export interface LocalizedCopy {
   sc02: {
     leadText: string;
     accentText: string;
-    introParagraphs: readonly {
-      before: string;
-      emphasis: string;
-      after: string;
-    }[];
+    subtitle: string;
     tapCue: string;
     activeCue: string;
     stages: readonly {
@@ -309,20 +305,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc02: {
       leadText: 'The Learning',
       accentText: 'Journey',
-      introParagraphs: [
-        {
-          before:
-            'At MRANTI, Kirkpatrick Level 3 (KL3) measures your on-the-job learning application over a ',
-          emphasis: '3-month period',
-          after: ' following formal training.',
-        },
-        {
-          before: 'You will receive a ',
-          emphasis: 'KL3 self-assessment email',
-          after:
-            ' to reflect on your learning application and the resulting behavioural changes at work.',
-        },
-      ],
+      subtitle:
+        'At MRANTI, Kirkpatrick Level 3 (KL3) evaluates how you apply formal training on the job over a 3-month period. You will receive a KL3 self-assessment email to capture on your learning and the resulting behavioural changes at work.',
       tapCue: 'View',
       activeCue: 'Viewing',
       stages: [
@@ -670,20 +654,8 @@ export const COPY: Record<Locale, LocalizedCopy> = {
     sc02: {
       leadText: 'Perjalanan',
       accentText: 'Pembelajaran',
-      introParagraphs: [
-        {
-          before:
-            'Di MRANTI, Kirkpatrick Tahap 3 (KL3) mengukur aplikasi pembelajaran anda di tempat kerja dalam ',
-          emphasis: 'tempoh 3 bulan',
-          after: ' selepas latihan rasmi.',
-        },
-        {
-          before: 'Anda akan menerima ',
-          emphasis: 'e-mel penilaian kendiri KL3',
-          after:
-            ' untuk membuat refleksi terhadap aplikasi pembelajaran dan perubahan tingkah laku yang terhasil di tempat kerja.',
-        },
-      ],
+      subtitle:
+        'Di MRANTI, Kirkpatrick Tahap 3 (KL3) menilai bagaimana anda mengaplikasikan latihan rasmi di tempat kerja dalam tempoh 3 bulan. Anda akan menerima e-mel penilaian kendiri KL3 untuk merekodkan pembelajaran anda dan perubahan tingkah laku yang terhasil di tempat kerja.',
       tapCue: 'Lihat',
       activeCue: 'Dipilih',
       stages: [
